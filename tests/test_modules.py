@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -374,6 +375,7 @@ class TestPathSecurityNTFSAndModuleType(unittest.TestCase):
                         )
                     self.assertEqual(ctx.exception.code, "E401")
 
+    @unittest.skipUnless(sys.platform == "win32", "Requires case-insensitive Windows NTFS filesystem")
     def test_ntfs_case_dedup_thai_nfc_bom_and_cp874_e404(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

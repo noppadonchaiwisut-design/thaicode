@@ -343,13 +343,21 @@ class TestBuildBundleAndLocalServer(unittest.TestCase):
                 self.assertIn("thaicode/web_bridge.py", names)
                 self.assertIn("thaicode/stdlib/mod_baht.py", names)
 
-            # Verify committed web/dist/thaicode.zip exists and matches fresh build
+            # Verify committed web/dist/thaicode.zip exists and matches fresh build entries
+            # (compare uncompressed payloads so cross-OS zlib/DEFLATE differences do not flake CI)
             self.assertTrue(DIST_ZIP_PATH.is_file(), "web/dist/thaicode.zip is missing")
-            self.assertEqual(
-                DIST_ZIP_PATH.read_bytes(),
-                zip1.read_bytes(),
-                "web/dist/thaicode.zip is stale — re-run python scripts/build_web_bundle.py",
-            )
+            with zipfile.ZipFile(DIST_ZIP_PATH, "r") as z_dist, zipfile.ZipFile(zip1, "r") as z_fresh:
+                self.assertEqual(
+                    z_dist.namelist(),
+                    z_fresh.namelist(),
+                    "web/dist/thaicode.zip file list is stale — re-run python scripts/build_web_bundle.py",
+                )
+                for entry_name in z_dist.namelist():
+                    self.assertEqual(
+                        z_dist.read(entry_name),
+                        z_fresh.read(entry_name),
+                        f"web/dist/thaicode.zip entry stale ({entry_name}) — re-run python scripts/build_web_bundle.py",
+                    )
 
             # Extract bundle to isolated dir and execute thaicode.web_bridge in clean subprocess
             extract_dir = Path(tmpdir) / "extracted"

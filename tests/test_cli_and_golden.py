@@ -680,6 +680,7 @@ class TestGoldenSuiteT31ToT40(unittest.TestCase):
                     self.assertEqual(c, EXIT_RUNTIME_ERROR)
                     self.assertIn(f"[IMPORT {expected_code}]", e)
 
+    @unittest.skipUnless(sys.platform == "win32", "Requires case-insensitive Windows NTFS filesystem")
     def test_t39_ntfs_dedup_thai_nfc_bom_and_cp874_e404(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
