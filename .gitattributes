@@ -1,0 +1,7 @@
+# Preserve deterministic LF line endings for SHA-256 verified fixtures & cross-platform CI
+conformance/** text eol=lf
+benchmarks/thaicode-bench/** text eol=lf
+*.thc text eol=lf
+*.json text eol=lf
+*.sha256 text eol=lf
+*_headers text eol=lf

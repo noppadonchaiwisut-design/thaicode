@@ -186,7 +186,7 @@ jobs:
           grep -q "Cross-Origin-Opener-Policy: same-origin" web/_headers
           grep -q "Cross-Origin-Embedder-Policy: require-corp" web/_headers
           grep -q "Content-Type: application/wasm" docs/site/public/_headers
-          ! grep -q "Cross-Origin-Embedder-Policy: require-corp" docs/site/public/_headers
+          ! grep -v '^[[:space:]]*#' docs/site/public/_headers | grep -q "Cross-Origin-Embedder-Policy: require-corp"
 
       - name: Upload PyPI Package Artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
