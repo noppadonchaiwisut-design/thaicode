@@ -91,7 +91,7 @@ jobs:
             target: aarch64-apple-darwin
             suffix: macos-arm64
             ext: ""
-          - os: macos-14
+          - os: macos-15-intel
             target: x86_64-apple-darwin
             suffix: macos-x64
             ext: ""
@@ -118,7 +118,7 @@ jobs:
         run: |
           cargo install --locked cargo-auditable --version 0.7.8
           cargo auditable build --manifest-path rust/Cargo.toml --locked --release -p tc-cli --target ${{ matrix.target }}
-          python -B scripts/run_conformance.py --check-hash --thc-cmd "rust/target/${{ matrix.target }}/release/thc.exe"
+          python -B -X utf8 scripts/run_conformance.py --check-hash --thc-cmd "rust/target/${{ matrix.target }}/release/thc.exe"
           New-Item -ItemType Directory -Force -Path dist-bin | Out-Null
           $ver = $env:GITHUB_REF_NAME
           Copy-Item "rust/target/${{ matrix.target }}/release/thc.exe" "dist-bin/thc-${ver}-${{ matrix.suffix }}.exe"
@@ -175,6 +175,7 @@ jobs:
           npm ci --ignore-scripts
           npm run typecheck
           npm run build
+          mkdir -p ../../dist-vsix
           npx --yes @vscode/vsce@^4.0.0 package --no-dependencies --out ../../dist-vsix/thaicode-syntax.vsix
           sha256sum ../../dist-vsix/thaicode-syntax.vsix > ../../dist-vsix/thaicode-syntax.vsix.sha256
 
