@@ -42,7 +42,7 @@ jobs:
       - name: Audit GitHub Workflows with Zizmor
         uses: zizmorcore/zizmor-action@bd12b495c90993a4301c73398142281a61499af3 # v0.9.0
         with:
-          inputs: packaging/ci
+          inputs: .github/workflows
 
       - name: Setup Python 3.15
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
