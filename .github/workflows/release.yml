@@ -282,7 +282,7 @@ jobs:
             --clobber
 
       - name: Publish Python Reference Package to PyPI (OIDC Trusted Publishing)
-        if: ${{ !contains(github.ref_name, '-') }}
+        if: ${{ !contains(github.ref_name, '-') && vars.PYPI_PUBLISH_ENABLED == 'true' }}
         uses: pypa/gh-action-pypi-publish@76f52bc884231f62b9a034ebfe128415bbaabdfc # v1.12.4
         with:
           packages-dir: release-artifacts/dist-pypi/
