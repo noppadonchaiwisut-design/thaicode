@@ -50,12 +50,12 @@ jobs:
           python-version: "3.15"
 
       - name: Setup Rust Stable
-        uses: dtolnay/rust-toolchain@f365c034770a5c884883692241362174c7474b7d # stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           targets: wasm32-unknown-unknown
 
       - name: Cargo Deny Supply-Chain Audit
-        uses: EmbarkStudios/cargo-deny-action@e6d687021c10f26b32964f212751f4390f6f0915 # v2.0.15
+        uses: EmbarkStudios/cargo-deny-action@3fd3802e88374d3fe9159b834c7714ec57d6c979 # v2.0.15
         with:
           manifest-path: rust/Cargo.toml
           arguments: --locked
@@ -105,7 +105,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Rust Stable
-        uses: dtolnay/rust-toolchain@f365c034770a5c884883692241362174c7474b7d # stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           targets: ${{ matrix.target }}
 
