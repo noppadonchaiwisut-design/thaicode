@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "task_id": "L05",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E251",
+    "line": 2,
+    "display_col": 1
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "นิยาม ฟ()\n    คืนค่า 10\nจบ\nแสดง(ฟ())\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "10\n"
+    }
+  ]
+}

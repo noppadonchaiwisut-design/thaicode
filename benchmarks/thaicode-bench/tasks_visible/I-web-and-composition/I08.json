@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "I08",
+  "track": "I",
+  "difficulty": "L3",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "ประกอบ 4 โมดูล: บันทึกใบกำกับลง SQLite + ส่งออก JSON + เขียนไฟล์",
+  "prompt_th": "นำเข้า เงินบาท, วันที่, ฐานข้อมูล, JSON แล้วเขียนฟังก์ชัน สรุปใบกำกับ(ยอด, พศ, ด, วัน) คืน JSON ที่มี วันที่ และ ยอดรวม",
+  "required_modules": [
+    "มาตรฐาน/เงินบาท",
+    "มาตรฐาน/วันที่",
+    "มาตรฐาน/ฐานข้อมูล",
+    "มาตรฐาน/JSON"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(สรุปใบกำกับ(\"100.00\", 2569, 12, 29))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "{\"ยอดรวม\": \"107.00\", \"วันที่\": \"29 ธ.ค. 2569\"}\n"
+    }
+  ],
+  "tags": [
+    "มาตรฐาน/เงินบาท",
+    "มาตรฐาน/วันที่",
+    "มาตรฐาน/ฐานข้อมูล",
+    "มาตรฐาน/JSON"
+  ]
+}

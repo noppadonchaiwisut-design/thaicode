@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "B08",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E103",
+    "line": 2,
+    "display_col": 14
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "ให้ คำ = \"ปลายไฟล์",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E103",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_2",
+      "snippet": "ให้ คำ = \"สวัสดี\\\"",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E103",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "ให้ คำ = 'ไม่ปิดเดี่ยว\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E103",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "ให้ คำ = \"หลบผิด\\z\"\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E101",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_5",
+      "snippet": "ให้ คำ = \"มีเครื่องหมาย \\\"คำพูด\\\" ครบ\"\nแสดง(คำ)\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "มีเครื่องหมาย \"คำพูด\" ครบ\n"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "B01",
+  "track": "B",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "ตัดส่วนหัวและนับขนาดจุดรหัสของป้ายสินค้าภาษาไทยที่มีสระอำและวรรณยุกต์",
+  "prompt_th": "จงเขียนฟังก์ชัน ThaiCode ชื่อ `สร้างป้ายสินค้า(ชื่อสินค้า, จำนวนรหัสหัว)` โดยใช้ฟังก์ชันมาตรฐาน `ขนาด(...)`, `ตัดช่วง(...)`, และ `ข้อความ(...)` ตามกติกาต่อไปนี้:\n1. วัดจำนวนจุดรหัสยูนิโค้ดของ `ชื่อสินค้า` ด้วย `ขนาด(ชื่อสินค้า)` โดยสระบน/ล่าง วรรณยุกต์ และสระอำ (`ำ` U+0E33) นับตามจุดรหัสจริง\n2. ถ้า `จำนวนรหัสหัว <= 0` ให้คืนค่า `\"ว่าง#\" + ข้อความ(จำนวนรหัส)`\n3. นอกเหนือจากนี้ ให้ตัดส่วนหัวด้วย `ตัดช่วง(ชื่อสินค้า, 0, จำนวนรหัสหัว)` แล้วคืนค่า `ส่วนหัว + \"#\" + ข้อความ(จำนวนรหัส)`\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของไฟล์)",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "def",
+    "return",
+    "len",
+    "ความยาว",
+    "ฟังก์ชัน"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(สร้างป้ายสินค้า(\"น้ำลำไย\", 3))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "น้ำ#7\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(สร้างป้ายสินค้า(\"ข้าวต้ม\", 4))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ข้าว#7\n"
+    },
+    {
+      "id": "vis_3",
+      "append_code": "แสดง(สร้างป้ายสินค้า(\"ผ้าไหมคำ\", 0))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ว่าง#8\n"
+    }
+  ],
+  "tags": [
+    "ยูนิโค้ดไทย",
+    "ขนาด",
+    "ตัดช่วง",
+    "สระอำ"
+  ]
+}

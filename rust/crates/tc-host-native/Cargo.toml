@@ -1,0 +1,43 @@
+[package]
+name = "tc-host-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints.rust]
+# Win32 FFI (SetConsoleCtrlHandler, Job Objects, CreateFileW) isolated in dedicated adapter modules
+unsafe_code = "warn"
+
+[lints.clippy]
+arithmetic_side_effects = "deny"
+
+[dependencies]
+tc-core = { workspace = true, features = ["std"] }
+tc-unicode = { workspace = true, features = ["std"] }
+serde.workspace = true
+serde_json = { workspace = true, features = ["std"] }
+rusqlite = { version = "0.44.0", features = ["bundled", "limits", "hooks", "backup"] }
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "net", "time", "io-util", "sync", "macros"] }
+hyper = { version = "1.13.1", features = ["client", "server", "http1"] }
+hyper-util = { version = "0.1.22", features = ["tokio", "client-legacy", "http1", "server-auto"] }
+http-body-util = "0.1.5"
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-platform-verifier = "0.7.1"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+# Wasmtime 48.0.x LTS Plugin Sandbox (EOL 2028-08-20) — Cranelift ONLY (STRICTLY NO `winch` feature per DR-V200-18 / DR-V22-WT-01!)
+wasmtime = { version = "~48.0.12", default-features = false, features = ["cranelift", "runtime", "std", "wat"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.101.0", features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+    "Win32_Storage_FileSystem",
+    "Win32_Security",
+] }
+
+[dev-dependencies]
+tc-compiler = { workspace = true, features = ["std"] }
+tc-stdlib = { workspace = true, features = ["std"] }
+tc-vm = { workspace = true, features = ["std"] }

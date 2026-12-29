@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "B05",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(หาคอลัมน์สายตา(\"กิ๊บ\\tข\", 5))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "5\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "แสดง(หาคอลัมน์สายตา(\"\\t// ที่นี่X\", 10))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "10\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "แสดง(หาคอลัมน์สายตา(\"สิทธิ์และพันธุ์\", 99))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "10\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "แสดง(หาคอลัมน์สายตา(\"น้ำคำ\", 5))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "5\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "แสดง(หาคอลัมน์สายตา(\"สวัสดี\", 0), หาคอลัมน์สายตา(\"สวัสดี\", -2))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "1 1\n"
+    },
+    {
+      "id": "hid_6",
+      "append_code": "แสดง(หาคอลัมน์สายตา(\"กขคง\\tจ\", 5))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "9\n"
+    }
+  ]
+}

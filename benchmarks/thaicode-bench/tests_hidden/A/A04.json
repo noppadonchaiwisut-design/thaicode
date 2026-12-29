@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "A04",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(ประมวลผลชั้นหนังสือ([\"เล่มหนึ่ง\"], {}, \"เล่มสอง\", \"คีย์\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ล่าสุด=เล่มสอง|รอง=เล่มหนึ่ง|ลบ=เท็จ|ค่า=ไม่พบ|คงเหลือ=0\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "แสดง(ประมวลผลชั้นหนังสือ([\"A\", \"B\", \"C\"], {\"k1\": \"ไทย\", \"k2\": \"ลาว\", \"k3\": \"จีน\"}, \"D\", \"k2\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ล่าสุด=D|รอง=C|ลบ=จริง|ค่า=ลาว|คงเหลือ=2\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "แสดง(ประมวลผลชั้นหนังสือ([], {1: \"หนึ่ง\", 2: \"สอง\"}, \"เดี่ยว\", 1))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ล่าสุด=เดี่ยว|รอง=ไม่มี|ลบ=จริง|ค่า=หนึ่ง|คงเหลือ=1\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "แสดง(ประมวลผลชั้นหนังสือ([\"เก่า\"], {\"เดี่ยว\": 99}, \"ใหม่\", \"เดี่ยว\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ล่าสุด=ใหม่|รอง=เก่า|ลบ=จริง|ค่า=99|คงเหลือ=0\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "แสดง(ประมวลผลชั้นหนังสือ(\"ไม่ใช่รายการ\", {}, \"ก\", \"ข\"))",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E302",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_6",
+      "append_code": "แสดง(ประมวลผลชั้นหนังสือ([], [], \"ก\", \"ข\"))",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E302",
+      "expected_stdout": null
+    }
+  ]
+}

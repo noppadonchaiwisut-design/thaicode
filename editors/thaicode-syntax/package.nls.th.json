@@ -1,0 +1,9 @@
+{
+  "thaicode.displayName": "ไทยโค้ด (ThaiCode) ไฮไลต์สีและแจ้งเตือนข้อผิดพลาด",
+  "thaicode.description": "ส่วนเสริมไฮไลต์สีโค้ด TextMate และเส้นหยักแจ้งเตือนข้อผิดพลาดภาษาไทย (E101-E507) สำหรับภาษาไทยโค้ด (.thc)",
+  "thaicode.untrustedWorkspaces.desc": "การไฮไลต์สีโค้ดยังทำงานได้ใน Restricted Mode แต่จะปิดการเรียกพาธ thaicode.executablePath ที่กำหนดเองจนกว่าจะเชื่อถือเวิร์กสเปซ",
+  "thaicode.config.executablePath": "พาธไปยังโปรแกรม thc (เว้นว่างเพื่อให้ค้นหาจาก PATH หรือโฟลเดอร์ติดตั้ง Per-User อัตโนมัติ)",
+  "thaicode.config.diagnosticsEnabled": "เปิดการตรวจไวยากรณ์และแสดงเส้นหยักข้อผิดพลาดภาษาไทยผ่าน thc check --json - เมื่อเปิด แก้ไข (บัฟเฟอร์ยังไม่บันทึก) และบันทึกไฟล์",
+  "thaicode.config.timeoutSeconds": "เวลาสูงสุด (วินาที) สำหรับคำสั่ง thc check --json --timeout",
+  "thaicode.config.docsBaseUrl": "URL พื้นฐานของหน้าคู่มือรหัสข้อผิดพลาด E101-E507 สำหรับคลิกเปิดจากเส้นหยักแจ้งเตือน"
+}

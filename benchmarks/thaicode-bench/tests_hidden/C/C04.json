@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "C04",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "ให้ คลัง = {\"ก\": 1, \"ข\": 2, \"ค\": 3}\nให้ สรุป = คัดกรองคลังสินค้า(คลัง, 10)\nแสดง(สรุป[\"จำนวนที่ลบ\"], สรุป[\"ยอดรวมที่ลบ\"], สรุป[\"คงเหลือ\"], ขนาด(คลัง))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "3 6 0 0\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "ให้ คลัง = {}\nให้ สรุป = คัดกรองคลังสินค้า(คลัง, 5)\nแสดง(สรุป[\"จำนวนที่ลบ\"], สรุป[\"ยอดรวมที่ลบ\"], สรุป[\"คงเหลือ\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0 0 0\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "ให้ คลัง = {\"ป้าย1\": 5, \"ป้าย2\": 4, \"ป้าย3\": 5}\nให้ สรุป = คัดกรองคลังสินค้า(คลัง, 5)\nแสดง(สรุป[\"จำนวนที่ลบ\"], สรุป[\"ยอดรวมที่ลบ\"], สรุป[\"คงเหลือ\"], มีคีย์(คลัง, \"ป้าย2\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "1 4 2 เท็จ\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "ให้ คลัง = {\"น้ำ\": 0, \"เกลือ\": 7, \"คำ\": 2}\nให้ สรุป = คัดกรองคลังสินค้า(คลัง, 3)\nแสดง(สรุป[\"จำนวนที่ลบ\"], สรุป[\"ยอดรวมที่ลบ\"], สรุป[\"คงเหลือ\"], คลัง[\"เกลือ\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2 2 1 7\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "ให้ คลัง = {1: 2, จริง: 9, 0: 1}\nให้ สรุป = คัดกรองคลังสินค้า(คลัง, 5)\nแสดง(สรุป[\"จำนวนที่ลบ\"], สรุป[\"ยอดรวมที่ลบ\"], สรุป[\"คงเหลือ\"], คลัง[จริง])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2 3 1 9\n"
+    }
+  ]
+}

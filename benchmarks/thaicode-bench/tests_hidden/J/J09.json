@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "task_id": "J09",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(แปลงไอเอสโอ(\"2026-04-13T10:00:00+07:00\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "13 เม.ย. 2569\n"
+    },
+    {
+      "id": "hid_2",
+      "snippet": "นำเข้า \"มาตรฐาน/วันที่\" เป็น ว\nว.อ่าน_ISO8601(\"2026-12-29T08:30:00\")\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E505",
+      "expected_stdout": null
+    }
+  ]
+}

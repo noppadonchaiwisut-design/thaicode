@@ -1,0 +1,89 @@
+(* ThaiCode Canonical EBNF Grammar (lang_spec v2.0.0 / v2.1.0, Zero-New-Keyword)
+ * Designed for Think-Then-Constrain Guided / Constrained Decoding (TagDispatch, XGrammar 2, llguidance, llama.cpp).
+ * Locked 21 NFC Thai Keywords:
+ *   นำเข้า จาก เป็น ให้ ถ้า หรือถ้า ไม่งั้น ขณะที่ สำหรับ ถึง หยุด ข้าม นิยาม คืนค่า จบ และ หรือ ไม่ จริง เท็จ ว่าง
+ *)
+
+Program        = { Newline } , { TopStmt , ( Newline | EOF ) , { Newline } } ;
+
+TopStmt        = ImportStmt
+               | FromImportStmt
+               | Stmt ;
+
+ImportStmt     = "นำเข้า" , StringLit , "เป็น" , Ident ;
+FromImportStmt = "จาก" , StringLit , "นำเข้า" , ImportItem , { "," , ImportItem } ;
+ImportItem     = Ident , [ "เป็น" , Ident ] ;
+
+Stmt           = LetStmt
+               | AssignOrExprStmt
+               | IfStmt
+               | WhileStmt
+               | ForStmt
+               | FuncDecl
+               | ReturnStmt
+               | BreakStmt
+               | ContinueStmt ;
+
+LetStmt        = "ให้" , Ident , "=" , Expr ;
+AssignOrExprStmt = Expr , [ "=" , Expr ] ;
+
+IfStmt         = "ถ้า" , Expr , Newline , Block
+                 { "หรือถ้า" , Expr , Newline , Block }
+                 [ "ไม่งั้น" , Newline , Block ]
+                 "จบ" ;
+
+WhileStmt      = "ขณะที่" , Expr , Newline , Block , "จบ" ;
+
+ForStmt        = "สำหรับ" , Ident , "=" , Expr , "ถึง" , Expr , Newline , Block , "จบ" ;
+
+FuncDecl       = "นิยาม" , Ident , "(" , [ ParamList ] , ")" , Newline , Block , "จบ" ;
+ParamList      = Ident , { "," , Ident } ;
+
+ReturnStmt     = "คืนค่า" , [ Expr ] ;
+BreakStmt      = "หยุด" ;
+ContinueStmt   = "ข้าม" ;
+
+Block          = { Newline } , { Stmt , Newline , { Newline } } ;
+
+(* Expression Precedence: lowest -> highest *)
+Expr           = OrExpr ;
+OrExpr         = AndExpr , { "หรือ" , AndExpr } ;
+AndExpr        = NotExpr , { "และ" , NotExpr } ;
+NotExpr        = "ไม่" , NotExpr | CmpExpr ;
+CmpExpr        = AddExpr , [ CmpOp , AddExpr ] ; (* Non-associative: chained comparisons rejected with E204 *)
+CmpOp          = "==" | "!=" | "<" | "<=" | ">" | ">=" ;
+AddExpr        = MulExpr , { ( "+" | "-" ) , MulExpr } ;
+MulExpr        = UnaryExpr , { ( "*" | "/" | "%" ) , UnaryExpr } ;
+UnaryExpr      = ( "+" | "-" ) , UnaryExpr | PowExpr ;
+PowExpr        = PostfixExpr , [ "**" , UnaryExpr ] ; (* Right-associative *)
+
+PostfixExpr    = Primary , { CallSuffix | IndexSuffix | AttrSuffix } ;
+CallSuffix     = "(" , [ ArgList ] , ")" ; (* Trailing comma forbidden in () *)
+ArgList        = Expr , { "," , Expr } ;
+IndexSuffix    = "[" , Expr , "]" ;
+AttrSuffix     = "." , Ident ;
+
+Primary        = IntLit
+               | FloatLit
+               | StringLit
+               | "จริง"
+               | "เท็จ"
+               | "ว่าง"
+               | Ident
+               | "(" , Expr , ")"
+               | ListLit
+               | DictLit ;
+
+ListLit        = "[" , [ Expr , { "," , Expr } ] , "]" ; (* Trailing comma forbidden in [] *)
+DictLit        = "{" , [ DictEntry , { "," , DictEntry } , [ "," ] ] , "}" ; (* Optional trailing comma allowed ONLY in {} *)
+DictEntry      = Expr , ":" , Expr ;
+
+(* Lexical Terminals — WTT 2.0 checked BEFORE NFC *)
+IntLit         = AsciiDigit , { AsciiDigit } ; (* ASCII 0-9 only; Thai digits ๐-๙ forbidden as numeric literals -> E104 *)
+FloatLit       = AsciiDigit , { AsciiDigit } , "." , AsciiDigit , { AsciiDigit } ;
+StringLit      = '"' , { StringChar | EscapeSeq } , '"'
+               | "'" , { StringChar | EscapeSeq } , "'" ;
+EscapeSeq      = "\\" , ( "n" | "r" | "t" | "\\" | '"' | "'" | "u" , Hex4 ) ;
+Ident          = IdentStart , { IdentCont } ; (* NFC Thai / ASCII letter / '_', excluding 21 keywords *)
+Comment        = "//" , { ? any char except LF/CR ? } ;
+Newline        = "\r\n" | "\n" | "\r" ;

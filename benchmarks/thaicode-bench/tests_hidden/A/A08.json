@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "A08",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E204",
+    "line": 1,
+    "display_col": 7
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "ให้ย ก = 1\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E201",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_2",
+      "snippet": "ขณะที จริง\n    หยุด\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E201",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "นิยาม เพิ่มหนึ่ง(ก)\n    คืนค่า ก + 1\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E202",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "ให้ ก = 1\nถ้า ก > 0\n    แสดง(ก)\nมิฉะนั้น\n    แสดง(0)\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E301",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_5",
+      "snippet": "แสดง(ความยาว(\"กข\"))\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E301",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_6",
+      "snippet": "นิยาม บวกสาม(ก)\n    คืนค่า ก + 3\nจบ\nแสดง(บวกสาม(4))\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "7\n"
+    }
+  ]
+}

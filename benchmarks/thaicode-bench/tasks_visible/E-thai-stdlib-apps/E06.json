@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "E06",
+  "track": "E",
+  "difficulty": "L2",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "ตรวจจับ Naive ISO 8601 และวันที่ พ.ศ. ไม่ถูกต้อง (E505)",
+  "prompt_th": "จงตรวจสอบโค้ด ThaiCode ใน `candidate_snippet` แล้วจำแนกว่าเป็น `\"valid\"` หรือ `\"invalid\"` พร้อมระบุ `error_code`, `line`, และ `display_col` ใน `diagnosis_answer` (`มาตรฐาน/วันที่` ปฏิเสธ Naive datetime ที่ไร้เขตเวลา, วันที่ไม่มีอยู่จริง เช่น `29 ก.พ. 2568`, ปีเกิน `10542`, และชนิดผิดด้วย `E505`, Exit Code `65`)",
+  "required_modules": [
+    "มาตรฐาน/วันที่"
+  ],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "นำเข้า \"มาตรฐาน/วันที่\" เป็น ว\nว.อ่าน_ISO8601(\"2025-03-10T09:00:00\")\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "นำเข้า \"มาตรฐาน/วันที่\" เป็น ว\nให้ ผ = ว.อ่าน_ISO8601(\"2025-03-10T02:00:00Z\")\nแสดง(ผ[\"ปี_พศ\"], ผ[\"ชั่วโมง\"])\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2568 9\n"
+    },
+    {
+      "id": "vis_2",
+      "snippet": "นำเข้า \"มาตรฐาน/วันที่\" เป็น ว\nว.อ่าน_ISO8601(\"2025-03-10T09:00:00\")\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E505",
+      "expected_line": 2,
+      "expected_display_col": 1,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "มาตรฐาน/วันที่",
+    "E505",
+    "Naive ISO",
+    "invalid"
+  ]
+}

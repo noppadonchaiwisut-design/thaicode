@@ -1,0 +1,62 @@
+# ThaiCode v2.0.0: WASM/WASI แทน Pyodide, SQLite Parity (rusqlite/WASM), HTTP/TLS/Shutdown และ WASM Plugin Sandbox
+
+คู่มือปฏิบัติการระดับ AI Agent (Tier 2 Distilled Playbook) สำหรับย้ายรันไทม์ ThaiCode v2.0.0 (`thaicode-rs`) สู่ WebAssembly บนเบราว์เซอร์, รักษาความเท่าเทียมของฐานข้อมูล (SQLite Parity), วางเกราะป้องกันเครือข่าย HTTP/TLS และระบบปิดตัวบน Windows รวมถึงออกแบบแซนด์บ็อกซ์ปลั๊กอิน (Plugin Sandbox)
+
+## 1. ตารางตัดสินใจทางสถาปัตยกรรม (Architectural Decision Matrix)
+
+การออกแบบแกนรันไทม์และระบบเชื่อมต่อภายนอกของ ThaiCode v2.0.0 ยึดหลักลดขนาดไบนารีบนเว็บ, คงความเท่าเทียมระดับไบต์ข้ามแพลตฟอร์ม และบังคับใช้ความมั่นคงปลอดภัยแบบปฏิเสธไว้ก่อน (Default-Deny) ดังตารางตัดสินใจทั้ง 4 มิติ
+
+| มิติสถาปัตยกรรม | ทางเลือกที่ตัดสินใจใช้ | ทางเลือกที่ตัดออก / ชะลอ | เหตุผลและเงื่อนไขหลัก (ระบุไฟล์ที่มา) |
+| :--- | :--- | :--- | :--- |
+| **เป้าหมายคอมไพล์บนเว็บแทน Pyodide (WebAssembly Target)** | `wasm32-unknown-unknown` + `wasm-bindgen` CLI ตรง + `wasm-opt -Oz` | `wasm32-wasip2` + `jco`, `wasm32-wasip3`, `wee_alloc`, `wasm-pack` | เบราว์เซอร์ยังไม่รองรับ Component Model แบบ Native, `jco` ชะลอ browser P3 shim (มี.ค. 2026) และ `wee_alloc` มีบั๊กหน่วยความจำรั่วไหล (Memory Leak); ใช้ `dlmalloc` + อารีนาต่อรอบรัน (Per-Run Arena) และส่ง stdout แบบ chunked UTF-8 (`DR-V200-02`) |
+| **ความเท่าเทียมฐานข้อมูล (SQLite Parity & Thai Collation)** | `rusqlite` `0.44.0` (`libsqlite3-sys` `0.41.0` แก้ CVE-2026-119375) + `sqlite-wasm-rs` + `opfs-sahpool` + `collation_ver=1` | `Worker1`/`Promiser1` (เลิกใช้ 15 เม.ย. 2026), `WASMFS`, OS locale (`th_TH.utf8`), Live DB ใต้ Cloud Sync | รันโค้ด Rust ก้อนเดียวทั้ง Native/WASM; `opfs-sahpool` ไม่บังคับ COOP/COEP, หลบข้อจำกัด Safari < 17 และเร็วกว่า `opfs` ~3–4 เท่า; `collation_ver=1` อ้างอิง CLDR 48 + NECTEC บน Pure-Rust (`DR-V200-14`) |
+| **เซิร์ฟเวอร์/ไคลเอนต์ HTTP, TLS และ Windows Shutdown** | `hyper` `1.x` + `axum` `0.8.9` + `tokio` + `rustls` `0.23.x` (`aws-lc-rs` + `rustls-platform-verifier`) + `SetConsoleCtrlHandler` | `hyper` `0.14`/`rustls` `0.21–0.22` (ติด RustSec), `tokio::signal::windows::ctrl_close` (#6735), Decompression อัตโนมัติ | `ctrl_close` ของ Tokio คืนค่า handler ทันทีทำให้ Windows ยุติโปรเซสก่อน drain เสร็จ (~5 วินาที); ต้องใช้ native handler บล็อกด้วยตัวกั้นซิงโครไนซ์ (Sync Barrier) งบ ≤4 วินาที ภายใต้เครื่องสถานะ S0–S7 (`DR-V200-15`) |
+| **แซนด์บ็อกซ์ปลั๊กอิน (Plugin Sandbox)** | Wasmtime (Cranelift backend) + WASI 0.2 (`wasm32-wasip2`) + WIT UTF-8 ล้วน; Subprocess JSON-RPC สำหรับปลั๊กอิน Native/Python | Winch backend (CVE-2026-34987 Critical 9.0), `cargo-component` (archived 15 ธ.ค. 2026), Native C-ABI DLL (`libloading`), `node:wasi`, `ComponentizeJS` | ป้องกันปลั๊กอินล้มโฮสต์และคุมสิทธิ์ระดับความสามารถ (Capability-Based); ใช้ `cargo build --target wasm32-wasip2` คู่ `wit-bindgen`/`wkg`/`wac` แทน `cargo-component`; TinyGo reactor เป็นทางเลือกรอง (`DR-V200-19`) |
+
+## 2. ข้อกำหนดเชิงเทคนิคและสัญญาความปลอดภัย (Technical Specs & Security Contracts)
+
+### 2.1 เครือข่าย HTTP/TLS, SSRF และวงจรปิดระบบบน Windows (`DR-V200-15`)
+เนื่องจากการเรียก DNS มาตรฐานของ Rust (`ToSocketAddrs`) ผูกกับ `getaddrinfo` ของ libc และไม่มีจุดสลับตัวแปลงระดับโลก (Global DNS Resolver Hook) การควบคุมสิทธิ์เครือข่ายจึงต้องบังคับที่ชั้น HTTP Client Connector ทั้งหมด
+
+- **สิทธิ์เครือข่ายแบบปฏิเสธไว้ก่อน (`--allow-net` Default-Deny) และการปักหมุดดีเอ็นเอส (DNS Pinning):** แยกตรวจ 2 กรณีตาม OWASP: (1) กรณี Allowlist แปลงชื่อโดเมนเป็นตัวพิมพ์เล็ก ASCII แล้วเทียบตรงตัว (Exact Match) ห้ามใช้ substring/suffix และไม่ส่งคำถาม DNS ก่อนผ่านสิทธิ์; (2) กรณีเปิดกว้าง ดึงระเบียน A และ AAAA ทั้งหมด ตรวจทุก IP หลังทำ IP Canonicalization/Unmapping (รวม `::ffff:0:0/96`, NAT64, 6to4, `169.254.0.0/16`, `100.64.0.0/10`) แล้วผูกการเชื่อมต่อเข้ากับที่อยู่ที่ผ่านตรวจผ่าน `reqwest::dns::Resolve` หรือ `hyper-hickory` + `HttpsConnectorBuilder` เพื่อกัน DNS Rebinding พร้อมตรวจซ้ำทุก Redirect Hop และปิด Env Proxy อัตโนมัติ
+- **เกราะ TLS และ DoS:** เรียก `CryptoProvider::install_default()` ด้วย `aws-lc-rs` ตอนบูต, ใช้ `with_provider_and_platform_verifier()` บน `hyper-rustls` `0.27.11+` (`webpki-roots` สำหรับคอนเทนเนอร์ scratch), จำกัดจำนวนการเชื่อมต่อด้วย `Semaphore`, เปิด header timeout บน `axum-server` `0.9.2` (ซึ่งปิดค่าเริ่มต้น 30 วินาทีของ hyper ไว้), ใช้ `TimeoutLayer` + `RequestBodyTimeoutLayer` + `ResponseBodyTimeoutLayer`, ย้ายงานบล็อกเข้า `spawn_blocking` (กันขวาง HTTP/2 streams อื่นบน Task เดียว) และจำกัดจำนวน/ความยาว header ก่อนถึง hyper (บทเรียน RUSTSEC-2026-0631)
+- **ลำดับปิดระบบ S0–S7 (Proposed Mapping) บน Windows:** แยก `CTRL_C`/`CTRL_BREAK` (graceful drain) ออกจาก `CTRL_CLOSE`/`LOGOFF`/`SHUTDOWN` ที่ต้องลงทะเบียน native `SetConsoleCtrlHandler` เพื่อแจ้ง Tokio และบล็อกเธรดด้วยตัวกั้นซิงโครไนซ์ (Sync Barrier เช่น `Condvar`) ผ่านขั้น `S0` (Boot) → `S1` (Bind) → `S2` (Serving) → `S3` (Signal Captured) → `S4` (Stop Accepting + deadline ≤4 วินาที) → `S5` (Graceful Drain) → `S6` (Escalation/Flush & ปลด barrier) → `S7` (`ExitProcess`)
+
+### 2.2 ฐานข้อมูล SQLite Parity และ Thai Collation (`DR-V200-14`, `verified-invariants-core-and-unicode.md`)
+เพื่อให้ผลลัพธ์ฐานข้อมูลตรงกันทุกไบต์ระหว่างรันไทม์ Native และเบราว์เซอร์ ต้องตรึงเวอร์ชันเอนจิน, ตั้งค่าความปลอดภัยแบบเชิงลึก (Defense-in-Depth) และใช้ตัวเรียงลำดับภาษาไทยแบบกำหนดผลได้แน่นอน (Deterministic Thai Collation)
+
+- **ความเท่าเทียมของเอนจินและโปรไฟล์ความปลอดภัย (Security Profile):** ล็อก SQLite ≥ `3.54.0` (แก้ CVE-2026-119375) โดยส่ง `LIBSQLITE3_FLAGS` และ `SQLITE_WASM_RS_FLAGS` ชุดเดียวกัน (เช่น `SQLITE_ENABLE_MATH_FUNCTIONS`, `SQLITE_ENABLE_FTS5`), ลงทะเบียน `Connection::authorizer()` (`SQLITE_OK`/`SQLITE_DENY`/`SQLITE_IGNORE` ด้วย `&mut self + Send + 'static`), ตั้งค่า `Connection::set_limit()` ครบทั้ง 15 หมวด `Limit` (`0–14` รวม `VDBE_OP`, `ATTACHED`, `SCHEMA`, `TRIGGER_STEPS`), และบังคับ `set_db_config()`: `DEFENSIVE=true`, `TRUSTED_SCHEMA=false`, `DQS_DML=false`, `DQS_DDL=false`, `ENABLE_ATTACH_CREATE=false`, `ENABLE_ATTACH_WRITE=false`
+- **การจัดเก็บถาวรบนเว็บ (OPFS) และ Cloud Sync:** บนเว็บใช้ `sqlite3InitModule()` ใน Dedicated ES Module Worker ร่วมกับ `opfs-sahpool` โดย **ต้องปิด auto-wipe** (รองรับตั้งแต่ SQLite `3.54`) และประสานหลายแท็บผ่าน Web Locks + `PoolUtil.pauseVfs()`/`unpauseVfs()` (ปิด handle ทั้งหมดก่อน pause); บน Native ใช้ `WAL + FULL` บนดิสก์โลคัลเท่านั้น และใช้ Online Backup API หรือ `VACUUM INTO` สำหรับการสำรอง/ซิงก์
+- **ตัวเรียงลำดับภาษาไทย (`collation_ver=1`):** พัฒนา Pure-Rust sort-key แบบ 4-pass อิง CLDR 48 และ NECTEC (สลับสระหน้า `U+0E40–U+0E44` และเทียบ Level 4 ด้วย UTF-8 binary tie-breaker) โดยรักษากฎ Unicode จาก `verified-invariants-core-and-unicode.md` (ตรวจ WTT 2.0 Level 2 ก่อน NFC และห้ามใช้ NFKC เพราะสลาย `U+0E33`)
+
+### 2.3 ปลั๊กอิน WASI 0.2 / WIT และ Fuel vs Epoch Interruption (`DR-V200-19`, `DR-V200-02`)
+การจำกัดทรัพยากรทั้งฝั่ง Web Playground และระบบปลั๊กอิน Wasmtime ต้องกำหนดเพดานหน่วยความจำและกลไกตัดการทำงานอย่างชัดเจน เพื่อไม่ให้โค้ดภายนอกยึด CPU หรือทำลายขอบเขตความปลอดภัยของโฮสต์
+
+- **สัญญา WIT และ WebAssembly Playground:** กำหนดให้ WIT ใช้ชนิด `string` แบบ **UTF-8 ล้วน** (หลีกเลี่ยงพื้นผิวช่องโหว่ UTF-16 จากประกาศ เม.ย. 2026), ส่งข้อมูลไบนารีผ่าน `list<u8>` และจัดการทรัพยากรผ่าน `own` resource handle (ตรวจความเป็นเจ้าของทั้ง static/dynamic ลดความเสี่ยง use-after-free); ส่วน Playground บนเบราว์เซอร์ใช้ `panic = "abort"` คู่ `--force-enable-abort-handler` และกำหนดหน่วยความจำเริ่มต้น `initial = 64` หน้า (4 MiB) กับเพดาน `max = 1,024–2,048` หน้า (64–128 MiB)
+- **การคุมทรัพยากร (`StoreLimitsBuilder`) และหยุดการทำงาน:** กำหนด `memory_size`, `table_elements`, `memories`, `tables`, `instances` (ค่าเริ่มต้นของ `memory_size`/`table_elements` คือไม่จำกัด และจำนวนอื่นอยู่ที่ 10,000) พร้อมเปิด `trap_on_grow_failure(true)` ทุก Store; ใช้ **Epoch Interruption** (`engine.increment_epoch()`, ช้าลง ~10%) เป็นค่าเริ่มต้นสำหรับปลั๊กอินทั่วไป และใช้ **Fuel Metering** (`consume_fuel(true)` + ปิด `memory_init_cow`) เฉพาะปลั๊กอินที่ต้องการความแน่นอนซ้ำได้ (Determinism) ข้ามแพลตฟอร์ม
+
+## 3. เช็กลิสต์ตรวจรับอัตโนมัติ (Acceptance Criteria) และข้อห้ามเด็ดขาด (Guardrails)
+
+### 3.1 เช็กลิสต์ตรวจรับอัตโนมัติ (Acceptance Criteria)
+เกณฑ์ตรวจรับต่อไปนี้ต้องผ่านในระบบ CI และสภาพแวดล้อมจำลองก่อนเปิดตัว ThaiCode v2.0.0 ในทุกเป้าหมายแพลตฟอร์ม
+
+1. **WASM & Cross-Origin Isolation (`DR-V200-02`, `DR-V200-14`):** ตรวจ response headers มีทั้ง `Content-Type: application/wasm`, `COEP: require-corp` และ `COOP: same-origin` จนได้ `crossOriginIsolated === true`; รันชุด `conformance/` (52/52) ผ่านบน `.wasm`, ทดสอบส่งสตริงไทย 3 ไบต์และ Emoji 4 ไบต์ข้ามขอบ chunk โดยไม่มี `U+FFFD`, และรันซ้ำ 100 รอบใน Worker เดียวโดยไม่เกิด detached `ArrayBuffer`
+2. **SQLite Parity & Collation (`DR-V200-14`):** ตรวจ `sqlite3_libversion() >= 3.54.0` และผล `PRAGMA compile_options;` ตรงกันทุกเป้าหมายใน CI; ทดสอบ `collation_ver=1` ด้วย golden-vector ตรงกันทุกไบต์บน Windows/Linux/WASM; และทดสอบปิด `opfs-sahpool` auto-wipe เมื่อเกิด error
+3. **HTTP/SSRF/Shutdown (`DR-V200-15`):** ทดสอบเวกเตอร์ SSRF (IPv4-mapped/NAT64/6to4, alternate IP encodings, DNS rebinding TTL=0, 302 redirect ไป `169.254.169.254`) ต้องถูกบล็อก 100%; และทดสอบส่ง `CTRL_CLOSE_EVENT` จริงบน Windows runner ยืนยัน graceful drain จบภายใน ≤4 วินาที
+4. **Wasmtime Plugin Sandbox (`DR-V200-19`):** ยืนยัน `WasiCtx` ไม่เรียก `inherit_network()`, เปิดเฉพาะ preopened dirs สิทธิ์น้อยที่สุด, ทดสอบ `StoreLimitsBuilder` ตัด OOM และ Epoch/Fuel ตัด infinite loop ได้โดยไม่ล้มโฮสต์ รวมถึงทดสอบบน Windows ARM64
+
+### 3.2 ข้อห้ามเด็ดขาด (Guardrails)
+เพื่อป้องกันความล้มเหลวเงียบและช่องโหว่ระดับรันไทม์ ทีมพัฒนาและ AI Agent ต้องปฏิบัติตามข้อห้ามเชิงโครงสร้างต่อไปนี้อย่างเคร่งครัด
+
+- **ห้ามใช้ใน WASM Core & Toolchain:** ห้ามใช้ `wee_alloc`, ห้ามเรียก `Atomics.wait()` บน Main Thread, ห้ามถือ `RefMut` ข้าม host callback/await ภายใต้ `panic = "abort"`, ห้ามใช้ `cargo-component`, ห้ามเปิด Winch backend สำหรับปลั๊กอินไม่น่าเชื่อถือ และห้ามเปิด `libloading` ให้ปลั๊กอินภายนอก
+- **ห้ามใช้ใน SQLite & Unicode:** ห้ามวางไฟล์ live `.db` (ทั้ง WAL และ TRUNCATE) ใต้โฟลเดอร์ Cloud Sync/OneDrive, ห้ามปล่อย `opfs-sahpool` auto-wipe เปิดทิ้งไว้, ห้ามใช้ `Worker1`/`Promiser1` หรือ `WASMFS`, และห้ามทำ NFKC/NFC ก่อนตรวจ WTT 2.0 Level 2
+- **ห้ามใช้ใน HTTP/TLS & Shutdown:** ห้ามใช้ `config_no_verify()` หรือ TLS downgrade, ห้ามเปิด automatic request decompression โดยไม่มีตัวนับไบต์หลังคลาย (Stream Cap), และห้ามพึ่ง `tokio::signal::windows::ctrl_close` แทน native `SetConsoleCtrlHandler` สำหรับปิดระบบแบบนุ่มนวล
+
+## 4. จุดที่ต้นฉบับยังขัดแย้งหรือไม่มีข้อสรุป (`[Information Gap]` / `[UNVERIFIED — DROP]`)
+
+รายการต่อไปนี้คือช่องว่างข้อมูลและข้อขัดแย้งจากแหล่งข้อมูลต้นฉบับที่ต้องตรวจยืนยันเพิ่มเติมหรือคัดทิ้งก่อนแช่แข็งสเปก ThaiCode v2.0.0
+
+- **ไฟล์สเปกที่ไม่พบในสมุดโน้ตนี้ (`[Information Gap]`):** ไม่พบไฟล์ `02-thaicode-cli-contract-spec-v1.0.md` ในรายการแหล่งข้อมูลของสมุดโน้ต จึงไม่สามารถสอบทานตาราง Exit Code กับสเปก CLI Contract v1.0 ได้โดยตรง
+- **ความขัดแย้งและจุดขาดหลักฐานด้าน SQLite (`[Information Gap]`):** รายงาน `libsqlite3-sys` `0.41.0` ระบุ SQLite `3.54.0` (#1913) ขัดกับบันทึก `0.39.1` ที่ระบุ `3.54.1`; ยังไม่ยืนยันเวอร์ชัน SQLite ภายใน `sqlite-wasm-rs` `0.7.1`, `sqlcipher-src =421.0.0` และ CPython `3.13/3.14`; ไม่ยืนยันการเปิด `SQLITE_ENABLE_FTS5` โดยดีฟอลต์, การเปิด `setconfig` ใน Python `3.13–3.14`, และลายเซ็น `Connection::create_collation` บน `rusqlite` `0.44.0`; มีข้อต่างระหว่าง NECTEC กับ CLDR 48 เรื่องตำแหน่งพินทุ (`U+0E3A`) ที่ต้องแช่แข็งกฎใน `collation_ver=1`
+- **ช่องว่างด้าน HTTP/TLS และ Windows Shutdown (`[Information Gap]`):** ไม่พบสเปกทางการของเครื่องสถานะ `S0–S7` เฉพาะของ ThaiCode (ตารางใน `DR-V200-15` เป็นข้อเสนอเทียบเคียง), ไม่ยืนยัน API จำกัดขนาดผลลัพธ์หลังคลายของ `tower-http` `0.7.1` `DecompressionLayer`, พฤติกรรม `HTTP_PROXY` คู่กับ `reqwest::dns::Resolve`, การรองรับ RFC 8441 ใน `axum` `0.8.9`, รายละเอียด `SNYK-RUST-RUSTLS-20883247` และ `CVE-2026-147483`, รวมถึงขีดจำกัด ~5 วินาทีและข้อจำกัด `gdi32.dll`/`user32.dll` บน Windows มาจากรายงานชุมชน/ข้อความถูกตัดตอน
+- **ช่องว่างด้าน WASM, Plugins และ Benchmark (`[Information Gap]` / `[PENDING BENCHMARK]`):** มาตรฐาน Component Model ยังเป็น preview (ไม่พบประกาศ 1.0 จนถึง 1 ธ.ค. 2026), ไม่ทราบสถานะ `jco` browser P3 shim หลัง 19 มี.ค. 2026, ไม่ทราบรายละเอียดเต็มของ `CVE-2026-27572` และพฤติกรรม Windows NTFS junctions/reparse points ใน `cap-primitives` (`wasmtime-wasi`), รวมถึงยังไม่มีผลวัดขนาด `.wasm` จริง (เช่น `@sqlite.org/sqlite-wasm` `3.55.0-build1`, `preview2-shim`, `componentize-py`) และ benchmark ข้ามแพลตฟอร์มบนฮาร์ดแวร์เดียวกัน (`[UNVERIFIED — DROP]` สำหรับตัวเลขที่อ้างอิงจากผู้พัฒนาเองโดยไร้ repo ทดสอบ เช่น ตารางความหน่วง `sockudo-ws` ที่ผลรวมย่อย 9.3 ms ไม่ตรงยอดรวม 10.2 ms)

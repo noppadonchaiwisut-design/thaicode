@@ -1,0 +1,55 @@
+# ThaiCode v2.1.0 libFuzzer Seed Dictionary (DR-V21-07)
+# Covers: 21 NFC keywords, Thai WTT 2.0 combining marks, U+0E33 SARA AM,
+# BiDi/Default_Ignorable edge bytes, Decimal GDA boundaries, Fuel loops, and thaicode.lock v1.0.
+
+kw_let="ให้"
+kw_if="ถ้า"
+kw_elif="หรือถ้า"
+kw_else="ไม่งั้น"
+kw_while="ขณะที่"
+kw_for="สำหรับ"
+kw_to="ถึง"
+kw_def="นิยาม"
+kw_ret="คืนค่า"
+kw_end="จบ"
+kw_and="และ"
+kw_or="หรือ"
+kw_not="ไม่"
+kw_true="จริง"
+kw_false="เท็จ"
+kw_null="ว่าง"
+kw_break="หยุด"
+kw_cont="ข้าม"
+kw_import="นำเข้า"
+kw_from="จาก"
+kw_as="เป็น"
+
+# Thai Unicode / WTT 2.0 / U+0E33 / NFC / BiDi boundaries
+thai_sara_am="คำ"
+thai_sara_am_nfd="ค\xE0\xB9\x8D\xE0\xB8\xB2"
+thai_wtt_bad="ก\xE0\xB9\x88\xE0\xB8\xB8"
+thai_wtt_ok="ก\xE0\xB8\xB8\xE0\xB9\x88"
+thai_5_marks="ก\xE0\xB8\xB8\xE0\xB9\x88\xE0\xB9\x89\xE0\xB9\x8A\xE0\xB9\x8B"
+thai_bidi_rlo="\xE2\x80\xAE"
+thai_bom="\xEF\xBB\xBF"
+thai_zwsp="\xE2\x80\x8B"
+thai_emoji="🚀🇹🇭"
+
+# Stdlib 8 Modules & Decimal GDA Edge Cases
+mod_baht="\"มาตรฐาน/เงินบาท\""
+mod_date="\"มาตรฐาน/วันที่\""
+mod_bytes="\"มาตรฐาน/ไบต์\""
+mod_sql="\"มาตรฐาน/ฐานข้อมูล\""
+mod_web="\"มาตรฐาน/เว็บ\""
+mod_res="\"มาตรฐาน/ทรัพยากร\""
+dec_zero="0.00"
+dec_neg_zero="-0.00"
+dec_half="0.005"
+dec_huge="9999999999999999999999999999.99"
+dec_tiny="0.0000000000000000000000000001"
+
+# Fuel & Deep Nesting Seeds
+loop_inf="ขณะที่ จริง\nจบ"
+call_show="แสดง("
+lock_hdr="lock-version = \"1.0\""
+lock_pol="build-policy = \"none\""

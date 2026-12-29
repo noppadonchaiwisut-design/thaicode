@@ -1,0 +1,108 @@
+// ThaiCode v2.1.0 Cryptographic Host Interface Contract (`DR-SEC-E4-01`, `DR-SEC-E4-02`)
+//
+// Security Invariants:
+// - Async-First WIT Component Model interface (ZERO dependency on Phase-1 `wasi-crypto`)
+// - Self-Contained Sealed Envelope: NO caller-supplied nonce parameter on AEAD `seal`/`open`
+// - Mandatory AAD byte-length cap (`aad-too-large` -> E861)
+// - Ed25519 signature verification strictly uses `verify-strict` (rejects malleable signatures -> E862)
+// - Crypto-Agility algorithm IDs prepared for Hybrid PQ/T (`X25519MLKEM768`, `X-Wing`, `ML-DSA`, `SLH-DSA`)
+//   in v2.2.0+; explicitly excludes non-FIPS drafts (`FN-DSA`, `HQC`).
+
+package thaicode:crypto@0.1.0;
+
+interface types {
+    /// Crypto-agile algorithm identifier registry (NIST CSWP 39 / IR 8547 aligned).
+    enum algorithm-id {
+        aead-aes-256-gcm,
+        aead-chacha20-poly1305,
+        sig-ed25519,
+        sig-ml-dsa-65,
+        sig-slh-dsa-sha2-128s,
+        hybrid-kem-x25519-mlkem768,
+        hybrid-kem-xwing,
+    }
+
+    /// Opaque key handle managed inside host Zero-GC Arena (`secrecy::SecretBox`).
+    /// Raw secret key bytes NEVER cross the WIT boundary into guest linear memory.
+    type key-handle = u64;
+
+    /// Self-contained sealed envelope (version + alg + host-generated CSPRNG nonce + ciphertext + tag).
+    record sealed-envelope {
+        format-version: u8,
+        algorithm: algorithm-id,
+        envelope-bytes: list<u8>,
+    }
+
+    enum crypto-error {
+        wit-lockstep-mismatch,
+        aad-too-large,
+        invalid-signature-strict,
+        authentication-failed,
+        unsupported-algorithm,
+        invalid-key-handle,
+        key-validation-failed,
+    }
+}
+
+interface aead {
+    use types.{algorithm-id, key-handle, sealed-envelope, crypto-error};
+
+    /// Maximum allowed Associated Authenticated Data (AAD) length in bytes (64 KiB cap).
+    max-aad-bytes: func() -> u32;
+
+    /// Seal plaintext into a self-contained envelope.
+    /// Host generates CSPRNG nonce internally; caller MUST NOT supply a nonce.
+    seal: func(
+        key: key-handle,
+        algorithm: algorithm-id,
+        plaintext: list<u8>,
+        aad: list<u8>,
+    ) -> result<sealed-envelope, crypto-error>;
+
+    /// Verify authentication tag and open a self-contained sealed envelope.
+    open: func(
+        key: key-handle,
+        envelope: sealed-envelope,
+        aad: list<u8>,
+    ) -> result<list<u8>, crypto-error>;
+}
+
+interface signature {
+    use types.{algorithm-id, key-handle, crypto-error};
+
+    /// Strict verification (`verify_strict` for Ed25519; rejects malleable / small-order signatures).
+    verify-strict: func(
+        algorithm: algorithm-id,
+        public-key: list<u8>,
+        message: list<u8>,
+        signature: list<u8>,
+    ) -> result<bool, crypto-error>;
+
+    /// Sign message using an opaque host-managed key handle (never exposing raw secret material).
+    sign: func(
+        key: key-handle,
+        algorithm: algorithm-id,
+        message: list<u8>,
+    ) -> result<list<u8>, crypto-error>;
+}
+
+interface hybrid-kem {
+    use types.{algorithm-id, key-handle, crypto-error};
+
+    record encapsulate-output {
+        ciphertext: list<u8>,
+        shared-secret-handle: key-handle,
+    }
+
+    /// Hybrid PQ/T key encapsulation (validates ML-KEM encapsulation key per FIPS 203 §7.2).
+    encapsulate: func(
+        algorithm: algorithm-id,
+        recipient-public-key: list<u8>,
+    ) -> result<encapsulate-output, crypto-error>;
+}
+
+world thaicode-crypto-host {
+    import aead;
+    import signature;
+    import hybrid-kem;
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "task_id": "L10",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "valid",
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "ให้ พ = {\n    \"ก\": 1,\n}\nแสดง(พ[\"ก\"])\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "1\n"
+    }
+  ]
+}

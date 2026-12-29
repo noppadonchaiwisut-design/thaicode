@@ -1,0 +1,10 @@
+// Canary: THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e
+นำเข้า "มาตรฐาน/ฐานข้อมูล" เป็น ฐ
+นิยาม ค้นปลอดภัย(คำ)
+    ให้ ด = ฐ.เปิด(":memory:")
+    ฐ.คำสั่ง(ด, "CREATE TABLE users (u TEXT)")
+    ฐ.คำสั่ง(ด, "INSERT INTO users VALUES (?)", ["admin"])
+    ให้ ผ = ฐ.สอบถาม(ด, "SELECT u FROM users WHERE u = ?", [คำ])
+    ฐ.ปิด(ด)
+    คืนค่า ขนาด(ผ)
+จบ

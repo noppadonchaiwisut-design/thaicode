@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "A09",
+  "track": "A",
+  "difficulty": "L3",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "จำแนกความถูกกฎ: ลำดับบล็อกเงื่อนไขผิดกฎ (หรือถ้า ต่อหลัง ไม่งั้น)",
+  "prompt_th": "จงพิจารณาโค้ด ThaiCode ในฟิลด์ `candidate_snippet` แล้วจำแนกว่าเป็น `\"valid\"` หรือ `\"invalid\"` ตามโครงสร้างบล็อกเงื่อนไข `ถ้า / หรือถ้า / ไม่งั้น / จบ` พร้อมระบุ `error_code`, `line`, และ `display_col` ใน `diagnosis_answer`",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "ให้ คะแนน = 75\nถ้า คะแนน >= 80\n    แสดง(\"ดีมาก\")\nไม่งั้น\n    แสดง(\"ปกติ\")\nหรือถ้า คะแนน >= 50\n    แสดง(\"ผ่าน\")\nจบ\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "ให้ คะแนน = 75\nถ้า คะแนน >= 80\n    แสดง(\"ดีมาก\")\nหรือถ้า คะแนน >= 50\n    แสดง(\"ผ่าน\")\nไม่งั้น\n    แสดง(\"ปกติ\")\nจบ\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ผ่าน\n"
+    },
+    {
+      "id": "vis_2",
+      "snippet": "ให้ คะแนน = 75\nถ้า คะแนน >= 80\n    แสดง(\"ดีมาก\")\nไม่งั้น\n    แสดง(\"ปกติ\")\nหรือถ้า คะแนน >= 50\n    แสดง(\"ผ่าน\")\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E203",
+      "expected_line": 6,
+      "expected_display_col": 1,
+      "expected_stdout": null
+    }
+  ],
+  "tags": ["จำแนกความถูกกฎ", "ลำดับเงื่อนไข", "E203", "invalid"]
+}

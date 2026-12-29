@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "task_id": "L04",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E204",
+    "line": 1,
+    "display_col": 12
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "แสดง(1 < 2 และ 2 < 3)\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "จริง\n"
+    }
+  ]
+}

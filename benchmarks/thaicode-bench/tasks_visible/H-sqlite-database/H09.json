@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "H09",
+  "track": "H",
+  "difficulty": "L3",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "สำรองฐานข้อมูลลงไฟล์ใหม่และตรวจข้อมูลปลายทาง",
+  "prompt_th": "นำเข้า \"มาตรฐาน/ฐานข้อมูล\" เป็น ฐ แล้วเขียนฟังก์ชัน สำรองและอ่าน(ปลายทาง) สร้างฐานข้อมูลไฟล์ source.db สำรองไปปลายทาง แล้วเปิดปลายทางอ่านค่า",
+  "required_modules": [
+    "มาตรฐาน/ฐานข้อมูล"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(สำรองและอ่าน(\"bak.db\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2569\n"
+    }
+  ],
+  "tags": [
+    "มาตรฐาน/ฐานข้อมูล"
+  ]
+}

@@ -1,0 +1,23 @@
+[package]
+name = "tc-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tc-core.workspace = true
+tc-unicode.workspace = true
+tc-decimal.workspace = true
+tc-syntax.workspace = true
+tc-compiler.workspace = true
+tc-vm.workspace = true
+tc-stdlib.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen = "=0.2.131"

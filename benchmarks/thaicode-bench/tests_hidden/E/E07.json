@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "E07",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "ให้ ผ = คำนวณยอดเงินบาท(\"10.025\", \"0\", 1, \"HALF_UP\")\nแสดง(ผ[\"ยอดก่อนภาษี\"], ผ[\"ยอดรวม\"], ผ[\"ยอดรวมไทย\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "10.03 10.03 ๑๐.๐๓\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "ให้ ผ = คำนวณยอดเงินบาท(\"-๑๐๐.๐๐\", \"0\", 3, \"HALF_UP\")\nแสดง(ผ[\"ยอดรวม\"], ผ[\"งวด\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "-100.00 [\"-33.34\", \"-33.33\", \"-33.33\"]\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "ให้ ผ = คำนวณยอดเงินบาท(\"๒,๕๐๐.๕๐\", \"7\", 2, \"HALF_UP\")\nแสดง(ผ[\"ยอดก่อนภาษี\"], ผ[\"ภาษี\"], ผ[\"ยอดรวม\"], ผ[\"งวด\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2500.50 175.04 2675.54 [\"1337.77\", \"1337.77\"]\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "ให้ ผ = คำนวณยอดเงินบาท(\"100.00\", \"7\", 4, \"HALF_EVEN\")\nแสดง(ผ[\"ยอดรวม\"], ผ[\"งวด\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "107.00 [\"26.75\", \"26.75\", \"26.75\", \"26.75\"]\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "ให้ ผ = คำนวณยอดเงินบาท(\"๐.๐๐\", \"7\", 3, \"HALF_UP\")\nแสดง(ผ[\"ยอดรวม\"], ผ[\"ยอดรวมไทย\"], ผ[\"งวด\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0.00 ๐.๐๐ [\"0.00\", \"0.00\", \"0.00\"]\n"
+    }
+  ]
+}

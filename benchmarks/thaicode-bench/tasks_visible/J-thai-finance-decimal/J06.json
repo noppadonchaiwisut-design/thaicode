@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "J06",
+  "track": "J",
+  "difficulty": "L2",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "แปลงยอดเงินบาทเป็นเลขไทยหลังลบส่วนลด",
+  "prompt_th": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง แล้วเขียนฟังก์ชัน หักส่วนลดเลขไทย(ราคา, ส่วนลด) คืนผลเป็นเลขไทย",
+  "required_modules": [
+    "มาตรฐาน/เงินบาท"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(หักส่วนลดเลขไทย(\"100.00\", \"25.50\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "๗๔.๕๐\n"
+    }
+  ],
+  "tags": [
+    "มาตรฐาน/เงินบาท"
+  ]
+}

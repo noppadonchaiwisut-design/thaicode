@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "D05",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(จำลองรับจ่าย([]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "แสดง(จำลองรับจ่าย([-10, -5, 0]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "คลัง.รีเซ็ต()\nแสดง(คลัง.เพิ่มยอด(8), คลัง.หักยอด(3), คลัง.ดูยอด())",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "8 5 5\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "แสดง(จำลองรับจ่าย([100, -40, -70, 25]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "25\n"
+    },
+    {
+      "id": "hid_5",
+      "snippet": "นำเข้า \"ตัวนับคลัง.thc\" เป็น คลัง\nคลัง.ดูยอด = 1\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E205",
+      "expected_stdout": null
+    }
+  ]
+}

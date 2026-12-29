@@ -1,0 +1,32 @@
+<Configuration>
+  <!--
+    ThaiCode v1.0.0 Clean-VM Windows Sandbox QA Template
+    Requires Windows 10/11 Pro or Enterprise with Windows Sandbox feature enabled.
+    Before launching, copy `thc-setup-win-x64.exe` and `e2e-installer.Tests.ps1`
+    into HostFolder `C:\thaicode-sandbox\in` (ReadOnly inside sandbox) and create
+    an empty `C:\thaicode-sandbox\out` folder to collect logs and `e2e-summary.json`.
+  -->
+  <VGpu>Disable</VGpu>
+  <Networking>Disable</Networking>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+  <ProtectedClient>Enable</ProtectedClient>
+  <PrinterRedirection>Disable</PrinterRedirection>
+  <ClipboardRedirection>Disable</ClipboardRedirection>
+  <MemoryInMB>4096</MemoryInMB>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>C:\thaicode-sandbox\in</HostFolder>
+      <SandboxFolder>C:\sandbox_in</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\thaicode-sandbox\out</HostFolder>
+      <SandboxFolder>C:\sandbox_out</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\sandbox_in\e2e-installer.Tests.ps1 -InstallerPath C:\sandbox_in\thc-setup-win-x64.exe -LogDir C:\sandbox_out -RunUninstall -SkipDefenderScan</Command>
+  </LogonCommand>
+</Configuration>

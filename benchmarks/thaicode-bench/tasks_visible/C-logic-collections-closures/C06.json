@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "C06",
+  "track": "C",
+  "difficulty": "L2",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "ฟังก์ชันเรียกซ้ำภายในพร้อมตารางจำค่าแบบ Closure (นับวิธีขึ้นบันได)",
+  "prompt_th": "จงเขียนฟังก์ชัน ThaiCode ชื่อ `นับวิธีขึ้นบันได(จำนวนขั้น)` เพื่อคำนวณจำนวนวิธีเดินขึ้นบันได `จำนวนขั้น` ขั้น โดยแต่ละก้าวเดินได้ `1`, `2`, หรือ `3` ขั้น ตามกติกา:\n1. ถ้า `จำนวนขั้น < 0` ให้คืนค่า `0`\n2. ค่าฐาน: `f(0) = 1`, `f(1) = 1`, `f(2) = 2` และสำหรับ `n >= 3`: `f(n) = f(n - 1) + f(n - 2) + f(n - 3)`\n3. ต้องใช้ฟังก์ชันเรียกซ้ำภายในร่วมกับพจนานุกรมจำค่า (`ThaiDict` memoization) ผ่าน Closure เพื่อให้รองรับ `จำนวนขั้น` สูงสุดถึง `25` ได้รวดเร็วไม่หมดเวลา\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของไฟล์)",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "def",
+    "return",
+    "elif",
+    "else",
+    "ฟังก์ชัน",
+    "มิฉะนั้น"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(นับวิธีขึ้นบันได(0), นับวิธีขึ้นบันได(1), นับวิธีขึ้นบันได(3))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "1 1 4\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(นับวิธีขึ้นบันได(5))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "13\n"
+    }
+  ],
+  "tags": [
+    "ฟังก์ชันเรียกซ้ำ",
+    "Closure",
+    "Memoization",
+    "ThaiDict"
+  ]
+}

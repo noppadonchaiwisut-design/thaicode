@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "B09",
+  "track": "B",
+  "difficulty": "L3",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "ตรวจจับลิเทอรัลเลขไทยและรูปตัวระบุต้องห้าม E104 (เลขไทย, เเ, สระอำแยก)",
+  "prompt_th": "จงตรวจสอบโค้ด ThaiCode ในฟิลด์ `candidate_snippet` แล้วจำแนกว่าเป็น `\"valid\"` หรือ `\"invalid\"` พร้อมระบุ `error_code`, `line`, และ `display_col` ใน `diagnosis_answer` ข้อควรระวัง: ลิเทอรัลตัวเลขต้องใช้เลขอารบิก `0-9` เท่านั้น ห้ามใช้เลขไทย `๐-๙` เป็นลิเทอรัลตัวเลขตรงๆ หรือขึ้นต้นชื่อตัวแปร ห้ามใช้สระเอซ้อน `เเ` และห้ามใช้สระอำรูปแยก (`E104`) แต่เลขไทยท้ายชื่อตัวแปร (เช่น `รหัส๑`) ถือว่าถูกต้อง",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "ให้ รหัสคลัง = \"กข\"\nให้ น้ำหนัก = ๒๕๐\nแสดง(รหัสคลัง)\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "ให้ รหัส๑ = 250\nแสดง(รหัส๑)\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "250\n"
+    },
+    {
+      "id": "vis_2",
+      "snippet": "ให้ รหัสคลัง = \"กข\"\nให้ น้ำหนัก = ๒๕๐\nแสดง(รหัสคลัง)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E104",
+      "expected_line": 2,
+      "expected_display_col": 12,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "Negative Error-Code",
+    "E104",
+    "เลขไทย",
+    "สระเอซ้อน",
+    "invalid"
+  ]
+}

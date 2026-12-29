@@ -1,0 +1,159 @@
+{
+  "name": "thaicode-syntax",
+  "displayName": "%thaicode.displayName%",
+  "description": "%thaicode.description%",
+  "version": "2.1.1",
+  "publisher": "thaicode",
+  "icon": "media/icon.png",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thaicode-lang/thaicode.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "keywords": [
+    "thaicode",
+    "thai",
+    "thc",
+    "syntax",
+    "diagnostics",
+    "ไทยโค้ด"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "%thaicode.untrustedWorkspaces.desc%",
+      "restrictedConfigurations": [
+        "thaicode.executablePath",
+        "thaicode.diagnostics.docsBaseUrl"
+      ]
+    }
+  },
+  "activationEvents": [
+    "onLanguage:thaicode"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "thaicode",
+        "aliases": [
+          "ThaiCode",
+          "thaicode",
+          "ไทยโค้ด"
+        ],
+        "extensions": [
+          ".thc"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "thaicode",
+        "scopeName": "source.thaicode",
+        "path": "./syntaxes/thaicode.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "thaicode",
+        "path": "./snippets/thaicode.json"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "thaicode",
+        "label": "ThaiCode Debugger (thc dap)",
+        "languages": [
+          "thaicode"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Path to .thc file to debug"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          }
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "thaicode.openVirtualEnglishView",
+        "title": "ThaiCode: Open Virtual English View (Read-Only)"
+      }
+    ],
+    "configuration": {
+      "title": "ThaiCode (ไทยโค้ด)",
+      "properties": {
+        "thaicode.bilingual.mode": {
+          "type": "string",
+          "enum": ["native", "assist", "virtual"],
+          "default": "native",
+          "description": "Bilingual display mode: native (Mode 0, default), assist (Mode 1 Inlay Hints for 94 fixed symbols), or virtual (Mode 2 thc-en:// read-only view)"
+        },
+        "thaicode.executablePath": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "%thaicode.config.executablePath%"
+        },
+        "thaicode.diagnostics.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%thaicode.config.diagnosticsEnabled%"
+        },
+        "thaicode.diagnostics.timeoutSeconds": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0.5,
+          "maximum": 30,
+          "description": "%thaicode.config.timeoutSeconds%"
+        },
+        "thaicode.diagnostics.docsBaseUrl": {
+          "type": "string",
+          "default": "https://thaicode.pages.dev/reference/errors/",
+          "description": "%thaicode.config.docsBaseUrl%"
+        },
+        "thaicode.lsp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable native ThaiCode v2.0.0 LSP 3.17 language server (thc lsp)"
+        },
+        "thaicode.dap.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable separate-process ThaiCode v2.0.0 DAP debugger (thc dap)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# ThaiCode v2.1.0 Cloudflare Pages Headers — Documentation Site (DR-V21-03)
+# Invariants:
+# - <= 100 rules, every line < 1,000 chars
+# - Explicit `Content-Type: application/wasm` + `wasm-unsafe-eval` CSP (NO `unsafe-eval`)
+# - `immutable` cache strictly on hashed assets ONLY (NEVER on HTML)
+# - Intentionally NO global `Cross-Origin-Embedder-Policy: require-corp` on docs pages
+#   (Playground isolation headers remain scoped exclusively in `web/_headers`).
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_pagefind/*
+  Cache-Control: public, max-age=3600
+
+/*.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=31536000, immutable

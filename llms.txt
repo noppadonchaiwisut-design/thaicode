@@ -1,0 +1,19 @@
+# ThaiCode (ไทยโค้ด) v2.1.1
+
+> General-purpose Thai programming language (`.thc`, lang_spec v2.0.0, CLI Contract v1.0) with 21 canonical Thai keywords, 16 core built-ins, 8 Thai standard library modules (57 functions: File, JSON, BE Date, Decimal Baht, Bytes, Resource, SQLite DB, Web HTTP), and deterministic JSON diagnostics (`thc check --json`).
+
+Always load the compact context file first before writing `.thc` code, then verify every snippet with `thc check --json` (max 3 repair loops; stop immediately on Exit 70).
+
+## Core AI Context
+- [Compact AI Context (Always-Load, 6-10 KB)](docs/ai/llms-compact.md): Edge-pinned rules, 21 keywords, 16 built-ins, 8 stdlib modules (57 funcs), Mini-EBNF, contrastive Python-vs-ThaiCode pairs.
+- [Full AI Reference](docs/ai/llms-full.txt): Complete self-contained specification, options, CLI contract, and runnable golden examples.
+- [Error Code Reference (E101-E899)](docs/ai/errors.md): Every diagnostic code, stage, exit code, and targeted fix anchor.
+
+## Language & CLI Specifications
+- [ThaiCode Language Specification v2.0.0](docs/specs/02-thaicode-language-spec-v2.0.md): Rust Native VM + WASM + Python LTS parity, WTT 2.0 + NFC, Per-Iteration ForStmt, Threat Model, E700-E799.
+- [CLI Contract v1.0](docs/specs/02-thaicode-cli-contract-spec-v1.0.md): Subcommands (`run`, `check`, `repl`, `version`, `doctor`), 8 exit codes, JSON schemas.
+- [Story & Roadmap](docs/00-thaicode-story-and-roadmap.md): Big-picture architecture from v0.1 through v1.0.0 to v1.1 (Web/SQLite) and v2.0 (Rust + WASM).
+
+## Verification & Tooling
+- [Conformance Suite](conformance/README.md): Language-agnostic conformance oracle (`scripts/run_conformance.py`).
+- [Online Docs & Playground](https://thaicode.pages.dev/): Static Thai documentation with Pagefind search and in-browser Playground (`/playground/#code=...`).

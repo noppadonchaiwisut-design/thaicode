@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "B07",
+  "track": "B",
+  "difficulty": "L2",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "ตรวจจับลำดับสระและวรรณยุกต์ไทยผิดกฎ WTT 2.0 Level 2 (E102)",
+  "prompt_th": "จงตรวจสอบโค้ด ThaiCode ในฟิลด์ `candidate_snippet` แล้วจำแนกว่าเป็น `\"valid\"` หรือ `\"invalid\"` พร้อมระบุ `error_code`, `line`, และ `display_col` ใน `diagnosis_answer` ข้อควรระวัง: ตัวสแกนคำของ ThaiCode ตรวจกฎ WTT 2.0 Level 2 บนสตริงดิบก่อนทำ NFC เสมอ เพื่อดักกรณีวรรณยุกต์นำหน้าสระล่าง (`E102`) ส่วนสระเอซ้อน `เเ` ถูกปฏิเสธด้วย `E104`",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "ให้ ค่าตั้งต้น = 10\nให้ คุ่ม = ค่าตั้งต้น + 5\nแสดง(ค่าตั้งต้น)\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "ให้ ค่าตั้งต้น = 10\nให้ คุ้ม = ค่าตั้งต้น + 5\nแสดง(คุ้ม)\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "15\n"
+    },
+    {
+      "id": "vis_2",
+      "snippet": "ให้ ค่าตั้งต้น = 10\nให้ คุ่ม = ค่าตั้งต้น + 5\nแสดง(ค่าตั้งต้น)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E102",
+      "expected_line": 2,
+      "expected_display_col": 4,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "Negative Error-Code",
+    "E102",
+    "WTT 2.0",
+    "NFC",
+    "invalid"
+  ]
+}

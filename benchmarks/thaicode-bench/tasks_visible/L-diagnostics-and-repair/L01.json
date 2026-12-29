@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "L01",
+  "track": "L",
+  "difficulty": "L1",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "จำแนกข้อผิดพลาด E101: คอมเมนต์ใช้ # แทน //",
+  "prompt_th": "จำแนกว่าซอร์สโค้ดต่อไปนี้ถูกกฎหรือไม่ และระบุรหัสข้อผิดพลาดพร้อมตำแหน่ง",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "# คอมเมนต์ผิด\nแสดง(1)\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "# คอมเมนต์ผิด\nแสดง(1)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E101",
+      "expected_line": 1,
+      "expected_display_col": 1,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "grammaticality",
+    "E101"
+  ]
+}

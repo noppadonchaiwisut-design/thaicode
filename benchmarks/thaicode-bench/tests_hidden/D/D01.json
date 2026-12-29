@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "D01",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(สรุปบิลไฟ(0))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "โมดูล:38\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "แสดง(สรุปบิลไฟ(50))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "โมดูล:188\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "แสดง(สรุปบิลไฟ(51))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "โมดูล:193\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "แสดง(สรุปบิลไฟ(100))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "โมดูล:438\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "แสดง(สรุปบิลไฟ(-5))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "โมดูล:38\n"
+    }
+  ]
+}

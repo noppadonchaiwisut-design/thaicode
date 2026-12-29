@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "F01",
+  "track": "F",
+  "difficulty": "L1",
+  "task_type": "repair",
+  "project_mode": "single_file",
+  "title_th": "วินิจฉัยและซ่อมบั๊กด่าน LEX (E102 ลำดับสระไทยผิดกฎ WTT 2.0 + E104 เลขไทย)",
+  "prompt_th": "จงวิเคราะห์โค้ดที่มีบั๊กใน `starter_files[\"main.thc\"]` และผลวินิจฉัยตั้งต้นใน `repair_seed.initial_verdict` ระบุ `diagnosis_answer` (`error_code`, `line`, `display_col` ของข้อผิดพลาดแรก) แล้วซ่อมโค้ดให้ผ่านตามสเปก:\n- ฟังก์ชัน `คำนวณส่วนลดสมาชิก(ยอดซื้อ)` หาก `ยอดซื้อ >= 500` ให้ลด 10% (`ยอดซื้อ * 0.1`) มิฉะนั้นไม่ลด แล้วคืนค่ายอดสุทธิ\n- แก้ชื่อตัวแปรให้ถูกกฎ WTT 2.0 และเปลี่ยนลิเทอรัลเลขไทย `๕๐๐` เป็นเลขอารบิก `500`\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของไฟล์)",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "def",
+    "return",
+    "ฟังก์ชัน"
+  ],
+  "starter_files": {
+    "main.thc": "นิยาม คำนวณส่วนลดสมาชิก(ยอดซื้อ)\n    ให้ สุ่ด = 0\n    ถ้า ยอดซื้อ >= ๕๐๐\n        สุ่ด = ยอดซื้อ * 0.1\n    จบ\n    คืนค่า ยอดซื้อ - สุ่ด\nจบ\n"
+  },
+  "candidate_snippet": null,
+  "repair_seed": {
+    "buggy_files": {
+      "main.thc": "นิยาม คำนวณส่วนลดสมาชิก(ยอดซื้อ)\n    ให้ สุ่ด = 0\n    ถ้า ยอดซื้อ >= ๕๐๐\n        สุ่ด = ยอดซื้อ * 0.1\n    จบ\n    คืนค่า ยอดซื้อ - สุ่ด\nจบ\n"
+    },
+    "initial_verdict": {
+      "exit_code": 65,
+      "phase": "LEX",
+      "error_code": "E102",
+      "line": 2,
+      "display_col": 8,
+      "diagnostic_summary": "ข้อผิดพลาด [LEX E102] ที่ main.thc บรรทัด 2 คอลัมน์ 8: | พบเครื่องหมายประกอบอักษรไทย \"สุ่ด\" ไม่ถูกต้องตามหลักภาษา"
+    },
+    "max_repair_turns": 3
+  },
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(คำนวณส่วนลดสมาชิก(600))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "540.0\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(คำนวณส่วนลดสมาชิก(400))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "400\n"
+    }
+  ],
+  "tags": [
+    "ซ่อมโค้ด",
+    "LEX",
+    "E102",
+    "E104",
+    "WTT 2.0"
+  ]
+}

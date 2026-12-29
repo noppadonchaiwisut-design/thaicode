@@ -1,0 +1,62 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/tc-core",
+    "crates/tc-unicode",
+    "crates/tc-decimal",
+    "crates/tc-syntax",
+    "crates/tc-compiler",
+    "crates/tc-vm",
+    "crates/tc-stdlib",
+    "crates/tc-service",
+    "crates/tc-host-native",
+    "crates/tc-wasm",
+    "crates/tc-cli",
+    "xtask",
+]
+
+[workspace.package]
+version = "2.1.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+elided_lifetimes_in_paths = "warn"
+
+[workspace.lints.clippy]
+arithmetic_side_effects = "deny"
+unwrap_used = "warn"
+expect_used = "warn"
+
+[workspace.dependencies]
+tc-core = { version = "2.1.1", path = "crates/tc-core" }
+tc-unicode = { version = "2.1.1", path = "crates/tc-unicode" }
+tc-decimal = { version = "2.1.1", path = "crates/tc-decimal" }
+tc-syntax = { version = "2.1.1", path = "crates/tc-syntax" }
+tc-compiler = { version = "2.1.1", path = "crates/tc-compiler" }
+tc-vm = { version = "2.1.1", path = "crates/tc-vm" }
+tc-stdlib = { version = "2.1.1", path = "crates/tc-stdlib" }
+tc-service = { version = "2.1.1", path = "crates/tc-service" }
+tc-host-native = { version = "2.1.1", path = "crates/tc-host-native" }
+hashbrown = { version = "0.15", default-features = false, features = ["inline-more"] }
+siphasher = { version = "1", default-features = false }
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+sha2 = { version = "0.10", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+trim-paths = "object"
+overflow-checks = true
+panic = "unwind"
+
+[profile.release-wasm]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+strip = "none"
+panic = "abort"

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "H02",
+  "track": "H",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "สอบถามหลายแถวและรวมยอดราคาจาก SQLite",
+  "prompt_th": "นำเข้า \"มาตรฐาน/ฐานข้อมูล\" เป็น ฐ แล้วเขียนฟังก์ชัน รวมยอด(รายการเลข) แทรกลงตาราง nums แล้วคืนผล SUM(v)",
+  "required_modules": [
+    "มาตรฐาน/ฐานข้อมูล"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(รวมยอด([10, 20, 30]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "60\n"
+    }
+  ],
+  "tags": [
+    "มาตรฐาน/ฐานข้อมูล"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "A08",
+  "track": "A",
+  "difficulty": "L2",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "จำแนกความถูกกฎ: คำสงวนรุ่นเก่า v0.1 (ฟังก์ชัน แทน นิยาม)",
+  "prompt_th": "จงพิจารณาโค้ด ThaiCode ในฟิลด์ `candidate_snippet` แล้วจำแนกว่าเป็น `\"valid\"` หรือ `\"invalid\"` ตามกฎ ThaiCode v0.6.0 (ซึ่งใช้ `นิยาม` แทนคำรุ่นเก่า `ฟังก์ชัน`) พร้อมระบุรหัสข้อผิดพลาด (`error_code`), บรรทัด (`line`), และคอลัมน์สายตา (`display_col`) ใน `diagnosis_answer`",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "ฟังก์ชัน คูณสอง(ค่า)\n    คืนค่า ค่า * 2\nจบ\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "ฟังก์ชัน คูณสอง(ค่า)\n    คืนค่า ค่า * 2\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E204",
+      "expected_line": 1,
+      "expected_display_col": 7,
+      "expected_stdout": null
+    },
+    {
+      "id": "vis_2",
+      "snippet": "นิยาม คูณสอง(ค่า)\n    คืนค่า ค่า * 2\nจบ\nแสดง(คูณสอง(5))\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "10\n"
+    }
+  ],
+  "tags": ["จำแนกความถูกกฎ", "คำสงวนรุ่นเก่า", "E204", "invalid"]
+}

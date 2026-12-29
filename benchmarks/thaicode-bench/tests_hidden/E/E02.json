@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "task_id": "E02",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E501",
+    "line": 2,
+    "display_col": 1
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nฟ.ตรวจเส้นทางปลอดภัย(\"NUL\")\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E501",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_2",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nฟ.มีไฟล์(\"../ลับ.txt\")\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E501",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nฟ.ตรวจเส้นทางปลอดภัย(\"ข้อมูล.\")\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E501",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nฟ.อ่านข้อความ(\"ไม่มีไฟล์นี้.txt\")\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E502",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_5",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nฟ.เขียนข้อความ(\"ซ้ำ.txt\", \"1\")\nฟ.เขียนข้อความ(\"ซ้ำ.txt\", \"2\")\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E502",
+      "expected_stdout": null
+    }
+  ],
+  "expected_exit_code": 65
+}

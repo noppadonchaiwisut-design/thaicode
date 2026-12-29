@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "task_id": "D09",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E407",
+    "line": 2,
+    "display_col": 26
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "จาก \"มาตรฐาน/วันที่\" นำเข้า ไม่มีฟังก์ชันนี้\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E407",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_2",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nฟ.อ่านข้อความ = 1\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E205",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "จาก \"มาตรฐาน/วันที่\" นำเข้า เวลาไทยตอนนี้ เป็น ก, ตรวจปีอธิกสุรทิน_พศ เป็น ก\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E254",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ก\nนำเข้า \"มาตรฐาน/เงินบาท\" เป็น ข\nแสดง(ก.บวก(\"1\", \"2\") == ข.บวก(\"1\", \"2\"))\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "จริง\n"
+    },
+    {
+      "id": "hid_5",
+      "snippet": "นำเข้า \"มาตรฐาน/JSON\" เป็น จ\nแสดง(จ.ไม่มีสมาชิก)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E407",
+      "expected_stdout": null
+    }
+  ],
+  "expected_exit_code": 65
+}

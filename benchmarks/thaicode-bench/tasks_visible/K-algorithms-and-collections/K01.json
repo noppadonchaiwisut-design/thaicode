@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "K01",
+  "track": "K",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "นับความถี่คำด้วยพจนานุกรมภาษาไทย (ThaiDict)",
+  "prompt_th": "เขียนฟังก์ชัน นับคำ(รายการคำ) คืนพจนานุกรมที่นับจำนวนครั้งของแต่ละคำ",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "ให้ พ = นับคำ([\"ก\", \"ข\", \"ก\"])\nแสดง(พ[\"ก\"], พ[\"ข\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2 1\n"
+    }
+  ],
+  "tags": [
+    "K"
+  ]
+}

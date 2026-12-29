@@ -1,0 +1,29 @@
+{
+  "comments": {
+    "lineComment": "//"
+  },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] }
+  ],
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""],
+    ["'", "'"]
+  ],
+  "wordPattern": "[\\u0E01-\\u0E30\\u0E32\\u0E40-\\u0E46A-Za-z_][\\u0E01-\\u0E3A\\u0E40-\\u0E4E\\u0E50-\\u0E59A-Za-z0-9_]*|[0-9]+(?:\\.[0-9]+)?",
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(?:(?:ถ้า|หรือถ้า|ไม่งั้น|ขณะที่|สำหรับ|นิยาม)(?![\\u0E01-\\u0E3A\\u0E40-\\u0E4E\\u0E50-\\u0E59A-Za-z0-9_]).*|.*[\\{\\[\\(]\\s*(?://.*)?)$",
+    "decreaseIndentPattern": "^\\s*(?:(?:จบ|หรือถ้า|ไม่งั้น)(?![\\u0E01-\\u0E3A\\u0E40-\\u0E4E\\u0E50-\\u0E59A-Za-z0-9_])|[\\}\\]\\)]).*$"
+  }
+}

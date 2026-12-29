@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "C03",
+  "track": "C",
+  "difficulty": "L2",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "ตรวจจับการปฏิเสธคีย์ NaN และชนิดเปลี่ยนค่าได้ในพจนานุกรม ThaiDict (E302)",
+  "prompt_th": "จงตรวจสอบโค้ด ThaiCode ในฟิลด์ `candidate_snippet` แล้วจำแนกว่าเป็น `\"valid\"` หรือ `\"invalid\"` พร้อมระบุ `error_code`, `line`, และ `display_col` ใน `diagnosis_answer` ข้อควรระวัง: `ThaiDict` ปฏิเสธค่า `NaN` และชนิดที่เปลี่ยนค่าได้หรือแฮชไม่ได้ (`รายการ`, `พจนานุกรม`, `ฟังก์ชัน`) เป็นคีย์ด้วยรหัส `E302` (Exit Code `65`)",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "ให้ อินฟินิตี้ = 10.0 ** 308 * 10.0\nให้ ค่าไม่เป็นเลข = อินฟินิตี้ - อินฟินิตี้\nให้ ตาราง = { ค่าไม่เป็นเลข: \"ทดสอบ\" }\nแสดง(ตาราง)\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "ให้ ตาราง = { จริง: 1, 1: 2, ว่าง: 3, \"ก\": 4 }\nแสดง(ขนาด(ตาราง))\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "4\n"
+    },
+    {
+      "id": "vis_2",
+      "snippet": "ให้ อินฟินิตี้ = 10.0 ** 308 * 10.0\nให้ ค่าไม่เป็นเลข = อินฟินิตี้ - อินฟินิตี้\nให้ ตาราง = { ค่าไม่เป็นเลข: \"ทดสอบ\" }\nแสดง(ตาราง)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E302",
+      "expected_line": 3,
+      "expected_display_col": 14,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "ThaiDict",
+    "NaN",
+    "E302",
+    "คีย์ต้องห้าม",
+    "invalid"
+  ]
+}

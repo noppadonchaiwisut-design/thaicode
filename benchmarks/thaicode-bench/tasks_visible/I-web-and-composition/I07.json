@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "I07",
+  "track": "I",
+  "difficulty": "L2",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "ประกอบ ทรัพยากร + ไฟล์: บันทึกและปิดตัวจัดการไฟล์อัตโนมัติ",
+  "prompt_th": "นำเข้า \"มาตรฐาน/ทรัพยากร\" เป็น ท และ \"มาตรฐาน/ไฟล์\" เป็น ฟ แล้วเขียนฟังก์ชัน บันทึกปลอดภัย(พาธ, เนื้อหา) ใช้ ท.ใช้ทรัพยากร เขียนไฟล์แล้วอ่านกลับ",
+  "required_modules": [
+    "มาตรฐาน/ทรัพยากร",
+    "มาตรฐาน/ไฟล์"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(บันทึกปลอดภัย(\"a.txt\", \"สวัสดี\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "สวัสดี\n"
+    }
+  ],
+  "tags": [
+    "มาตรฐาน/ทรัพยากร",
+    "มาตรฐาน/ไฟล์"
+  ]
+}

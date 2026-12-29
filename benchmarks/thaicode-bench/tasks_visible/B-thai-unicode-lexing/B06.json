@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "B06",
+  "track": "B",
+  "difficulty": "L1",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "ตรวจจับอักขระต้องห้าม E101: อักขระมองไม่เห็น U+200B (ZWSP)",
+  "prompt_th": "จงตรวจสอบโค้ด ThaiCode ในฟิลด์ `candidate_snippet` แล้วจำแนกใน `classification_answer` ว่าเป็น `\"valid\"` หรือ `\"invalid\"` พร้อมระบุ `diagnosis_answer` (`error_code`, `line`, และ `display_col` โดยนับความกว้างสายตาของสระ/วรรณยุกต์ไทยเป็น 0) ข้อควรระวัง: ThaiCode ปฏิเสธอักขระมองไม่เห็น (`U+200B`), Bidi Controls, และ `U+2028`/`U+2029` ด้วยรหัส `E101`",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "ให้ ค่าปรับ = 50\nให้ ชื่อ​ย่อ = \"กข\"\nแสดง(ค่าปรับ)\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "ให้ ชื่อสั้น = \"กข\"\nแสดง(ชื่อสั้น)\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "กข\n"
+    },
+    {
+      "id": "vis_2",
+      "snippet": "ให้ ค่าปรับ = 50\nให้ ชื่อ​ย่อ = \"กข\"\nแสดง(ค่าปรับ)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E101",
+      "expected_line": 2,
+      "expected_display_col": 6,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "Negative Error-Code",
+    "E101",
+    "U+200B",
+    "display_col",
+    "invalid"
+  ]
+}

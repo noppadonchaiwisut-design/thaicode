@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thaicode"
+version = "2.1.1"
+description = "ThaiCode (ไทยโค้ด) v2.1.1 — Native Rust VM (Wasmtime 48.0.x LTS) + WebAssembly + Python LTS Reference Interpreter + Lightweight Pkg & Bilingual IDE (Lang Spec v2.0.0, CLI Contract v1.0)"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.14"
+authors = [
+    { name = "ThaiCode Project Contributors" },
+]
+keywords = [
+    "thaicode",
+    "thai",
+    "programming-language",
+    "interpreter",
+    "cli",
+    "thc",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Natural Language :: Thai",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Interpreters",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://thaicode.pages.dev/"
+Documentation = "https://thaicode.pages.dev/"
+Repository = "https://github.com/noppadonchaiwisut-design/thaicode"
+Issues = "https://github.com/noppadonchaiwisut-design/thaicode/issues"
+
+[project.scripts]
+thc = "thaicode.cli:main"
+thaicode = "thaicode.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

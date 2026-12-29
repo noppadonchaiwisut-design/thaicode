@@ -1,0 +1,31 @@
+{
+  "version": "2.1.1",
+  "description": "ThaiCode (ไทยโค้ด) Native Rust VM, LSP 3.17, DAP, Local stdio MCP & Lightweight Package Engine CLI",
+  "homepage": "https://thaicode.pages.dev",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/noppadonchaiwisut-design/thaicode/releases/download/v2.1.1/thc-v2.1.1-win-x64.zip",
+      "hash": "REPLACE_WITH_PUBLISHED_RELEASE_SHA256"
+    }
+  },
+  "bin": "thc.exe",
+  "checkver": {
+    "github": "https://github.com/noppadonchaiwisut-design/thaicode",
+    "regex": "tag/v([\\d.]+(?:-[a-zA-Z0-9.]+)?)"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/noppadonchaiwisut-design/thaicode/releases/download/v$version/thc-v$version-win-x64.zip",
+        "hash": {
+          "url": "$baseurl/SHA256SUMS.txt"
+        }
+      }
+    }
+  },
+  "notes": [
+    "Verify cryptographic provenance with `minisign -Vm -H thc.exe` and `gh attestation verify` before running.",
+    "Unsigned OSS releases may display a Windows SmartScreen prompt until Authenticode reputation matures."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "A01",
+  "track": "A",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "คัดระดับความชื้นแปลงผักอัจฉริยะด้วยเงื่อนไขและตรรกะ",
+  "prompt_th": "จงเขียนฟังก์ชัน ThaiCode ชื่อ `ประเมินความชื้น(ความชื้น, ระบบเปิด, ฝนตก)` โดยใช้คำสั่ง `นิยาม`, `ถ้า`, `หรือถ้า`, `ไม่งั้น`, `จบ`, ตัวดำเนินการตรรกะ `ไม่`, `หรือ`, `และ`, และฟังก์ชัน `ข้อความ(...)` ตามกติกาต่อไปนี้:\n1. ถ้า `ระบบเปิด` เป็น `เท็จ` ให้คืนค่า `\"ปิดระบบ\"`\n2. มิฉะนั้น ถ้า `ฝนตก` เป็น `จริง` หรือ `ความชื้น >= 80` ให้คืนค่า `\"งดรดน้ำ:\" + ข้อความ(ความชื้น)`\n3. มิฉะนั้น ถ้า `ความชื้น >= 40` และ `ความชื้น < 80` ให้คืนค่า `\"ปกติ:\" + ข้อความ(ความชื้น)`\n4. นอกเหนือจากนี้ ให้คืนค่า `\"เปิดรดน้ำ:\" + ข้อความ(ความชื้น)`\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของไฟล์)",
+  "required_modules": [],
+  "forbidden_patterns": ["def", "elif", "else", "True", "False", "return"],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(ประเมินความชื้น(30, เท็จ, เท็จ))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ปิดระบบ\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(ประเมินความชื้น(55, จริง, เท็จ))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ปกติ:55\n"
+    },
+    {
+      "id": "vis_3",
+      "append_code": "แสดง(ประเมินความชื้น(25, จริง, เท็จ))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "เปิดรดน้ำ:25\n"
+    }
+  ],
+  "tags": ["คำสงวน", "เงื่อนไข", "ตรรกะ", "ข้อความ"]
+}

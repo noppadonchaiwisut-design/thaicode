@@ -1,0 +1,16 @@
+[package]
+name = "tc-unicode"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+std = []
+
+[dependencies]
+tc-core.workspace = true
+unicode-normalization = { version = "0.1.25", default-features = false }

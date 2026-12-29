@@ -1,0 +1,38 @@
+[package]
+name = "tc-fuzz"
+version = "2.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+tc-core = { path = "../crates/tc-core" }
+tc-unicode = { path = "../crates/tc-unicode" }
+tc-decimal = { path = "../crates/tc-decimal" }
+tc-syntax = { path = "../crates/tc-syntax" }
+tc-compiler = { path = "../crates/tc-compiler" }
+tc-vm = { path = "../crates/tc-vm" }
+tc-stdlib = { path = "../crates/tc-stdlib" }
+
+[[bin]]
+name = "fuzz_lexer"
+path = "fuzz_targets/fuzz_lexer.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_parser"
+path = "fuzz_targets/fuzz_parser.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_decimal"
+path = "fuzz_targets/fuzz_decimal.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_vm"
+path = "fuzz_targets/fuzz_vm.rs"
+doc = false

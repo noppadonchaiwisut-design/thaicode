@@ -1,0 +1,29 @@
+[package]
+name = "tc-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "thc"
+path = "src/main.rs"
+
+[dependencies]
+tc-core = { workspace = true, features = ["std"] }
+tc-unicode = { workspace = true, features = ["std"] }
+tc-decimal = { workspace = true, features = ["std"] }
+tc-syntax = { workspace = true, features = ["std"] }
+tc-compiler = { workspace = true, features = ["std"] }
+tc-vm = { workspace = true, features = ["std"] }
+tc-stdlib = { workspace = true, features = ["std"] }
+tc-service.workspace = true
+tc-host-native.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["std"] }
+sha2.workspace = true
+ring = "0.17"
+lsp-server = "0.10.0"
+gen-lsp-types = "0.11.0"

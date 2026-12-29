@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "C01",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "ให้ ชุด = []\nแสดง(ปรับชุดค่า(ชุด, 0, 10), ชุด)",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0 []\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "ให้ ชุด = [1, 2, 3, 4]\nแสดง(ปรับชุดค่า(ชุด, 5, 5), ชุด)",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "4 [5, 5, 5, 5]\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "ให้ ชุด = [-10, -2, 0, 2, 10]\nแสดง(ปรับชุดค่า(ชุด, -3, 3), ชุด)",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2 [-3, -2, 0, 2, 3]\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "ให้ ชุด = [1.5, 9.5, 4.0]\nแสดง(ปรับชุดค่า(ชุด, 2.0, 8.0), ชุด)",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2 [2.0, 8.0, 4.0]\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "ให้ ชุด = [100]\nแสดง(ปรับชุดค่า(ชุด, 0, 99), ชุด)",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "1 [99]\n"
+    },
+    {
+      "id": "hid_6",
+      "append_code": "ให้ ชุด = [0, 100]\nแสดง(ปรับชุดค่า(ชุด, 0, 100), ชุด)",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0 [0, 100]\n"
+    }
+  ]
+}

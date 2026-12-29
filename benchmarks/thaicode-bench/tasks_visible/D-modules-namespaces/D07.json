@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "D07",
+  "track": "D",
+  "difficulty": "L1",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "ตรวจจับการนำเข้านอกระดับบนสุด (E255) และการแก้สมาชิกโมดูล (E205)",
+  "prompt_th": "จงตรวจสอบโค้ด ThaiCode ใน `candidate_snippet` แล้วจำแนกว่าเป็น `\"valid\"` หรือ `\"invalid\"` พร้อมระบุ `error_code`, `line`, และ `display_col` ใน `diagnosis_answer` (คำสั่ง `นำเข้า` / `จาก ... นำเข้า` ต้องอยู่ระดับบนสุดเท่านั้น มิฉะนั้นได้ `E255` และการแก้ค่าสมาชิกโมดูลด้วย `=` ได้ `E205`)",
+  "required_modules": [
+    "มาตรฐาน/ไฟล์"
+  ],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "นิยาม โหลด()\n    นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nจบ\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "นำเข้า \"มาตรฐาน/วันที่\" เป็น ว\nแสดง(ชนิด(ว))\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "โมดูล\n"
+    },
+    {
+      "id": "vis_2",
+      "snippet": "นิยาม โหลด()\n    นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E255",
+      "expected_line": 2,
+      "expected_display_col": 5,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "Negative Error-Code",
+    "E255",
+    "E205",
+    "นำเข้า",
+    "invalid"
+  ]
+}

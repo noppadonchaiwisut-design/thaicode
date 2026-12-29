@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "D01",
+  "track": "D",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "multi_file",
+  "title_th": "นำเข้าโมดูลแบบระบุชื่อ (Qualified Import) เพื่อสรุปค่าไฟหอพักจำลอง",
+  "prompt_th": "ไฟล์ `อัตราค่าไฟ.thc` ถูกจัดเตรียมไว้ใน `starter_files` แล้ว โดยมีสมาชิกสาธารณะ `ค่าบริการ` และฟังก์ชัน `คำนวณขั้นบันได(หน่วย)`\nจงเขียนไฟล์ `main.thc` ตามกติกา:\n1. นำเข้า `\"อัตราค่าไฟ.thc\"` แบบระบุชื่อที่ระดับบนสุดด้วย `นำเข้า \"อัตราค่าไฟ.thc\" เป็น ไฟ`\n2. เขียนฟังก์ชัน `สรุปบิลไฟ(หน่วยใช้)` ที่คืนค่า `ชนิด(ไฟ) + \":\" + ข้อความ(ไฟ.คำนวณขั้นบันได(หน่วยใช้) + ไฟ.ค่าบริการ)`\n(ห้ามแก้ไข `อัตราค่าไฟ.thc` และห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของ `main.thc`)",
+  "required_modules": [
+    "อัตราค่าไฟ.thc"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "from",
+    "as",
+    "def",
+    "return"
+  ],
+  "starter_files": {
+    "main.thc": "",
+    "อัตราค่าไฟ.thc": "// Canary: THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e\nให้ _ค่าส่วนต่างภายใน = 2\nให้ ค่าบริการ = 38\nนิยาม คำนวณขั้นบันได(หน่วย)\n    ถ้า หน่วย <= 0\n        คืนค่า 0\n    หรือถ้า หน่วย <= 50\n        คืนค่า หน่วย * 3\n    ไม่งั้น\n        คืนค่า (50 * 3) + ((หน่วย - 50) * (3 + _ค่าส่วนต่างภายใน))\n    จบ\nจบ\n"
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(สรุปบิลไฟ(40))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "โมดูล:158\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(สรุปบิลไฟ(60))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "โมดูล:238\n"
+    }
+  ],
+  "tags": [
+    "นำเข้า",
+    "Qualified Import",
+    "โมดูล",
+    "multi_file"
+  ]
+}

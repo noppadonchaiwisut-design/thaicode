@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "D02",
+  "track": "D",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "multi_file",
+  "title_th": "นำเข้าแบบเลือกสมาชิกและตั้งชื่อแฝง (Selective Import & Alias) ข้ามไฟล์",
+  "prompt_th": "จงสร้างโปรเจกต์ 2 ไฟล์ใน ThaiCode:\n1. ไฟล์ `สูตรพื้นที่.thc`: นิยามฟังก์ชัน `สี่เหลี่ยม(กว้าง, ยาว)` คืนค่า `กว้าง * ยาว` และ `สามเหลี่ยม(ฐาน, สูง)` คืนค่า `(ฐาน * สูง) / 2`\n2. ไฟล์ `main.thc`: นำเข้าแบบเลือกพร้อมตั้งชื่อแฝงที่ระดับบนสุดด้วย `จาก \"สูตรพื้นที่.thc\" นำเข้า สี่เหลี่ยม เป็น พื้นที่สี่, สามเหลี่ยม เป็น พื้นที่สาม` แล้วนิยามฟังก์ชัน `รวมพื้นที่แปลง(กว้าง, ยาว, ฐาน, สูง)` คืนค่า `พื้นที่สี่(กว้าง, ยาว) + พื้นที่สาม(ฐาน, สูง)`\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของทั้งสองไฟล์)",
+  "required_modules": [
+    "สูตรพื้นที่.thc"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "from",
+    "as",
+    "def",
+    "return"
+  ],
+  "starter_files": {
+    "main.thc": "",
+    "สูตรพื้นที่.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(รวมพื้นที่แปลง(4, 5, 6, 4))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "32.0\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(รวมพื้นที่แปลง(10, 2, 0, 5))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "20.0\n"
+    }
+  ],
+  "tags": [
+    "จาก",
+    "นำเข้า",
+    "เป็น",
+    "Selective Import",
+    "multi_file"
+  ]
+}

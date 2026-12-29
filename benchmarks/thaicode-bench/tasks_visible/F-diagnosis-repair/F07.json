@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "F07",
+  "track": "F",
+  "difficulty": "L1",
+  "task_type": "repair",
+  "project_mode": "single_file",
+  "title_th": "ซ่อมบั๊กตรรกะ (Exit 0): ค่าเริ่มต้นผิดเมื่อเลขติดลบและลูปตกขอบตัวสุดท้าย",
+  "prompt_th": "โค้ดใน `starter_files[\"main.thc\"]` รันจบด้วย Exit Code `0` แต่มีบั๊กตรรกะ 2 จุด:\n1. ตั้งค่าเริ่มต้น `มากสุด = 0` ทำให้คำตอบผิดเมื่อสมาชิกทั้งหมดเป็นจำนวนติดลบ\n2. ขอบเขตลูป `ขนาด(รายการ) - 2` ข้ามสมาชิกตัวสุดท้ายของรายการ\nจงซ่อมฟังก์ชัน `หาค่ามากสุดในรายการ(รายการ)` ให้คืนค่ามากสุดที่แท้จริง (และคืน `ว่าง` เมื่อรายการว่าง)\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของไฟล์)",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "def",
+    "for",
+    "max",
+    "return",
+    "None"
+  ],
+  "starter_files": {
+    "main.thc": "นิยาม หาค่ามากสุดในรายการ(รายการ)\n    ถ้า ขนาด(รายการ) == 0\n        คืนค่า ว่าง\n    จบ\n    ให้ มากสุด = 0\n    สำหรับ ดัชนี = 0 ถึง ขนาด(รายการ) - 2\n        ถ้า รายการ[ดัชนี] > มากสุด\n            มากสุด = รายการ[ดัชนี]\n        จบ\n    จบ\n    คืนค่า มากสุด\nจบ\n"
+  },
+  "candidate_snippet": null,
+  "repair_seed": {
+    "buggy_files": {
+      "main.thc": "นิยาม หาค่ามากสุดในรายการ(รายการ)\n    ถ้า ขนาด(รายการ) == 0\n        คืนค่า ว่าง\n    จบ\n    ให้ มากสุด = 0\n    สำหรับ ดัชนี = 0 ถึง ขนาด(รายการ) - 2\n        ถ้า รายการ[ดัชนี] > มากสุด\n            มากสุด = รายการ[ดัชนี]\n        จบ\n    จบ\n    คืนค่า มากสุด\nจบ\n"
+    },
+    "initial_verdict": {
+      "exit_code": 0,
+      "phase": "LOGIC_FAIL",
+      "error_code": null,
+      "line": null,
+      "display_col": null,
+      "diagnostic_summary": "รันจบ Exit 0 แต่เคส vis_1 คาดหวัง '-3 9' ได้รับ '0 4'"
+    },
+    "max_repair_turns": 3
+  },
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(หาค่ามากสุดในรายการ([-9, -3, -5]), หาค่ามากสุดในรายการ([2, 4, 9]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "-3 9\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(หาค่ามากสุดในรายการ([]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ว่าง\n"
+    }
+  ],
+  "tags": [
+    "ซ่อมโค้ด",
+    "บั๊กตรรกะ",
+    "Off-by-One",
+    "ขอบเขต"
+  ]
+}

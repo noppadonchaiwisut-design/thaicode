@@ -1,0 +1,22 @@
+// ThaiCode v2.0.0 Wasmtime Component Model Plugin Interface (Pure UTF-8 WIT)
+// Enforces DR-V200-18: Cranelift-only execution, capability-based WASI, zero implicit network/env.
+
+package thaicode:plugin@2.0.0;
+
+interface host-log {
+    /// Emit a structured UTF-8 diagnostic message to the host stderr audit stream.
+    log-info: func(message: string);
+}
+
+interface transform {
+    /// Plugin metadata serialized as canonical UTF-8 JSON.
+    describe: func() -> string;
+
+    /// Invoke a named ThaiCode plugin entrypoint with UTF-8 JSON payload.
+    invoke: func(action: string, payload-json: string) -> result<string, string>;
+}
+
+world thaicode-plugin {
+    import host-log;
+    export transform;
+}

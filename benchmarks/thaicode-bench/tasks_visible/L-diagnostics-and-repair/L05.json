@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "L05",
+  "track": "L",
+  "difficulty": "L2",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "จำแนกข้อผิดพลาด E251: คืนค่านอกฟังก์ชัน",
+  "prompt_th": "จำแนกความถูกกฎของคำสั่ง คืนค่า ที่ระดับบนสุด",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "ให้ ก = 10\nคืนค่า ก\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "ให้ ก = 10\nคืนค่า ก\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E251",
+      "expected_line": 2,
+      "expected_display_col": 1,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "grammaticality",
+    "E251"
+  ]
+}

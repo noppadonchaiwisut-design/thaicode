@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "G10",
+  "track": "G",
+  "difficulty": "L3",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "ถอดรหัสสตรีม UTF-8 แยกครึ่งอักขระไทย 3 ไบต์",
+  "prompt_th": "นำเข้า \"มาตรฐาน/ไบต์\" เป็น บ แล้วเขียนฟังก์ชัน ถอดสตรีมไทย() ส่งไบต์ของอักขระ \"ก\" (e0 b8 81) ทีละส่วนเข้า บ.ตัวถอดรหัสสตรีม() แล้วคืนข้อความรวม",
+  "required_modules": [
+    "มาตรฐาน/ไบต์"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(ถอดสตรีมไทย())",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ก\n"
+    }
+  ],
+  "tags": [
+    "มาตรฐาน/ไบต์"
+  ]
+}

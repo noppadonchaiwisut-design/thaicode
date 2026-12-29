@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "K09",
+  "track": "K",
+  "difficulty": "L3",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "ตรวจวงเล็บสมดุลด้วยกองซ้อน (Stack ผ่าน เพิ่มท้าย/ดึงท้าย)",
+  "prompt_th": "เขียนฟังก์ชัน วงเล็บสมดุล(ข้อความ) ตรวจวงเล็บ () และ [] ว่าเปิดปิดถูกต้องครบถ้วน",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(วงเล็บสมดุล(\"([()])\"), วงเล็บสมดุล(\"([)]\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "จริง เท็จ\n"
+    }
+  ],
+  "tags": [
+    "K"
+  ]
+}

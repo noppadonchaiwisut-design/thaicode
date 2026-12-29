@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "J05",
+  "track": "J",
+  "difficulty": "L2",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "แปลงเลขไทยเป็นอารบิกและคำนวณคูณราคา",
+  "prompt_th": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง แล้วเขียนฟังก์ชัน คูณเลขไทย(ราคาไทย, จำนวน) แปลงเลขอารบิกแล้วคูณด้วย ง.คูณ",
+  "required_modules": [
+    "มาตรฐาน/เงินบาท"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(คูณเลขไทย(\"๑๒.๕๐\", 4))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "50.00\n"
+    }
+  ],
+  "tags": [
+    "มาตรฐาน/เงินบาท"
+  ]
+}

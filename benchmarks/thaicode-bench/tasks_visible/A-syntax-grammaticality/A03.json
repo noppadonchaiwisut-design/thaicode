@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "A03",
+  "track": "A",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "คัดกรองรหัสพัสดุและค้นหาตำแหน่งรหัสนำหน้าด้วยลูปสำหรับและขณะที่",
+  "prompt_th": "จงเขียน 2 ฟังก์ชันในไฟล์เดียวด้วยคำสั่งลูป `สำหรับ ... ถึง`, `ขณะที่`, `ข้าม`, `หยุด` และฟังก์ชัน `ขนาด`, `ตัดช่วง`:\n1. `รวมรหัสผ่าน(รายการรหัส)`: วนลูปด้วย `สำหรับ` ตั้งแต่ดัชนี `0` ถึง `ขนาด(รายการรหัส) - 1` (ถ้ารายการว่างคืน `0` ทันที) — ถ้าพบรหัส `\"STOP\"` ให้ `หยุด` ลูปทันที, ถ้าพบรหัสที่ขึ้นต้นด้วย `\"X\"` ให้ `ข้าม`, และนับจำนวนรหัสที่ผ่านเกณฑ์คืนเป็นตัวเลข\n2. `ค้นหารหัสนำหน้า(รายการรหัส, คำนำหน้า)`: วนลูปด้วย `ขณะที่` หาดัชนีแรก (0-based) ของรหัสที่ขึ้นต้นด้วย `คำนำหน้า` โดยใช้ `ตัดช่วง(รหัส, 0, ขนาด(คำนำหน้า))` ถ้าไม่พบให้คืนค่า `-1`",
+  "required_modules": [],
+  "forbidden_patterns": ["for", "while", "def", "ความยาว"],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(รวมรหัสผ่าน([\"A01\", \"X99\", \"B02\", \"STOP\", \"C03\"]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(ค้นหารหัสนำหน้า([\"ปกติ-1\", \"ด่วน-9\", \"ด่วน-2\"], \"ด่วน\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "1\n"
+    },
+    {
+      "id": "vis_3",
+      "append_code": "แสดง(รวมรหัสผ่าน([]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0\n"
+    }
+  ],
+  "tags": ["สำหรับ", "ถึง", "ขณะที่", "หยุด", "ข้าม", "ขนาด", "ตัดช่วง"]
+}

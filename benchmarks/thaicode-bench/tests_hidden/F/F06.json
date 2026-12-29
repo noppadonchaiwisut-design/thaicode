@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "F06",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": "E506",
+    "line": 6,
+    "display_col": 21
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(ออกใบแจ้งหนี้ชุมชน(2568, 1, 15, \"0.00\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "15 ม.ค. 2568|0.54\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "แสดง(ออกใบแจ้งหนี้ชุมชน(2567, 12, 31, \"499.50\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "31 ธ.ค. 2567|535.00\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "แสดง(ออกใบแจ้งหนี้ชุมชน(2543, 2, 29, \"9.50\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "29 ก.พ. 2543|10.70\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "แสดง(ออกใบแจ้งหนี้ชุมชน(2569, 4, 13, \"1000.00\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "13 เม.ย. 2569|1070.54\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "แสดง(ออกใบแจ้งหนี้ชุมชน(2568, 8, 12, \"49.50\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "12 ส.ค. 2568|53.50\n"
+    }
+  ]
+}

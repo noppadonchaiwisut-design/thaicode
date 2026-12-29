@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "D03",
+  "track": "D",
+  "difficulty": "L2",
+  "task_type": "generation",
+  "project_mode": "multi_file",
+  "title_th": "นำเข้าโมดูลจากโฟลเดอร์ย่อยพร้อมซ่อนตัวแปรส่วนตัวด้วยขีดล่าง (_)",
+  "prompt_th": "จงสร้างโปรเจกต์ 2 ไฟล์:\n1. ไฟล์ `เครื่องมือ/รหัสป้าย.thc` (อยู่ในโฟลเดอร์ย่อย `เครื่องมือ/`): ประกาศตัวแปรส่วนตัว `ให้ _คำนำหน้า = \"พัสดุ-\"` และฟังก์ชันสาธารณะ `จัดรูปป้าย(หมวด, เลขลำดับ)` ที่คืนค่า `_คำนำหน้า + หมวด + \"-\" + ข้อความ(เลขลำดับ)`\n2. ไฟล์ `main.thc`: นำเข้าด้วย `นำเข้า \"เครื่องมือ/รหัสป้าย.thc\" เป็น ป้าย` แล้วเขียนฟังก์ชัน `ออกรหัสชุด(หมวด, เริ่ม, จบเลข)` ที่วนตั้งแต่ `เริ่ม` ถึง `จบเลข` สร้างรายการรหัสด้วย `ป้าย.จัดรูปป้าย(หมวด, เลข)` แล้วคืนค่ารายการนั้น\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของทั้งสองไฟล์)",
+  "required_modules": [
+    "เครื่องมือ/รหัสป้าย.thc"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "from",
+    "as",
+    "def",
+    "for",
+    "return"
+  ],
+  "starter_files": {
+    "main.thc": "",
+    "เครื่องมือ/รหัสป้าย.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(ออกรหัสชุด(\"ก\", 1, 3))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "[\"พัสดุ-ก-1\", \"พัสดุ-ก-2\", \"พัสดุ-ก-3\"]\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(ออกรหัสชุด(\"ด่วน\", 5, 5))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "[\"พัสดุ-ด่วน-5\"]\n"
+    }
+  ],
+  "tags": [
+    "โฟลเดอร์ย่อย",
+    "สมาชิกส่วนตัว",
+    "นำเข้า",
+    "multi_file"
+  ]
+}

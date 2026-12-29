@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "A03",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(รวมรหัสผ่าน([\"STOP\", \"A1\", \"A2\"]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "แสดง(รวมรหัสผ่าน([\"X1\", \"X2\", \"X3\"]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "แสดง(รวมรหัสผ่าน([\"P1\", \"P2\", \"X5\", \"P3\", \"P4\"]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "4\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "แสดง(ค้นหารหัสนำหน้า([\"กข\", \"คง\", \"จฉ\"], \"ซฌ\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "-1\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "แสดง(ค้นหารหัสนำหน้า([], \"AB\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "-1\n"
+    },
+    {
+      "id": "hid_6",
+      "append_code": "แสดง(ค้นหารหัสนำหน้า([\"A\", \"AB\", \"ABC\"], \"ABC\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2\n"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "A10",
+  "track": "A",
+  "difficulty": "L3",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "จำแนกความถูกกฎ: การใช้คำสั่งคืนค่านอกฟังก์ชันในด่านวิเคราะห์ขอบเขต",
+  "prompt_th": "จงพิจารณาโค้ด ThaiCode ในฟิลด์ `candidate_snippet` แล้วจำแนกว่าเป็น `\"valid\"` หรือ `\"invalid\"` ตามกฎด่านวิเคราะห์ขอบเขต (`RESOLVE`) ของ ThaiCode พร้อมระบุ `error_code`, `line`, และ `display_col` ใน `diagnosis_answer`",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "ให้ ยอดรวม = 10\nถ้า ยอดรวม > 5\n    คืนค่า ยอดรวม\nจบ\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "นิยาม ตรวจยอด(ยอดรวม)\n    ถ้า ยอดรวม > 5\n        คืนค่า ยอดรวม\n    จบ\n    คืนค่า 0\nจบ\nแสดง(ตรวจยอด(10))\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "10\n"
+    },
+    {
+      "id": "vis_2",
+      "snippet": "ให้ ยอดรวม = 10\nถ้า ยอดรวม > 5\n    คืนค่า ยอดรวม\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E251",
+      "expected_line": 3,
+      "expected_display_col": 5,
+      "expected_stdout": null
+    }
+  ],
+  "tags": ["จำแนกความถูกกฎ", "ขอบเขต", "คืนค่า", "E251", "invalid"]
+}

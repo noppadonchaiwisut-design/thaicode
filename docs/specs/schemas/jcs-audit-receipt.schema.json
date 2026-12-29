@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thaicode.pages.dev/schemas/jcs-audit-receipt.schema.json",
+  "title": "ThaiCode RFC 8785 JCS Audit Receipt Schema (`thaicode-jcs-v1`)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "canon_version",
+    "receipt_id",
+    "timestamp_epoch_ms",
+    "rule_pack_sha256",
+    "prev_receipt_hash",
+    "receipt_hash",
+    "rounding_mode",
+    "rounding_scope",
+    "signals",
+    "amounts"
+  ],
+  "properties": {
+    "canon_version": {
+      "const": "thaicode-jcs-v1"
+    },
+    "receipt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp_epoch_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unix epoch milliseconds (forbids RFC 3339 timezone strings in hash preimage)."
+    },
+    "rule_pack_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "prev_receipt_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "receipt_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rounding_mode": {
+      "type": "string",
+      "enum": [
+        "HalfUp",
+        "HalfEven",
+        "HalfDown",
+        "Ceiling",
+        "Floor",
+        "Up",
+        "Down",
+        "Round05Up"
+      ]
+    },
+    "rounding_scope": {
+      "type": "string",
+      "enum": ["line_item", "invoice_total"]
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inexact", "rounded"],
+      "properties": {
+        "inexact": { "type": "boolean" },
+        "rounded": { "type": "boolean" }
+      }
+    },
+    "amounts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["v", "unit", "scale"],
+        "properties": {
+          "v": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "description": "Plain decimal string; NEVER bare JSON float or scientific notation."
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scale": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 28
+          }
+        }
+      }
+    },
+    "nd_external_cache": {
+      "type": "object"
+    }
+  }
+}

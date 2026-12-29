@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "L07",
+  "track": "L",
+  "difficulty": "L2",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "จำแนกข้อผิดพลาด E255: นำเข้า ภายในบล็อก ถ้า",
+  "prompt_th": "จำแนกความถูกกฎของคำสั่ง นำเข้า ที่ไม่ได้อยู่ระดับบนสุด",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "ถ้า จริง\n    นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nจบ\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "ถ้า จริง\n    นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E255",
+      "expected_line": 2,
+      "expected_display_col": 5,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "grammaticality",
+    "E255"
+  ]
+}

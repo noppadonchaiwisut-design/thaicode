@@ -1,0 +1,8 @@
+src/**
+qa/**
+node_modules/**
+package-lock.json
+tsconfig.json
+*.ts
+*.vsix
+.vscode/**

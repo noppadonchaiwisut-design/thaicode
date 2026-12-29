@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "F02",
+  "track": "F",
+  "difficulty": "L1",
+  "task_type": "repair",
+  "project_mode": "single_file",
+  "title_th": "วินิจฉัยและซ่อมบั๊กด่าน PARSE (E203 ลำดับบล็อก ไม่งั้น/หรือถ้า ผิดกฎ)",
+  "prompt_th": "จงวิเคราะห์โค้ดที่มีบั๊กใน `starter_files[\"main.thc\"]` และผลวินิจฉัยตั้งต้นใน `repair_seed.initial_verdict` ระบุ `diagnosis_answer` (`error_code`, `line`, `display_col`) แล้วซ่อมโค้ดฟังก์ชัน `จำแนกอุณหภูมิตู้เย็น(องศา)` ให้ถูกต้องตามสเปก:\n1. ถ้า `องศา < 0` คืนค่า `\"แช่แข็ง\"`\n2. หรือถ้า `องศา <= 8` คืนค่า `\"ปกติ\"`\n3. นอกเหนือจากนี้ คืนค่า `\"อุ่นเกินไป\"`\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของไฟล์)",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "def",
+    "elif",
+    "else",
+    "return",
+    "มิฉะนั้น"
+  ],
+  "starter_files": {
+    "main.thc": "นิยาม จำแนกอุณหภูมิตู้เย็น(องศา)\n    ถ้า องศา < 0\n        คืนค่า \"แช่แข็ง\"\n    ไม่งั้น\n        คืนค่า \"อุ่นเกินไป\"\n    หรือถ้า องศา <= 8\n        คืนค่า \"ปกติ\"\n    จบ\nจบ\n"
+  },
+  "candidate_snippet": null,
+  "repair_seed": {
+    "buggy_files": {
+      "main.thc": "นิยาม จำแนกอุณหภูมิตู้เย็น(องศา)\n    ถ้า องศา < 0\n        คืนค่า \"แช่แข็ง\"\n    ไม่งั้น\n        คืนค่า \"อุ่นเกินไป\"\n    หรือถ้า องศา <= 8\n        คืนค่า \"ปกติ\"\n    จบ\nจบ\n"
+    },
+    "initial_verdict": {
+      "exit_code": 65,
+      "phase": "PARSE",
+      "error_code": "E203",
+      "line": 6,
+      "display_col": 5,
+      "diagnostic_summary": "ข้อผิดพลาด [PARSE E203] ที่ main.thc บรรทัด 6 คอลัมน์ 5: | ไม่สามารถใช้คำสั่ง \"หรือถ้า\" ต่อหลัง \"ไม่งั้น\" ได้"
+    },
+    "max_repair_turns": 3
+  },
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(จำแนกอุณหภูมิตู้เย็น(-2))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "แช่แข็ง\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(จำแนกอุณหภูมิตู้เย็น(4))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ปกติ\n"
+    },
+    {
+      "id": "vis_3",
+      "append_code": "แสดง(จำแนกอุณหภูมิตู้เย็น(12))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "อุ่นเกินไป\n"
+    }
+  ],
+  "tags": [
+    "ซ่อมโค้ด",
+    "PARSE",
+    "E203",
+    "เงื่อนไข"
+  ]
+}

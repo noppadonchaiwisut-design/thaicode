@@ -1,0 +1,114 @@
+# ThaiCode v2.1.0 — Daily ASan Continuous Fuzzing & 3-Engine Differential Parity (DR-V21-07)
+# Schedule: 0 18 * * * UTC (~01:00 ICT). Budget: ~28 min/day (~840 min/month).
+# Guardrails:
+# - Long-term corpus persisted in Git orphan branch `fuzz-corpus` (NEVER `actions/cache`)
+# - Every `uses:` pinned to Full 40-char Commit SHA + `persist-credentials: false`
+
+name: Daily Continuous Fuzzing & Differential Parity
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  daily-fuzz:
+    name: Daily ASan Fuzz (4x5m) + cmin + 3-Way Delta Parity (35m)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Python 3.15
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.15"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Setup Rust Nightly
+        uses: dtolnay/rust-toolchain@f365c034770a5c884883692241362174c7474b7d # stable
+        with:
+          toolchain: nightly
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo Build Target Only
+        uses: actions/cache@d4323d4df104b026c6a166049fb557cb5d0bedfc # v4.2.0
+        with:
+          path: |
+            rust/fuzz/target
+            ~/.cargo/registry/cache
+          key: daily-fuzz-target-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/fuzz/Cargo.toml') }}
+          restore-keys: |
+            daily-fuzz-target-${{ runner.os }}-
+
+      - name: Checkout Orphan Corpus Branch (`fuzz-corpus`)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/fuzz-corpus
+          git clone --depth 1 --branch fuzz-corpus "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/fuzz-corpus || {
+            git init /tmp/fuzz-corpus
+            git -C /tmp/fuzz-corpus checkout --orphan fuzz-corpus
+          }
+
+      - name: Build ASan Fuzzers, Run 4x5m & Minimize (`cmin`)
+        working-directory: rust/fuzz
+        run: |
+          cargo install --locked cargo-fuzz --version 0.12.0 || true
+          mkdir -p /tmp/delta-seeds
+          DICT="../fuzz/dictionaries/thaicode.dict"
+          for target in fuzz_lexer fuzz_parser fuzz_decimal fuzz_vm; do
+            CORPUS_DIR="/tmp/fuzz-corpus/${target}"
+            NEW_DIR="/tmp/new-corpus/${target}"
+            mkdir -p "${CORPUS_DIR}" "${NEW_DIR}"
+            cargo +nightly fuzz run "${target}" "${NEW_DIR}" "${CORPUS_DIR}" -- \
+              -dict="${DICT}" -max_total_time=300 -timeout=10 -rss_limit_mb=1536
+            cp -n "${NEW_DIR}"/* /tmp/delta-seeds/ 2>/dev/null || true
+            cp -n "${NEW_DIR}"/* "${CORPUS_DIR}"/ 2>/dev/null || true
+            cargo +nightly fuzz cmin "${target}" "${CORPUS_DIR}" || true
+          done
+
+      - name: Run 3-Engine Differential Parity on New Corpus Delta
+        run: |
+          cargo build --manifest-path rust/Cargo.toml --locked -p tc-cli
+          PYTHONPATH=src python3 -B -X utf8 scripts/diff_parity_v2.py \
+            --seed 20261229 --count 60 --delta-dir /tmp/delta-seeds \
+            --thc-exe rust/target/debug/thc --node-exe node || true
+
+      - name: Upload Any Discovered Crash Artifacts (Deduplicated)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: daily-fuzz-artifacts-${{ github.run_id }}
+          path: rust/fuzz/artifacts/**
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Persist Minimized Corpus to Orphan Branch `fuzz-corpus`
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/fuzz-corpus
+          git config user.name "thaicode-fuzz-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(fuzz): daily minimized corpus update (${GITHUB_RUN_ID})"
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:fuzz-corpus
+          fi

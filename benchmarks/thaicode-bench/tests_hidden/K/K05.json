@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "task_id": "K05",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(ค้นทวิภาค([1, 3, 5, 7], 1), ค้นทวิภาค([1, 3, 5, 7], 7))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0 3\n"
+    }
+  ]
+}

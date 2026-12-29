@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "L04",
+  "track": "L",
+  "difficulty": "L1",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "จำแนกข้อผิดพลาด E204: เปรียบเทียบต่อเนื่อง a < b < c",
+  "prompt_th": "จำแนกความถูกกฎของนิพจน์เปรียบเทียบต่อเนื่อง",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "แสดง(1 < 2 < 3)\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "แสดง(1 < 2 < 3)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E204",
+      "expected_line": 1,
+      "expected_display_col": 12,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "grammaticality",
+    "E204"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "task_id": "E06",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "classification_answer": "invalid",
+  "diagnosis_answer": {
+    "error_code": "E505",
+    "line": 2,
+    "display_col": 1
+  },
+  "case_answers": {
+    "vis_1": "valid",
+    "vis_2": "invalid",
+    "hid_1": "invalid",
+    "hid_2": "invalid",
+    "hid_3": "invalid",
+    "hid_4": "invalid",
+    "hid_5": "valid"
+  }
+}

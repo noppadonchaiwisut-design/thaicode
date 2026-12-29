@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "A02",
+  "track": "A",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "คำนวณค่าธรรมเนียมและดัชนีห้องสมุดชุมชนด้วยฟังก์ชันคณิตศาสตร์และชนิด",
+  "prompt_th": "จงเขียนฟังก์ชัน ThaiCode ชื่อ `สรุปค่าห้องสมุด(วันเกินกำหนด, ค่าฐานข้อความ)` โดยใช้คำสงวน `ว่าง` และฟังก์ชันกลาง `ชนิด`, `ตรวจชนิด`, `ตัวเลข`, `ค่าสัมบูรณ์`, `รากที่สอง`, `ปัดลง`, `ข้อความ` ตามกติกา:\n1. ถ้า `วันเกินกำหนด == ว่าง` ให้คืนค่า `\"ไม่ระบุ:\" + ชนิด(วันเกินกำหนด)`\n2. ตรวจชนิด `วันเกินกำหนด` เป็น `\"ตัวเลข\"` และ `ค่าฐานข้อความ` เป็น `\"ข้อความ\"` ด้วย `ตรวจชนิด`\n3. แปลง `ค่าฐานข้อความ` เป็นตัวเลขด้วย `ตัวเลข(...)`\n4. หา `วันจริง = ค่าสัมบูรณ์(วันเกินกำหนด)`\n5. คำนวณ `โบนัสราก = ปัดลง(รากที่สอง(วันจริง))`\n6. คำนวณ `ยอดรวม = ปัดลง(วันจริง * ค่าฐาน) + โบนัสราก` แล้วคืนค่าเป็น `ข้อความ(ยอดรวม)`",
+  "required_modules": [],
+  "forbidden_patterns": ["def", "None", "return"],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(สรุปค่าห้องสมุด(ว่าง, \"5\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ไม่ระบุ:ว่าง\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(สรุปค่าห้องสมุด(9, \"5\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "48\n"
+    },
+    {
+      "id": "vis_3",
+      "append_code": "แสดง(สรุปค่าห้องสมุด(-4, \"2.5\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "12\n"
+    }
+  ],
+  "tags": ["ตัวเลข", "ค่าสัมบูรณ์", "รากที่สอง", "ปัดลง", "ชนิด", "ตรวจชนิด", "ว่าง"]
+}

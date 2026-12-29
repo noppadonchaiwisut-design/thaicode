@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "K06",
+  "track": "K",
+  "difficulty": "L2",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "ฟีโบนัชชีแบบจดจำผล (Memoization ด้วย ThaiDict)",
+  "prompt_th": "เขียนฟังก์ชัน ฟีโบ(น) คำนวณเลขฟีโบนัชชีตัวที่ น (ฟีโบ(0)=0, ฟีโบ(1)=1) โดยใช้พจนานุกรมจำค่า",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(ฟีโบ(0), ฟีโบ(1), ฟีโบ(10))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0 1 55\n"
+    }
+  ],
+  "tags": [
+    "K"
+  ]
+}

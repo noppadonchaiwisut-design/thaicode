@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "F09",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "ให้ คลัง = {}\nให้ ผ = กรองและสรุปสต็อก(คลัง, 1, 5)\nแสดง(ผ[\"คงเหลือ\"], ผ[\"ยอดรวมใหม่\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0 0\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "ให้ คลัง = {\"น้ำ\": 5, \"คำ\": 5}\nให้ ผ = กรองและสรุปสต็อก(คลัง, 5, 0)\nแสดง(ผ[\"คงเหลือ\"], ผ[\"ยอดรวมใหม่\"], คลัง[\"น้ำ\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2 10 5\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "ให้ คลัง = {\"ก\": 3, \"ข\": 6, \"ค\": 4}\nให้ ผ = กรองและสรุปสต็อก(คลัง, 5, 3)\nแสดง(ผ[\"คงเหลือ\"], ผ[\"ยอดรวมใหม่\"], คลัง[\"ข\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "1 9 9\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "ให้ คลัง = {จริง: 8, 1: 2, เท็จ: 5}\nให้ ผ = กรองและสรุปสต็อก(คลัง, 5, 1)\nแสดง(ผ[\"คงเหลือ\"], ผ[\"ยอดรวมใหม่\"], คลัง[จริง], มีคีย์(คลัง, 1))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2 15 9 เท็จ\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "ให้ คลัง = {\"ป้าย1\": 10, \"ป้าย2\": 20}\nให้ ผ = กรองและสรุปสต็อก(คลัง, 10, -2)\nแสดง(ผ[\"คงเหลือ\"], ผ[\"ยอดรวมใหม่\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2 26\n"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "A07",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "valid",
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "ให้ รายงาน = \"function const === !== +=\"\nแสดง(รายงาน)\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "function const === !== +=\n"
+    },
+    {
+      "id": "hid_2",
+      "snippet": "ให้ format_code = 10\nแสดง(format_code)\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "10\n"
+    },
+    {
+      "id": "hid_3",
+      "snippet": "ให้ ความยาวเส้น = 25\nแสดง(ความยาวเส้น)\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "25\n"
+    },
+    {
+      "id": "hid_4",
+      "snippet": "// ฟังก์ชัน มิฉะนั้น ความยาว\nนิยาม ทดสอบ()\n    คืนค่า จริง\nจบ\nแสดง(ทดสอบ())\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "จริง\n"
+    },
+    {
+      "id": "hid_5",
+      "snippet": "def ทดสอบ()\n    คืนค่า 1\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E204",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_6",
+      "snippet": "ถ้า จริง\n    แสดง(1)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E202",
+      "expected_stdout": null
+    }
+  ]
+}

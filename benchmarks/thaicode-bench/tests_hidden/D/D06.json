@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "D06",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(ขนส่ง.ค่าขนส่ง(1, 0), ขนส่ง.อัตรา, อัตรา)",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "25 2 999\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "อัตรา = -500\nแสดง(ประเมินขนส่ง([[5, 20]]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "105\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "แสดง(ประเมินขนส่ง([[0, 0], [0, 10]]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "50\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "แสดง(ประเมินขนส่ง([[1, 1], [2, 2], [3, 3]]))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "117\n"
+    },
+    {
+      "id": "hid_5",
+      "snippet": "นำเข้า \"คลังอัตรา.thc\" เป็น คลัง\nแสดง(คลัง._ฐานน้ำมัน)\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E407",
+      "expected_stdout": null
+    }
+  ]
+}

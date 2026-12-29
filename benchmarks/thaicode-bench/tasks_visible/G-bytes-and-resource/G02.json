@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "G02",
+  "track": "G",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "ถอดรหัสฐานสิบหกกลับเป็นข้อความ UTF-8",
+  "prompt_th": "นำเข้า \"มาตรฐาน/ไบต์\" เป็น บ แล้วเขียนฟังก์ชัน จากเฮกซ์เป็นข้อความ(เฮกซ์) คืนค่าข้อความ UTF-8",
+  "required_modules": [
+    "มาตรฐาน/ไบต์"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(จากเฮกซ์เป็นข้อความ(\"4869\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "Hi\n"
+    }
+  ],
+  "tags": [
+    "มาตรฐาน/ไบต์"
+  ]
+}

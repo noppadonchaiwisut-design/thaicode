@@ -1,0 +1,32 @@
+{
+  "cli_contract_version": "1.0",
+  "files": {
+    "docs/ai/context_index.json": {
+      "bytes": 9256,
+      "sha256": "5ca8b59b4278224d695533afc49e30c2c674bd0ba14cf909e6050c1f2f9e3ed2"
+    },
+    "docs/ai/errors.md": {
+      "bytes": 59602,
+      "sha256": "3cd48fadfda7980076f4720db1856b862e9701042572f118a430ec1034f60782"
+    },
+    "docs/ai/llms-compact.md": {
+      "bytes": 9587,
+      "sha256": "23f7250a6037a57296d716b885731ab087b584040961a4852a3b0eeb411622e6"
+    },
+    "docs/ai/llms-full.txt": {
+      "bytes": 69750,
+      "sha256": "4ec022f789653eff486664901573f6e121666903f45c66478d016b3511eff7f8"
+    },
+    "docs/site/src/content/docs/reference/errors.md": {
+      "bytes": 56975,
+      "sha256": "8c24ba7f15fbbbe65ba3c3724df44e464deace92d13a36478a9734e460f9c484"
+    },
+    "llms.txt": {
+      "bytes": 1859,
+      "sha256": "8e2aeafd5930dd9aac00e7f78d07238a37daf3a50c9b137270f092b36976be57"
+    }
+  },
+  "lang_spec_version": "2.0.0",
+  "schema_version": "1.1",
+  "tool_version": "2.1.1"
+}

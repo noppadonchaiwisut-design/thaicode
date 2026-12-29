@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "B06",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E101",
+    "line": 2,
+    "display_col": 6
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "ให้ ค่า = 1 // ข้อความ‮ซ่อน\nแสดง(ค่า)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E101",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_2",
+      "snippet": "ให้ ข้อความ = \"ก⁦ข\"\nแสดง(ข้อความ)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E101",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "ให้ คำ = \"บรรทัด หนึ่ง\"\nแสดง(คำ)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E101",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "ให้ ก = 1 แสดง(ก)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E101",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_5",
+      "snippet": "ให้ ชื่อย่อ = \"ป้ายไทย\"\nแสดง(ชื่อย่อ)\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ป้ายไทย\n"
+    }
+  ]
+}

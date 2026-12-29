@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "F08",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(คิดค่าจอดรถตลาด(0, เท็จ), คิดค่าจอดรถตลาด(-3, จริง))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0 0\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "แสดง(คิดค่าจอดรถตลาด(1, เท็จ), คิดค่าจอดรถตลาด(4, เท็จ))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0 60\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "แสดง(คิดค่าจอดรถตลาด(5, เท็จ), คิดค่าจอดรถตลาด(6, จริง))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "90 90\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "แสดง(คิดค่าจอดรถตลาด(9, จริง), คิดค่าจอดรถตลาด(10, จริง))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "180 200\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "แสดง(คิดค่าจอดรถตลาด(8, เท็จ), คิดค่าจอดรถตลาด(9, เท็จ))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "180 200\n"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "E05",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "ให้ ผ = แปลงเอกสารวันที่(2543, 2, 29, \"2000-02-28T18:30:00Z\")\nแสดง(ผ[\"อธิกสุรทิน\"], \"|\", ผ[\"เวลาไทย\"], \"|\", ผ[\"iso_วันที่\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "จริง | 29/02/2543 01:30:00 | 2000-02-29\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "ให้ ผ = แปลงเอกสารวันที่(2443, 1, 5, \"1900-01-05T00:00:00+07:00\")\nแสดง(ผ[\"อธิกสุรทิน\"], \"|\", ผ[\"เต็มไทย\"], \"|\", ผ[\"iso_วันที่\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "เท็จ | ๕ มกราคม ๒๔๔๓ | 1900-01-05\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "ให้ ผ = แปลงเอกสารวันที่(2569, 12, 31, \"2026-12-31T20:00:00Z\")\nแสดง(ผ[\"ย่อ\"], \"|\", ผ[\"เวลาไทย\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "31 ธ.ค. 2569 | 01/01/2570 03:00:00\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "ให้ ผ = แปลงเอกสารวันที่(2567, 10, 1, \"2024-10-01T09:05:07+07:00\")\nแสดง(ผ[\"เต็มไทย\"], \"|\", ผ[\"เวลาไทย\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "๑ ตุลาคม ๒๕๖๗ | 01/10/2567 09:05:07\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "ให้ ผ = แปลงเอกสารวันที่(2568, 7, 15, \"2025-07-15T05:00:00+00:00\")\nแสดง(ผ[\"อธิกสุรทิน\"], \"|\", ผ[\"ย่อ\"], \"|\", ผ[\"เวลาไทย\"])",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "เท็จ | 15 ก.ค. 2568 | 15/07/2568 12:00:00\n"
+    }
+  ]
+}

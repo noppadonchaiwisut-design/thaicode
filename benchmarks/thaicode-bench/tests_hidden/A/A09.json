@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "A09",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E203",
+    "line": 6,
+    "display_col": 1
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "ถ้า เท็จ\n    แสดง(1)\nไม่งั้น\n    แสดง(2)\nไม่งั้น\n    แสดง(3)\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E203",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_2",
+      "snippet": "หรือถ้า จริง\n    แสดง(1)\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E203",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "ไม่งั้น\n    แสดง(1)\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E203",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "ให้ ค่า = 2\nถ้า ค่า == 1\n    แสดง(\"ก\")\nไม่งั้น\n    ถ้า ค่า == 2\n        แสดง(\"ข\")\n    จบ\nจบ\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ข\n"
+    },
+    {
+      "id": "hid_5",
+      "snippet": "ถ้า จริง\n    แสดง(1)\nไม่งั้น\n    แสดง(2)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E202",
+      "expected_stdout": null
+    }
+  ]
+}

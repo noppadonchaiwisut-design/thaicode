@@ -1,0 +1,55 @@
+# ThaiCode v2.1.1 Supply-Chain Policy (cargo-deny)
+[graph]
+all-features = false
+no-default-features = false
+
+[advisories]
+yanked = "deny"
+unmaintained = "all"
+ignore = []
+
+[licenses]
+confidence-threshold = 0.8
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "CDLA-Permissive-2.0",
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = [
+    { name = "rust_decimal", reason = "Forbidden by DR-V200-07: 96-bit mantissa lacks prec=28 GDA & ROUND_05UP; use tc-decimal" },
+    { name = "wee_alloc", reason = "Forbidden by DR-V200-02: unmaintained memory leak; use dlmalloc + per-run Arena" },
+    { name = "chrono", reason = "Forbidden by DR-V200-20: avoid RUSTSEC-2026-0543; strip chrono from rmcp" },
+    { name = "tower-lsp", reason = "Forbidden by DR-V200-03: unmaintained; use lsp-server + gen-lsp-types" },
+    { name = "ls-types", reason = "Forbidden by DR-V200-03: archived Aug 2026; use gen-lsp-types" },
+    { name = "dap", reason = "Forbidden by DR-V200-17: pre-1.0 unmaintained; use custom Content-Length + serde_json" },
+    { name = "wasmtime-winch", reason = "Forbidden by DR-V200-18: Cranelift-only plugin sandbox (avoid Winch memory-safety CVEs)" },
+    { name = "wasmtime-internal-winch", reason = "Forbidden by DR-V200-18: Cranelift-only plugin sandbox" },
+    # v2.1.0 E4 Crypto Supply-Chain Guardrails (DR-SEC-E4-01 / E4-02 / E4-04)
+    { name = "sodiumoxide", reason = "Forbidden by DR-SEC-E4-01: unmaintained crypto crate" },
+    { name = "orion", reason = "Forbidden by DR-SEC-E4-01: lacks independent audit for production crypto" },
+    { name = "pqcrypto", reason = "Forbidden by DR-SEC-E4-02: use audited FIPS 203/204/205 crates instead" },
+    { name = "pkcs11", reason = "Forbidden by DR-SEC-E4-04: legacy unmaintained PKCS#11 binding (use cryptoki)" },
+    { name = "yubikey-piv", reason = "Forbidden by DR-SEC-E4-04: obsolete v0.0.1 binding" },
+    { name = "secured-enclave", reason = "Forbidden by DR-SEC-E4-04: unmaintained enclave wrapper" },
+    { name = "soft-fido2", reason = "Forbidden by DR-SEC-E4-04: forbidden software FIDO2 emulator in prod" },
+    { name = "oqs", reason = "Forbidden by DR-SEC-E4-02: test-oracle only, never ship in production runtime" },
+    { name = "md-5", reason = "Broken hash algorithm MD5 (mirrored with scripts/generate_cbom.py)" },
+    { name = "md5", reason = "Broken hash algorithm MD5 (mirrored with scripts/generate_cbom.py)" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

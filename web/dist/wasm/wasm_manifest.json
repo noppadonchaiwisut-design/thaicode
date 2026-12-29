@@ -1,0 +1,13 @@
+{
+  "engine": "rust-wasm",
+  "version": "2.1.1",
+  "wasm_file": "tc_wasm_bg.wasm",
+  "js_file": "tc_wasm.js",
+  "wasm_raw_bytes": 758725,
+  "wasm_gzip_bytes": 307402,
+  "wasm_sha256": "e69cd583d8d075146b5e013c2920718286d3f49721b65fd73a74222a3e39e12b",
+  "js_sha256": "75336a92c2760eac77f47c4be01beded4a21396d1fa1b1d6957e7ae66abb2088",
+  "memory_initial_pages": 64,
+  "memory_max_pages": 2048,
+  "wasm_opt_applied": true
+}

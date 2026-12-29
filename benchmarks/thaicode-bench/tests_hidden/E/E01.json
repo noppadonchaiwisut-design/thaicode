@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "E01",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "ให้ ผ = จัดการบันทึกไฟล์(\"ประกาศ_bom.txt\", \"ย่อย/ชั้นสอง/บันทึก.txt\", \"อนุมัติแล้ว\")\nแสดง(ฟ.มีไฟล์(\"ย่อย/ชั้นสอง/บันทึก.txt\"), ตัดช่วง(ผ, 0, 6))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "จริง ประกาศ\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "ให้ ผ = จัดการบันทึกไฟล์(\"ประกาศ_bom.txt\", \"ซ้ำ.txt\", \"รอบ1\")\nให้ ผ2 = จัดการบันทึกไฟล์(\"ประกาศ_bom.txt\", \"ซ้ำ.txt\", \"รอบ2\")\nแสดง(ผ2)",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ประกาศตลาดชุมชน: เปิดทำการเวลา 08:00\nรอบ2\n"
+    },
+    {
+      "id": "hid_3",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nฟ.เขียนข้อความ(\"CON.txt\", \"ห้าม\")\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E501",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nฟ.อ่านข้อความ(\"ไม่มีไฟล์นี้.txt\")\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E502",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_5",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nฟ.เขียนข้อความ(\"ห้ามทับ.txt\", \"ก\")\nฟ.เขียนข้อความ(\"ห้ามทับ.txt\", \"ข\")\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E502",
+      "expected_stdout": null
+    }
+  ]
+}

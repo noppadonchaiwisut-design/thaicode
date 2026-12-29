@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "D03",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(ออกรหัสชุด(\"ข\", 4, 2))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "[]\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "แสดง(ออกรหัสชุด(\"น้ำ\", 10, 11))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "[\"พัสดุ-น้ำ-10\", \"พัสดุ-น้ำ-11\"]\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "แสดง(ป้าย.จัดรูปป้าย(\"ทดสอบ\", 99))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "พัสดุ-ทดสอบ-99\n"
+    },
+    {
+      "id": "hid_4",
+      "snippet": "นำเข้า \"เครื่องมือ/รหัสป้าย.thc\" เป็น ป้าย\nแสดง(ป้าย._คำนำหน้า)\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E407",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_5",
+      "snippet": "นำเข้า \"เครื่องมือ/รหัสป้าย.thc\" เป็น ป้าย\nป้าย.จัดรูปป้าย = 1\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E205",
+      "expected_stdout": null
+    }
+  ]
+}

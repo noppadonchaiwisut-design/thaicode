@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "E08",
+  "track": "E",
+  "difficulty": "L3",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "ตรวจจับการส่ง float/bool/เลขสคริปต์อื่น (E506) และตัวเลือกเงินบาทผิด (E507)",
+  "prompt_th": "จงตรวจสอบโค้ด ThaiCode ใน `candidate_snippet` แล้วจำแนกว่าเป็น `\"valid\"` หรือ `\"invalid\"` พร้อมระบุ `error_code`, `line`, และ `display_col` ใน `diagnosis_answer` (`มาตรฐาน/เงินบาท` ห้าม `float`/`bool` และเลขที่ไม่ใช่ `0–9`/`๐–๙` -> `E506`; อัตรา VAT ติดลบ, จำนวนส่วน `< 1`, หรือโหมดปัดเศษไม่รองรับ -> `E507`, Exit Code `65`)",
+  "required_modules": [
+    "มาตรฐาน/เงินบาท"
+  ],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nง.บวก(0.1, \"0.2\")\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nแสดง(ง.บวก(\"0.1\", \"0.2\"))\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0.30\n"
+    },
+    {
+      "id": "vis_2",
+      "snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nง.บวก(0.1, \"0.2\")\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E506",
+      "expected_line": 2,
+      "expected_display_col": 1,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "มาตรฐาน/เงินบาท",
+    "E506",
+    "E507",
+    "float",
+    "invalid"
+  ]
+}

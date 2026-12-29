@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "task_id": "C03",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E302",
+    "line": 3,
+    "display_col": 14
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "ให้ ตาราง = { [1, 2]: \"ก\" }\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E302",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_2",
+      "snippet": "ให้ ตาราง = { {}: \"ก\" }\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E302",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "นิยาม ฟ()\n    คืนค่า 1\nจบ\nให้ ตาราง = { ฟ: \"ก\" }\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E302",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "ให้ อินฟินิตี้ = 10.0 ** 308 * 10.0\nให้ นัน = อินฟินิตี้ - อินฟินิตี้\nแสดง(มีคีย์({}, นัน))\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E302",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_5",
+      "snippet": "ให้ ตาราง = { เท็จ: \"ปิด\", 0: \"ศูนย์\" }\nแสดง(ตาราง[เท็จ], ตาราง[0])\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ปิด ศูนย์\n"
+    }
+  ],
+  "expected_exit_code": 65
+}

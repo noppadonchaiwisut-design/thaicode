@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "B07",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E102",
+    "line": 2,
+    "display_col": 4
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "ให้ ก่้ = 1\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E102",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_2",
+      "snippet": "ให้ ่ = 1\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E102",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "ให้ กีำ = 1\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E102",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "ให้ สิทธิ์ = 1\nให้ พันธุ์ = 2\nให้ น้ำ = 3\nแสดง(สิทธิ์ + พันธุ์ + น้ำ)\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "6\n"
+    },
+    {
+      "id": "hid_5",
+      "snippet": "ให้ เเบบ = 1\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E104",
+      "expected_stdout": null
+    }
+  ]
+}

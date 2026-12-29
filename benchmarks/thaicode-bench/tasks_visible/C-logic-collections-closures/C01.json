@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "C01",
+  "track": "C",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "ปรับแก้ค่าในรายการแบบในที่ด้วยดัชนี (รายการ[i] = ค่า)",
+  "prompt_th": "จงเขียนฟังก์ชัน ThaiCode ชื่อ `ปรับชุดค่า(รายการ, ขั้นต่ำ, ขั้นสูง)` ที่แก้ไขสมาชิกใน `รายการ` แบบในที่ด้วยคำสั่ง `รายการ[ดัชนี] = ค่า` ตามกติกาต่อไปนี้:\n1. วนทุกตำแหน่ง `0` ถึง `ขนาด(รายการ) - 1`\n2. ถ้า `รายการ[ดัชนี] < ขั้นต่ำ` ให้แก้เป็น `ขั้นต่ำ` และนับเพิ่มจำนวนช่องที่ถูกแก้ `1`\n3. หรือถ้า `รายการ[ดัชนี] > ขั้นสูง` ให้แก้เป็น `ขั้นสูง` และนับเพิ่มจำนวนช่องที่ถูกแก้ `1`\n4. ค่าที่อยู่ในช่วง `[ขั้นต่ำ, ขั้นสูง]` อยู่แล้วไม่ต้องแก้และไม่นับเพิ่ม\n5. คืนค่าจำนวนช่องทั้งหมดที่ถูกปรับแก้\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของไฟล์)",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "def",
+    "elif",
+    "else",
+    "for",
+    "return",
+    "+=",
+    "ความยาว"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "ให้ ชุด = [-5, 10, 120, 50]\nให้ แก้ = ปรับชุดค่า(ชุด, 0, 100)\nแสดง(แก้, ชุด)",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2 [0, 10, 100, 50]\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "ให้ ชุด = [20, 30, 40]\nแสดง(ปรับชุดค่า(ชุด, 20, 40), ชุด)",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "0 [20, 30, 40]\n"
+    }
+  ],
+  "tags": [
+    "รายการ",
+    "แก้ไขดัชนี",
+    "ลูปสำหรับ"
+  ]
+}

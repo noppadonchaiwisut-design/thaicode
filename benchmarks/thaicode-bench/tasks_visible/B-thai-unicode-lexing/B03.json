@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "B03",
+  "track": "B",
+  "difficulty": "L2",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "ย่อข้อความป้ายประกาศภาษาไทยด้วยขนาดจุดรหัสและการตัดช่วง",
+  "prompt_th": "จงเขียนฟังก์ชัน ThaiCode ชื่อ `ย่อข้อความป้าย(ข้อความเข้า, ขีดจำกัด)` สำหรับย่อข้อความภาษาไทยที่มีสระประสมและสระอำให้พอดีขีดจำกัดจำนวนจุดรหัส ตามกติกาต่อไปนี้:\n1. ถ้า `ขีดจำกัด <= 0` ให้คืนค่า `\"\"`\n2. ถ้า `ขนาด(ข้อความเข้า) <= ขีดจำกัด` ให้คืนค่า `ข้อความเข้า` ตามเดิม\n3. ถ้าข้อความยาวเกิน `ขีดจำกัด` และ `ขีดจำกัด <= 3` ให้คืนค่า `ตัดช่วง(ข้อความเข้า, 0, ขีดจำกัด)`\n4. ถ้าข้อความยาวเกิน `ขีดจำกัด` และ `ขีดจำกัด > 3` ให้คืนค่า `ตัดช่วง(ข้อความเข้า, 0, ขีดจำกัด - 3) + \"...\"`\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของไฟล์)",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "def",
+    "elif",
+    "else",
+    "return",
+    "len",
+    "ความยาว",
+    "มิฉะนั้น"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(ย่อข้อความป้าย(\"น้ำค้างค่ำ\", 10))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "น้ำค้างค่ำ\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(ย่อข้อความป้าย(\"พี่ปุ๊กกี้ทำน้ำผึ้ง\", 10))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "พี่ปุ๊ก...\n"
+    },
+    {
+      "id": "vis_3",
+      "append_code": "แสดง(ย่อข้อความป้าย(\"สถานีคลองสาน\", 3))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "สถา\n"
+    }
+  ],
+  "tags": [
+    "สตริงไทย",
+    "ตัดช่วง",
+    "ขนาด",
+    "เงื่อนไข"
+  ]
+}

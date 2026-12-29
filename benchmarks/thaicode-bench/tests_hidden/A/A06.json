@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "A06",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(สรุปตั๋วรถไฟ([], 1))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "{\"ยอด\": \"0.00\", \"ยอดไทย\": \"๐.๐๐\", \"ส่วนแรก\": \"0.00\"}\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "แสดง(สรุปตั๋วรถไฟ([\"45.50\", \"54.50\", \"0.01\"], 4))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "{\"ยอด\": \"100.01\", \"ยอดไทย\": \"๑๐๐.๐๑\", \"ส่วนแรก\": \"25.01\"}\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "แสดง(สรุปตั๋วรถไฟ([\"0.10\", \"0.20\"], 1))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "{\"ยอด\": \"0.30\", \"ยอดไทย\": \"๐.๓๐\", \"ส่วนแรก\": \"0.30\"}\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "แสดง(สรุปตั๋วรถไฟ([\"250.00\", \"250.00\", \"250.00\"], 3))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "{\"ยอด\": \"750.00\", \"ยอดไทย\": \"๗๕๐.๐๐\", \"ส่วนแรก\": \"250.00\"}\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "แสดง(สรุปตั๋วรถไฟ([\"12.34\", \"56.78\"], 2))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "{\"ยอด\": \"69.12\", \"ยอดไทย\": \"๖๙.๑๒\", \"ส่วนแรก\": \"34.56\"}\n"
+    },
+    {
+      "id": "hid_6",
+      "append_code": "แสดง(สรุปตั๋วรถไฟ([\"10.00\"], 0))",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E507",
+      "expected_stdout": null
+    }
+  ]
+}

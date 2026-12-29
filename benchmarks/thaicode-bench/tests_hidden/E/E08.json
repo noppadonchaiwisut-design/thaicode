@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "task_id": "E08",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E506",
+    "line": 2,
+    "display_col": 1
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nง.เงินบาท(จริง)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E506",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_2",
+      "snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nง.แปลงตัวเลข(\"١٢٣\")\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E506",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nง.คำนวณภาษี_VAT(\"100.00\", \"-7\")\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E507",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nง.แบ่งเงินบาท(\"100.00\", 0)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E507",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_5",
+      "snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nง.เงินบาท(\"10.025\", {\"โหมด\": \"ROUND_UP\"})\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E507",
+      "expected_stdout": null
+    }
+  ],
+  "expected_exit_code": 65
+}

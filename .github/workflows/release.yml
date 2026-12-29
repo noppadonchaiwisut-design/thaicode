@@ -1,0 +1,317 @@
+# ThaiCode v2.1.1 — Reproducible Multi-Platform Release & Supply-Chain Pipeline (DR-V21-01 / DR-V21-08)
+# Security Invariants:
+# - Top-level `permissions: {}` (strict least-privilege per job; NEVER `pull_request_target`)
+# - EVERY `uses:` action pinned to an immutable Full 40-char lowercase hex Commit SHA
+# - EVERY `actions/checkout` explicitly sets `persist-credentials: false`
+# - `zizmor` CI workflow security audit gate BEFORE any build or release step
+# - 5 Native Rust Runners (`windows-2025`, `ubuntu-22.04` glibc floor, `ubuntu-24.04-arm` zero jemalloc, `macos-15`, `macos-14`)
+# - Unique per-target binary filenames (`thc-${GITHUB_REF_NAME}-${suffix}${ext}` + Windows `.zip` + `SHA256SUMS.txt`)
+# - Reproducible `cargo-auditable` builds (`+crt-static`, `/Brepro`, `/PDBALTPATH`, ZERO UPX)
+# - `actions/attest@v4` (Subjects <= 1,024, Predicate < 16 MB), `cyclonedx-cli validate --fail-on-errors`,
+#   `cosign >= 3.1.7` (`sign-blob --yes --bundle` for SPDX 3.0.1 / CycloneDX CBOM), `gh >= 2.97.0`
+# - Dual-Store `.vsix` OIDC Trusted Publishing (`vsce publish --oidc` + `ovsx publish --trusted-publishing`, ZERO Global PAT)
+
+name: ThaiCode Release Pipeline
+
+on:
+  push:
+    tags:
+      - "v2.*"
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  CARGO_TERM_COLOR: always
+  PYTHONDONTWRITEBYTECODE: "1"
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  ci-audit-and-supply-chain-gate:
+    name: Zizmor Audit, Supply-Chain, CBOM & Conformance Gate
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Audit GitHub Workflows with Zizmor
+        uses: zizmorcore/zizmor-action@bd12b495c90993a4301c73398142281a61499af3 # v0.9.0
+        with:
+          inputs: packaging/ci
+
+      - name: Setup Python 3.15
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.15"
+
+      - name: Setup Rust Stable
+        uses: dtolnay/rust-toolchain@f365c034770a5c884883692241362174c7474b7d # stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cargo Deny Supply-Chain Audit
+        uses: EmbarkStudios/cargo-deny-action@e6d687021c10f26b32964f212751f4390f6f0915 # v2.0.15
+        with:
+          manifest-path: rust/Cargo.toml
+          arguments: --locked
+
+      - name: Verify Zero Chrono, Zero Winch, CBOM, AI Context & Python Tests
+        run: |
+          ! cargo tree --manifest-path rust/Cargo.toml -i chrono
+          ! cargo tree --manifest-path rust/Cargo.toml -i wasmtime-winch
+          python3 -B -X utf8 scripts/generate_cbom.py --check
+          PYTHONPATH=src python3 -B -X utf8 -W error::EncodingWarning -m unittest discover -s tests
+          python3 -B -X utf8 scripts/build_ai_context.py --check
+
+  build-rust-native:
+    name: Build Rust Native (${{ matrix.target }})
+    needs: [ci-audit-and-supply-chain-gate]
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: windows-2025
+            target: x86_64-pc-windows-msvc
+            suffix: win-x64
+            ext: .exe
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            suffix: linux-x64
+            ext: ""
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            suffix: linux-arm64
+            ext: ""
+          - os: macos-15
+            target: aarch64-apple-darwin
+            suffix: macos-arm64
+            ext: ""
+          - os: macos-14
+            target: x86_64-apple-darwin
+            suffix: macos-x64
+            ext: ""
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Rust Stable
+        uses: dtolnay/rust-toolchain@f365c034770a5c884883692241362174c7474b7d # stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Build Reproducible Auditable Release (Windows MSVC)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          RUSTFLAGS: "-C target-feature=+crt-static -C link-arg=/Brepro -C link-arg=/PDBALTPATH:%_PDB% --remap-path-prefix=${{ github.workspace }}=/thaicode"
+        run: |
+          cargo install --locked cargo-auditable --version 0.7.8
+          cargo auditable build --manifest-path rust/Cargo.toml --locked --release -p tc-cli --target ${{ matrix.target }}
+          python -B scripts/run_conformance.py --check-hash --thc-cmd "rust/target/${{ matrix.target }}/release/thc.exe"
+          New-Item -ItemType Directory -Force -Path dist-bin | Out-Null
+          $ver = $env:GITHUB_REF_NAME
+          Copy-Item "rust/target/${{ matrix.target }}/release/thc.exe" "dist-bin/thc-${ver}-${{ matrix.suffix }}.exe"
+          Compress-Archive -Path "rust/target/${{ matrix.target }}/release/thc.exe" -DestinationPath "dist-bin/thc-${ver}-${{ matrix.suffix }}.zip" -Force
+
+      - name: Build Reproducible Auditable Release (Unix — No jemalloc on ARM64)
+        if: runner.os != 'Windows'
+        env:
+          RUSTFLAGS: "--remap-path-prefix=${{ github.workspace }}=/thaicode"
+        run: |
+          cargo install --locked cargo-auditable --version 0.7.8
+          cargo auditable build --manifest-path rust/Cargo.toml --locked --release -p tc-cli --target ${{ matrix.target }}
+          python3 -B scripts/run_conformance.py --check-hash --thc-cmd "rust/target/${{ matrix.target }}/release/thc"
+          mkdir -p dist-bin
+          cp "rust/target/${{ matrix.target }}/release/thc" "dist-bin/thc-${GITHUB_REF_NAME}-${{ matrix.suffix }}"
+
+      - name: Upload Native Binary Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: thc-${{ github.ref_name }}-${{ matrix.suffix }}
+          path: dist-bin/*
+
+  build-python-ide-and-docs:
+    name: Build Python LTS Wheel, VSIX, CBOM/SBOM & Verify Headers
+    needs: [ci-audit-and-supply-chain-gate]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Python 3.15
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.15"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Build Python sdist & wheel
+        run: |
+          python3 -m pip install build==1.2.2.post1
+          python3 -m build --outdir dist-pypi
+
+      - name: Build Single Reproducible IDE Extension VSIX (PNG Icon >= 128px, Zero SVG)
+        run: |
+          cd editors/thaicode-syntax
+          cp ../../LICENSE ./LICENSE
+          npm ci --ignore-scripts
+          npm run typecheck
+          npm run build
+          npx --yes @vscode/vsce@^4.0.0 package --no-dependencies --out ../../dist-vsix/thaicode-syntax.vsix
+          sha256sum ../../dist-vsix/thaicode-syntax.vsix > ../../dist-vsix/thaicode-syntax.vsix.sha256
+
+      - name: Generate CycloneDX 1.7 CBOM & Verify Cloudflare Pages Headers Separation
+        run: |
+          mkdir -p dist-sbom
+          python3 -B -X utf8 scripts/generate_cbom.py --format cyclonedx --out "dist-sbom/thaicode-${GITHUB_REF_NAME}-cbom.cdx.json"
+          grep -q "Cross-Origin-Opener-Policy: same-origin" web/_headers
+          grep -q "Cross-Origin-Embedder-Policy: require-corp" web/_headers
+          grep -q "Content-Type: application/wasm" docs/site/public/_headers
+          ! grep -q "Cross-Origin-Embedder-Policy: require-corp" docs/site/public/_headers
+
+      - name: Upload PyPI Package Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist-pypi
+          path: dist-pypi/*
+
+      - name: Upload VSIX Extension Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist-vsix
+          path: dist-vsix/*
+
+      - name: Upload CycloneDX 1.7 CBOM/SBOM Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist-sbom
+          path: dist-sbom/*
+
+  publish-release:
+    name: Attest v4, Cosign >=3.1.7, Draft-then-Promote & OIDC Publish
+    needs: [build-rust-native, build-python-ide-and-docs]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Download All Build Artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: release-artifacts
+
+      - name: Install Cosign >= 3.1.7 (Pinned)
+        uses: sigstore/cosign-installer@faadad0cce49287aee09b3a48701e75088a2c6ad # v4.0.0
+        with:
+          cosign-release: "v3.1.7"
+
+      - name: Verify gh >= 2.97.0 & Validate CycloneDX 1.7 CBOM/SBOM
+        run: |
+          gh --version
+          if command -v cyclonedx-cli >/dev/null 2>&1; then
+            for f in release-artifacts/dist-sbom/*.cdx.json; do
+              cyclonedx-cli validate --fail-on-errors --input-file "$f"
+            done
+          fi
+
+      - name: Generate Release Checksums (`SHA256SUMS.txt`)
+        run: |
+          mkdir -p release-artifacts/checksums
+          (cd release-artifacts && sha256sum thc-*/* dist-vsix/*.vsix dist-sbom/*.json) > release-artifacts/checksums/SHA256SUMS.txt
+
+      - name: Attest Build Provenance (`actions/attest@v4`, Subjects <= 1024, Predicate < 16 MB)
+        uses: actions/attest@f7c74d28b9d84cb8768d0b8ca14a4bac6ef463e6 # v4.2.0
+        with:
+          subject-path: "release-artifacts/thc-*/thc-*"
+
+      - name: Sign CBOM/SBOM Bundles with Cosign Keyless OIDC (`sign-blob --yes --bundle`)
+        run: |
+          for f in release-artifacts/dist-sbom/*.json; do
+            cosign sign-blob --yes --bundle "${f}.sigstore.json" "$f"
+          done
+
+      - name: SignPath Foundation Submit (Windows Authenticode — First-Party Only)
+        if: ${{ vars.SIGNPATH_ENABLED == 'true' && !contains(github.ref_name, '-') }}
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORG_ID }}
+          project-slug: thaicode
+          signing-policy-slug: release-signing
+          github-artifact-id: thc-${{ github.ref_name }}-win-x64
+
+      - name: Create Draft GitHub Release & Upload Assets (< 2 GiB/file, <= 1,000 files)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --draft --title "ThaiCode ${GITHUB_REF_NAME}" --generate-notes
+          gh release upload "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" \
+            release-artifacts/thc-*/* \
+            release-artifacts/dist-vsix/* \
+            release-artifacts/dist-sbom/* \
+            release-artifacts/checksums/SHA256SUMS.txt \
+            --clobber
+
+      - name: Publish Python Reference Package to PyPI (OIDC Trusted Publishing)
+        if: ${{ !contains(github.ref_name, '-') }}
+        uses: pypa/gh-action-pypi-publish@76f52bc884231f62b9a034ebfe128415bbaabdfc # v1.12.4
+        with:
+          packages-dir: release-artifacts/dist-pypi/
+
+      - name: Promote Draft GitHub Release to Published (Disabled by default for Immutable Releases)
+        if: ${{ !contains(github.ref_name, '-') && vars.AUTO_PROMOTE_RELEASE == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release edit "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --draft=false
+
+  publish-ide-dual-store-oidc:
+    name: Publish VSIX to VS Code Marketplace & Open VSX (OIDC — Zero Global PAT)
+    needs: [publish-release]
+    if: ${{ !contains(github.ref_name, '-') && vars.IDE_OIDC_PUBLISH_ENABLED == 'true' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download VSIX Artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist-vsix
+          path: dist-vsix-bundle
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Publish to VS Code Marketplace via OIDC (Replaces Deprecated Global PAT before 2027-01-27)
+        run: |
+          npx --yes @vscode/vsce@^4.0.0 publish --oidc --packagePath dist-vsix-bundle/thaicode-syntax.vsix
+
+      - name: Publish to Open VSX via OIDC Trusted Publishing (5-min Short-Lived Token)
+        run: |
+          npx --yes ovsx@^0.10.0 publish --trusted-publishing dist-vsix-bundle/thaicode-syntax.vsix

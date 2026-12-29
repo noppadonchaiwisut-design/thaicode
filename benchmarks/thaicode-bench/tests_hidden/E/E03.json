@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "E03",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(สรุปใบเสนอราคา_JSON(\"{\\\"สินค้า\\\": \\\"น้ำผึ้งป่า\\\", \\\"ราคา\\\": 250.00}\", \"ย่อย/น้ำผึ้ง.json\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "{\"ชนิดราคา\": \"ข้อความ\", \"ราคาข้อความ\": \"250.00\", \"สินค้า\": \"น้ำผึ้งป่า\"}\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "แสดง(สรุปใบเสนอราคา_JSON(\"{\\\"สินค้า\\\": \\\"เกลือสมุทร\\\", \\\"ราคา\\\": 40}\", \"เกลือ.json\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "{\"ชนิดราคา\": \"ตัวเลข\", \"ราคาข้อความ\": 40, \"สินค้า\": \"เกลือสมุทร\"}\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "แสดง(สรุปใบเสนอราคา_JSON(\"\\ufeff{\\\"สินค้า\\\": \\\"ลำไยอบแห้ง\\\", \\\"ราคา\\\": 12.345}\", \"ลำไย.json\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "{\"ชนิดราคา\": \"ข้อความ\", \"ราคาข้อความ\": \"12.345\", \"สินค้า\": \"ลำไยอบแห้ง\"}\n"
+    },
+    {
+      "id": "hid_4",
+      "snippet": "นำเข้า \"มาตรฐาน/JSON\" เป็น จ\nจ.อ่าน_JSON(\"{\\\"สินค้า\\\": \\\"ก\\\", \\\"สินค้า\\\": \\\"ข\\\"}\")\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E504",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_5",
+      "snippet": "นำเข้า \"มาตรฐาน/JSON\" เป็น จ\nจ.แปลงเป็น_JSON({1: \"หนึ่ง\"})\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E504",
+      "expected_stdout": null
+    }
+  ]
+}

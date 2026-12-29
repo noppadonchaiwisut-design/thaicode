@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "B02",
+  "track": "B",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "นับหมวดผลไม้ท้องถิ่นด้วยคีย์พจนานุกรมภาษาไทยรูปมาตรฐาน NFC",
+  "prompt_th": "จงเขียนฟังก์ชัน ThaiCode ชื่อ `สรุปคลังผลไม้(รายการหมวด, คีย์ค้นหา)` โดยใช้พจนานุกรม `ThaiDict`, `มีคีย์(...)`, และ `ขนาด(...)` ตามกติกาต่อไปนี้:\n1. นับจำนวนครั้งที่แต่ละชื่อหมวดใน `รายการหมวด` ปรากฏลงในพจนานุกรม `ตาราง` (พจนานุกรมของ ThaiCode จะปรับคีย์ข้อความเป็นรูป NFC ให้อัตโนมัติ รวมทั้งคีย์ที่มีสระอำ `U+0E33` และลำดับสระล่าง/วรรณยุกต์)\n2. ตรวจสอบว่า `มีคีย์(ตาราง, คีย์ค้นหา)` หรือไม่\n3. ถ้าพบ ให้คืนค่า `\"พบ:\" + ข้อความ(ตาราง[คีย์ค้นหา]) + \"/หมวด:\" + ข้อความ(ขนาด(ตาราง))`\n4. ถ้าไม่พบ ให้คืนค่า `\"ไม่พบ/หมวด:\" + ข้อความ(ขนาด(ตาราง))`\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของไฟล์)",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "def",
+    "return",
+    "dict",
+    "in",
+    "ความยาว",
+    "ฟังก์ชัน"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(สรุปคลังผลไม้([\"ลำไย\", \"ส้มโอ\", \"ลำไย\", \"มังคุด\"], \"ลำไย\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "พบ:2/หมวด:3\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(สรุปคลังผลไม้([\"เงาะ\", \"ทุเรียน\"], \"มะม่วง\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ไม่พบ/หมวด:2\n"
+    }
+  ],
+  "tags": [
+    "ThaiDict",
+    "NFC",
+    "สระอำ",
+    "มีคีย์"
+  ]
+}

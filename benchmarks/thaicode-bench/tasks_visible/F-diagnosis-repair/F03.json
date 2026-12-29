@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "F03",
+  "track": "F",
+  "difficulty": "L1",
+  "task_type": "repair",
+  "project_mode": "single_file",
+  "title_th": "วินิจฉัยและซ่อมบั๊กด่าน RESOLVE (E252 คำสั่ง หยุด ในฟังก์ชันซ้อนในลูป)",
+  "prompt_th": "จงวิเคราะห์โค้ดที่มีบั๊กใน `starter_files[\"main.thc\"]` และผลวินิจฉัยตั้งต้นใน `repair_seed.initial_verdict` ระบุ `diagnosis_answer` (`error_code`, `line`, `display_col`) แล้วซ่อมโค้ดฟังก์ชัน `หาค่าแรกที่หารลงตัว(รายการเลข, ตัวหาร)` ตามสเปก:\n- คืนค่าสมาชิกตัวแรกใน `รายการเลข` ที่ `ค่า % ตัวหาร == 0` และหยุดค้นหาทันทีเมื่อพบ\n- หากไม่พบเลย (หรือรายการว่าง) ให้คืนค่า `ว่าง`\n(ห้ามใช้ `หยุด` ข้ามขอบเขตฟังก์ชันซ้อน และห้ามพิมพ์ข้อความที่ระดับบนสุด)",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "def",
+    "for",
+    "break",
+    "return",
+    "None"
+  ],
+  "starter_files": {
+    "main.thc": "นิยาม หาค่าแรกที่หารลงตัว(รายการเลข, ตัวหาร)\n    ให้ ผล = ว่าง\n    สำหรับ ดัชนี = 0 ถึง ขนาด(รายการเลข) - 1\n        นิยาม ตรวจ(ค่า)\n            ถ้า ค่า % ตัวหาร == 0\n                ผล = ค่า\n                หยุด\n            จบ\n        จบ\n        ตรวจ(รายการเลข[ดัชนี])\n    จบ\n    คืนค่า ผล\nจบ\n"
+  },
+  "candidate_snippet": null,
+  "repair_seed": {
+    "buggy_files": {
+      "main.thc": "นิยาม หาค่าแรกที่หารลงตัว(รายการเลข, ตัวหาร)\n    ให้ ผล = ว่าง\n    สำหรับ ดัชนี = 0 ถึง ขนาด(รายการเลข) - 1\n        นิยาม ตรวจ(ค่า)\n            ถ้า ค่า % ตัวหาร == 0\n                ผล = ค่า\n                หยุด\n            จบ\n        จบ\n        ตรวจ(รายการเลข[ดัชนี])\n    จบ\n    คืนค่า ผล\nจบ\n"
+    },
+    "initial_verdict": {
+      "exit_code": 65,
+      "phase": "RESOLVE",
+      "error_code": "E252",
+      "line": 7,
+      "display_col": 17,
+      "diagnostic_summary": "ข้อผิดพลาด [RESOLVE E252] ที่ main.thc บรรทัด 7 คอลัมน์ 17: | ไม่สามารถใช้คำสั่ง \"หยุด\" นอกลูปได้"
+    },
+    "max_repair_turns": 3
+  },
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(หาค่าแรกที่หารลงตัว([5, 7, 12, 18], 3))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "12\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(หาค่าแรกที่หารลงตัว([1, 5, 7], 4))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ว่าง\n"
+    }
+  ],
+  "tags": [
+    "ซ่อมโค้ด",
+    "RESOLVE",
+    "E252",
+    "หยุด",
+    "ลูปสำหรับ"
+  ]
+}

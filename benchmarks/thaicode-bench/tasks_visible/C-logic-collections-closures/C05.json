@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "C05",
+  "track": "C",
+  "difficulty": "L2",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "สร้างตัวสะสมแต้มแบบ Closure อิสระภายใต้ Static Lexical Resolver",
+  "prompt_th": "จงเขียนฟังก์ชัน ThaiCode ชื่อ `สร้างตัวสะสมแต้ม(ยอดเริ่มต้น, อัตราคูณ)` ที่คืนฟังก์ชัน Closure สำหรับสะสมแต้มแยกอิสระต่อแต่ละอินสแตนซ์ ตามกติกา:\n1. ประกาศตัวแปรท้องถิ่น `ยอด = ยอดเริ่มต้น` และ `ครั้งที่ = 0` ภายใน `สร้างตัวสะสมแต้ม`\n2. นิยามฟังก์ชันซ้อนชื่อ `ปรับแต้ม(จำนวน)` ซึ่งเมื่อถูกเรียกจะคำนวณ `ยอด = ยอด + (จำนวน * อัตราคูณ)` และ `ครั้งที่ = ครั้งที่ + 1` แล้วคืนค่าข้อความ `ข้อความ(ครั้งที่) + \":\" + ข้อความ(ยอด)`\n3. คืนค่าฟังก์ชัน `ปรับแต้ม` ออกไป (ห้ามใช้ตัวแปรโกลบอลร่วมกัน เพื่อให้แต่ละ Closure แยกสถานะอิสระและไม่ถูกรบกวนจากการบังชื่อตัวแปรภายนอก)\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของไฟล์)",
+  "required_modules": [],
+  "forbidden_patterns": [
+    "def",
+    "return",
+    "function",
+    "let",
+    "const",
+    "ฟังก์ชัน"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "ให้ บัตรก = สร้างตัวสะสมแต้ม(10, 2)\nให้ บัตรข = สร้างตัวสะสมแต้ม(100, 5)\nแสดง(บัตรก(3), บัตรข(4), บัตรก(5))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "1:16 1:120 2:26\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "ให้ ตัวนับ = สร้างตัวสะสมแต้ม(0, 1)\nแสดง(ตัวนับ(7), ตัวนับ(-2))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "1:7 2:5\n"
+    }
+  ],
+  "tags": [
+    "Closure",
+    "Static Resolver",
+    "Lexical Scope"
+  ]
+}

@@ -1,0 +1,18 @@
+[package]
+name = "tc-syntax"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+std = []
+
+[dependencies]
+tc-core.workspace = true
+tc-unicode.workspace = true
+serde.workspace = true
+serde_json.workspace = true

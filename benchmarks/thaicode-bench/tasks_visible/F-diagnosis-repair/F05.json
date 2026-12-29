@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "F05",
+  "track": "F",
+  "difficulty": "L2",
+  "task_type": "repair",
+  "project_mode": "multi_file",
+  "title_th": "วินิจฉัยและซ่อมบั๊กด่าน IMPORT (E407 นำเข้าสมาชิกส่วนตัวขึ้นต้นด้วย _)",
+  "prompt_th": "จงวิเคราะห์โค้ดที่มีบั๊กใน `starter_files[\"main.thc\"]` (ร่วมกับโมดูล `คลังค่าส่ง.thc`) และผลวินิจฉัยตั้งต้นใน `repair_seed.initial_verdict` ระบุ `diagnosis_answer` (`error_code`, `line`, `display_col`) แล้วซ่อมเฉพาะไฟล์ `main.thc` ตามสเปก:\n- นำเข้าเฉพาะสมาชิกสาธารณะที่ถูกต้องจาก `\"คลังค่าส่ง.thc\"` (ห้ามนำเข้า `_ต้นทุนภายใน` ซึ่งติดกฎ `E407` และห้ามแก้ไข `คลังค่าส่ง.thc`)\n- ฟังก์ชัน `คิดค่าส่งด่วน(น้ำหนัก, ค่าพิเศษ)` คืนค่า `คำนวณรวม(น้ำหนัก) + ค่าพิเศษ`\n(ห้ามพิมพ์ข้อความใดๆ ที่ระดับบนสุดของไฟล์)",
+  "required_modules": [
+    "คลังค่าส่ง.thc"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "from",
+    "as",
+    "def",
+    "return"
+  ],
+  "starter_files": {
+    "main.thc": "จาก \"คลังค่าส่ง.thc\" นำเข้า _ต้นทุนภายใน, คำนวณรวม\nนิยาม คิดค่าส่งด่วน(น้ำหนัก, ค่าพิเศษ)\n    คืนค่า คำนวณรวม(น้ำหนัก) + ค่าพิเศษ\nจบ\n",
+    "คลังค่าส่ง.thc": "// Canary: THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e\nให้ _ต้นทุนภายใน = 15\nให้ ค่าบริการ = 30\nนิยาม คำนวณรวม(น้ำหนัก)\n    คืนค่า (น้ำหนัก * _ต้นทุนภายใน) + ค่าบริการ\nจบ\n"
+  },
+  "candidate_snippet": null,
+  "repair_seed": {
+    "buggy_files": {
+      "main.thc": "จาก \"คลังค่าส่ง.thc\" นำเข้า _ต้นทุนภายใน, คำนวณรวม\nนิยาม คิดค่าส่งด่วน(น้ำหนัก, ค่าพิเศษ)\n    คืนค่า คำนวณรวม(น้ำหนัก) + ค่าพิเศษ\nจบ\n",
+      "คลังค่าส่ง.thc": "// Canary: THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e\nให้ _ต้นทุนภายใน = 15\nให้ ค่าบริการ = 30\nนิยาม คำนวณรวม(น้ำหนัก)\n    คืนค่า (น้ำหนัก * _ต้นทุนภายใน) + ค่าบริการ\nจบ\n"
+    },
+    "initial_verdict": {
+      "exit_code": 65,
+      "phase": "IMPORT",
+      "error_code": "E407",
+      "line": 1,
+      "display_col": 25,
+      "diagnostic_summary": "ข้อผิดพลาด [IMPORT E407] ที่ main.thc บรรทัด 1 คอลัมน์ 25: | ไม่สามารถเข้าถึงหรือผูกชื่อ \"_ต้นทุนภายใน\" จากโมดูลได้ (เป็นสมาชิกส่วนตัวของโมดูล \"คลังค่าส่ง.thc\" (ขึ้นต้นด้วย _))"
+    },
+    "max_repair_turns": 3
+  },
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(คิดค่าส่งด่วน(2, 20))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "80\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(คิดค่าส่งด่วน(0, 10))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "40\n"
+    }
+  ],
+  "tags": [
+    "ซ่อมโค้ด",
+    "IMPORT",
+    "E407",
+    "สมาชิกส่วนตัว",
+    "multi_file"
+  ]
+}

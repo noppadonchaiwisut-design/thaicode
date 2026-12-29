@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+# ThaiCode v2.1.1 Portable WinGet Multi-File Installer Manifest (DR-V21-S1-01 / DR-V22-OSS-07)
+# Submit as ThaiCode.Thc.installer.yaml alongside ThaiCode.Thc.locale.th-TH.yaml and ThaiCode.Thc.version.yaml
+# ONLY after GitHub Release is verified and promoted from Draft to Published.
+PackageIdentifier: ThaiCode.Thc
+PackageVersion: 2.1.1
+Platform:
+  - Windows.Desktop
+MinimumOSVersion: 10.0.17763.0
+InstallerType: portable
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/noppadonchaiwisut-design/thaicode/releases/download/v2.1.1/thc-v2.1.1-win-x64.exe
+    InstallerSha256: REPLACE_WITH_PUBLISHED_RELEASE_SHA256
+    Commands:
+      - thc
+ManifestType: installer
+ManifestVersion: 1.9.0

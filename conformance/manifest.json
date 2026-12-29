@@ -1,0 +1,919 @@
+{
+  "schema_version": "1.0",
+  "lang_spec_version": "1.0.0",
+  "cli_contract_version": "1.0",
+  "unicode_uax31_profile": "UAX31-R1-2 (ASCII + Thai U+0E00-U+0E7F + WTT 2.0 pre-NFC)",
+  "unicode_version": "17.0.0",
+  "cases": [
+    {
+      "id": "C01_arithmetic_and_floored_mod",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c01_arithmetic_and_floored_mod.thc",
+      "entry_dest": "c01_arithmetic_and_floored_mod.thc",
+      "files": [
+        {
+          "path": "normative-core/c01_arithmetic_and_floored_mod.thc",
+          "dest": "c01_arithmetic_and_floored_mod.thc",
+          "sha256": "5f5d209edda5783f3f30a2f1edf44eb06e0b81ff1e9e8e7d45b17713c4ad64d2"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "14\n512\n2 -2 -1\n2.5\n"
+    },
+    {
+      "id": "C02_bool_int_and_truthiness",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c02_bool_int_and_truthiness.thc",
+      "entry_dest": "c02_bool_int_and_truthiness.thc",
+      "files": [
+        {
+          "path": "normative-core/c02_bool_int_and_truthiness.thc",
+          "dest": "c02_bool_int_and_truthiness.thc",
+          "sha256": "8310500c1fdd3241261f2253444406d6a96076d06a0022a713f56e2bbbad1082"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "เท็จ เท็จ จริง\nทั้งหมดเป็นจริง\nว่างและเท็จเป็นเท็จ\nสำรอง 20\n"
+    },
+    {
+      "id": "C03_for_per_iteration_closure",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c03_for_per_iteration_closure.thc",
+      "entry_dest": "c03_for_per_iteration_closure.thc",
+      "files": [
+        {
+          "path": "normative-core/c03_for_per_iteration_closure.thc",
+          "dest": "c03_for_per_iteration_closure.thc",
+          "sha256": "553b904fc7b1f7379f8029074760eb4b6465f8891671e60ed253bc6ef030b80b"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "1 2 3 4\n"
+    },
+    {
+      "id": "C04_thai_dict_and_cycle_equality",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c04_thai_dict_and_cycle_equality.thc",
+      "entry_dest": "c04_thai_dict_and_cycle_equality.thc",
+      "files": [
+        {
+          "path": "normative-core/c04_thai_dict_and_cycle_equality.thc",
+          "dest": "c04_thai_dict_and_cycle_equality.thc",
+          "sha256": "3440bcb2e781222a47c6b9a96d942fb29f074f35108029e5a63063d82e654dc3"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "เลขหนึ่ง ตรรกะจริง [1, จริง, \"ก\"]\nจริง\n"
+    },
+    {
+      "id": "C05_unicode_wtt_nfc_codepoint_index",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c05_unicode_wtt_nfc_codepoint_index.thc",
+      "entry_dest": "c05_unicode_wtt_nfc_codepoint_index.thc",
+      "files": [
+        {
+          "path": "normative-core/c05_unicode_wtt_nfc_codepoint_index.thc",
+          "dest": "c05_unicode_wtt_nfc_codepoint_index.thc",
+          "sha256": "8395548b035423b58cd8db3d35fb818746a291f7c924d57b51303bedfce5e16c"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "5 น น้ำ\nจริง จริง\n"
+    },
+    {
+      "id": "C06_negative_zero_and_control_flow",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c06_negative_zero_and_control_flow.thc",
+      "entry_dest": "c06_negative_zero_and_control_flow.thc",
+      "files": [
+        {
+          "path": "normative-core/c06_negative_zero_and_control_flow.thc",
+          "dest": "c06_negative_zero_and_control_flow.thc",
+          "sha256": "b8b9e7dca0e8a8bed9240ae33103b74bbb059afd2c80ce557ba4bb452be909b3"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "0.0 0.0\n[1, 3]\n"
+    },
+    {
+      "id": "C07_eval_order_left_to_right",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c07_eval_order_left_to_right.thc",
+      "entry_dest": "c07_eval_order_left_to_right.thc",
+      "files": [
+        {
+          "path": "normative-core/c07_eval_order_left_to_right.thc",
+          "dest": "c07_eval_order_left_to_right.thc",
+          "sha256": "cd90f2d64b8f443b21cf65f9d61b606d4e24564c24a59ae1f52a5213b4f815bf"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "[\"เป้าหมาย\", \"ดัชนี\", \"ค่า\"] 99\n"
+    },
+    {
+      "id": "C08_builtins_all_16",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c08_builtins_all_16.thc",
+      "entry_dest": "c08_builtins_all_16.thc",
+      "files": [
+        {
+          "path": "normative-core/c08_builtins_all_16.thc",
+          "dest": "c08_builtins_all_16.thc",
+          "sha256": "13926b820be85397ca6a40838f067e75e1e30e7b36f437046fe9f9579a609f13"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "30 ตัวเลข 1\n5 3.0 3 จริง [\"ก\", \"ข\"] 2 ตัวเลข\n"
+    },
+    {
+      "id": "C09_bom_crlf_and_multiline",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c09_bom_crlf_and_multiline.thc",
+      "entry_dest": "c09_bom_crlf_and_multiline.thc",
+      "files": [
+        {
+          "path": "normative-core/c09_bom_crlf_and_multiline.thc",
+          "dest": "c09_bom_crlf_and_multiline.thc",
+          "sha256": "c61e6b4fbca73141cf231d3055e1fdb4e32146fb80b6673f9ea7911f8809fcd8"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "[1, 2]\n"
+    },
+    {
+      "id": "C10_err_e101_zwsp",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c10_err_e101_zwsp.thc",
+      "entry_dest": "c10_err_e101_zwsp.thc",
+      "files": [
+        {
+          "path": "normative-core/c10_err_e101_zwsp.thc",
+          "dest": "c10_err_e101_zwsp.thc",
+          "sha256": "37605772b53ae255af7980d53f8bd24d1c1ef052846d7177955649f5d4a9a7dd"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "lexer",
+      "expected_code": "E101"
+    },
+    {
+      "id": "C11_err_e102_wtt_order",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c11_err_e102_wtt_order.thc",
+      "entry_dest": "c11_err_e102_wtt_order.thc",
+      "files": [
+        {
+          "path": "normative-core/c11_err_e102_wtt_order.thc",
+          "dest": "c11_err_e102_wtt_order.thc",
+          "sha256": "c4778309e0f853e3a360724dc362c1c90f6cc4838d8eb3c3fd922a0a2414b1ef"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "lexer",
+      "expected_code": "E102"
+    },
+    {
+      "id": "C12_err_e103_unclosed_str",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c12_err_e103_unclosed_str.thc",
+      "entry_dest": "c12_err_e103_unclosed_str.thc",
+      "files": [
+        {
+          "path": "normative-core/c12_err_e103_unclosed_str.thc",
+          "dest": "c12_err_e103_unclosed_str.thc",
+          "sha256": "b39c1ec3f413a98299ff2523ab4e5eabd32dea46edd1933d76999e9f79d65928"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "lexer",
+      "expected_code": "E103"
+    },
+    {
+      "id": "C13_err_e104_thai_digit",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c13_err_e104_thai_digit.thc",
+      "entry_dest": "c13_err_e104_thai_digit.thc",
+      "files": [
+        {
+          "path": "normative-core/c13_err_e104_thai_digit.thc",
+          "dest": "c13_err_e104_thai_digit.thc",
+          "sha256": "5572c6be0483b76c51258fa58926caaa380127da52755254dcfe018199e2e0bb"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "lexer",
+      "expected_code": "E104"
+    },
+    {
+      "id": "C14_err_e104_decomposed_sara_am",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c14_err_e104_decomposed_sara_am.thc",
+      "entry_dest": "c14_err_e104_decomposed_sara_am.thc",
+      "files": [
+        {
+          "path": "normative-core/c14_err_e104_decomposed_sara_am.thc",
+          "dest": "c14_err_e104_decomposed_sara_am.thc",
+          "sha256": "b9b3269be80cf03b5ca364753b5c45dc54812d42675fbc2af4f073db8f5a1915"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "lexer",
+      "expected_code": "E104"
+    },
+    {
+      "id": "C15_err_e104_huge_int_literal",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c15_err_e104_huge_int_literal.thc",
+      "entry_dest": "c15_err_e104_huge_int_literal.thc",
+      "files": [
+        {
+          "path": "normative-core/c15_err_e104_huge_int_literal.thc",
+          "dest": "c15_err_e104_huge_int_literal.thc",
+          "sha256": "b28580b80bfc8ca0f7a14930e70fe08a3ac1b877222353807cf9c270fc53b82c"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "lexer",
+      "expected_code": "E104"
+    },
+    {
+      "id": "C16_err_e201_foreign_kw",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c16_err_e201_foreign_kw.thc",
+      "entry_dest": "c16_err_e201_foreign_kw.thc",
+      "files": [
+        {
+          "path": "normative-core/c16_err_e201_foreign_kw.thc",
+          "dest": "c16_err_e201_foreign_kw.thc",
+          "sha256": "c11416ab822ac367a96d2758b4ea9224a4c9bd4f40246ecb7bed2be3b13aa89e"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "parser",
+      "expected_code": "E201"
+    },
+    {
+      "id": "C17_err_e202_missing_end",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c17_err_e202_missing_end.thc",
+      "entry_dest": "c17_err_e202_missing_end.thc",
+      "files": [
+        {
+          "path": "normative-core/c17_err_e202_missing_end.thc",
+          "dest": "c17_err_e202_missing_end.thc",
+          "sha256": "62a72ed15780ece9c414ff411556c915e96862cd15c5e3b25b8f43f738a70a2f"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "parser",
+      "expected_code": "E202"
+    },
+    {
+      "id": "C18_err_e203_elif_after_else",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c18_err_e203_elif_after_else.thc",
+      "entry_dest": "c18_err_e203_elif_after_else.thc",
+      "files": [
+        {
+          "path": "normative-core/c18_err_e203_elif_after_else.thc",
+          "dest": "c18_err_e203_elif_after_else.thc",
+          "sha256": "929df49e8c446a94de47bfe0b0ac4f8a7922c34474abb9eda46bee29274b8cf3"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "parser",
+      "expected_code": "E203"
+    },
+    {
+      "id": "C19_err_e204_chained_cmp",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c19_err_e204_chained_cmp.thc",
+      "entry_dest": "c19_err_e204_chained_cmp.thc",
+      "files": [
+        {
+          "path": "normative-core/c19_err_e204_chained_cmp.thc",
+          "dest": "c19_err_e204_chained_cmp.thc",
+          "sha256": "48669e8319f1e1e542b4d680479fe6f763aae0fff4fdddaeda39420182bb9465"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "parser",
+      "expected_code": "E204"
+    },
+    {
+      "id": "C20_err_e205_invalid_lvalue",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c20_err_e205_invalid_lvalue.thc",
+      "entry_dest": "c20_err_e205_invalid_lvalue.thc",
+      "files": [
+        {
+          "path": "normative-core/c20_err_e205_invalid_lvalue.thc",
+          "dest": "c20_err_e205_invalid_lvalue.thc",
+          "sha256": "e7e11d96efcd6df92b37651de7914568cf63f0ab302d2d1509006262d02603fe"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "parser",
+      "expected_code": "E205"
+    },
+    {
+      "id": "C21_err_e251_return_outside",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c21_err_e251_return_outside.thc",
+      "entry_dest": "c21_err_e251_return_outside.thc",
+      "files": [
+        {
+          "path": "normative-core/c21_err_e251_return_outside.thc",
+          "dest": "c21_err_e251_return_outside.thc",
+          "sha256": "795378332c4304a520200ef307e0f61a0ffdd3965660c50b2116d30fc089d0db"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "resolver",
+      "expected_code": "E251"
+    },
+    {
+      "id": "C22_err_e252_break_in_fn_in_loop",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c22_err_e252_break_in_fn_in_loop.thc",
+      "entry_dest": "c22_err_e252_break_in_fn_in_loop.thc",
+      "files": [
+        {
+          "path": "normative-core/c22_err_e252_break_in_fn_in_loop.thc",
+          "dest": "c22_err_e252_break_in_fn_in_loop.thc",
+          "sha256": "908fedd3be3a57dc75fcc764d62088691d924adfbe4cc4c1f5793c276fac5479"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "resolver",
+      "expected_code": "E252"
+    },
+    {
+      "id": "C23_err_e253_self_init",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c23_err_e253_self_init.thc",
+      "entry_dest": "c23_err_e253_self_init.thc",
+      "files": [
+        {
+          "path": "normative-core/c23_err_e253_self_init.thc",
+          "dest": "c23_err_e253_self_init.thc",
+          "sha256": "60d4b4e8b63f182b0c4c9d89b5c4085d2a43a4d592e524651729d2aac3007127"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "resolver",
+      "expected_code": "E253"
+    },
+    {
+      "id": "C24_err_e254_dup_local",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c24_err_e254_dup_local.thc",
+      "entry_dest": "c24_err_e254_dup_local.thc",
+      "files": [
+        {
+          "path": "normative-core/c24_err_e254_dup_local.thc",
+          "dest": "c24_err_e254_dup_local.thc",
+          "sha256": "614f0144c3eaa3c48e96bd610f9e466b90567193eaf6cfad493d1dd537c061b1"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "resolver",
+      "expected_code": "E254"
+    },
+    {
+      "id": "C25_err_e255_import_not_top",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c25_err_e255_import_not_top.thc",
+      "entry_dest": "c25_err_e255_import_not_top.thc",
+      "files": [
+        {
+          "path": "normative-core/c25_err_e255_import_not_top.thc",
+          "dest": "c25_err_e255_import_not_top.thc",
+          "sha256": "6ed65d0e273b7afe616013b32a997a2e6cf589af786ba4dfdc96460b636d261a"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "resolver",
+      "expected_code": "E255"
+    },
+    {
+      "id": "C26_err_e301_undefined",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c26_err_e301_undefined.thc",
+      "entry_dest": "c26_err_e301_undefined.thc",
+      "files": [
+        {
+          "path": "normative-core/c26_err_e301_undefined.thc",
+          "dest": "c26_err_e301_undefined.thc",
+          "sha256": "fa9f339252c9284b3f53ddf9e814ac6e1ac5c808ca697dbfabb2c9841cb1ab47"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "runtime",
+      "expected_code": "E301"
+    },
+    {
+      "id": "C27_err_e302_bool_add_int",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c27_err_e302_bool_add_int.thc",
+      "entry_dest": "c27_err_e302_bool_add_int.thc",
+      "files": [
+        {
+          "path": "normative-core/c27_err_e302_bool_add_int.thc",
+          "dest": "c27_err_e302_bool_add_int.thc",
+          "sha256": "ab3b9df7d265079f72804a572b6e0e531d90b5462af81887af8533cf31034473"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "runtime",
+      "expected_code": "E302"
+    },
+    {
+      "id": "C28_err_e302_power_dos",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c28_err_e302_power_dos.thc",
+      "entry_dest": "c28_err_e302_power_dos.thc",
+      "files": [
+        {
+          "path": "normative-core/c28_err_e302_power_dos.thc",
+          "dest": "c28_err_e302_power_dos.thc",
+          "sha256": "afa9d9576a5fdeb50bdc0ac94bad422c6594ab0fde11c0ab9be892c3b68f5cd8"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "runtime",
+      "expected_code": "E302"
+    },
+    {
+      "id": "C29_err_e302_float_overflow",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c29_err_e302_float_overflow.thc",
+      "entry_dest": "c29_err_e302_float_overflow.thc",
+      "files": [
+        {
+          "path": "normative-core/c29_err_e302_float_overflow.thc",
+          "dest": "c29_err_e302_float_overflow.thc",
+          "sha256": "719bec316fcde5bf373ced4aed348a0610058439a702eae7dee78395df7ae6c0"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "runtime",
+      "expected_code": "E302"
+    },
+    {
+      "id": "C30_err_e303_div_zero",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c30_err_e303_div_zero.thc",
+      "entry_dest": "c30_err_e303_div_zero.thc",
+      "files": [
+        {
+          "path": "normative-core/c30_err_e303_div_zero.thc",
+          "dest": "c30_err_e303_div_zero.thc",
+          "sha256": "7b7e4decf9e0a541ec28d586df6c42d8de6289ae7a7558ba28b2f9cf4359cd55"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "runtime",
+      "expected_code": "E303"
+    },
+    {
+      "id": "C31_err_e304_arity",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c31_err_e304_arity.thc",
+      "entry_dest": "c31_err_e304_arity.thc",
+      "files": [
+        {
+          "path": "normative-core/c31_err_e304_arity.thc",
+          "dest": "c31_err_e304_arity.thc",
+          "sha256": "5f88a834248cf378c0c109897abddee60428a3e48a2a94fee964a5ef103aacde"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "runtime",
+      "expected_code": "E304"
+    },
+    {
+      "id": "C32_err_e305_index_oob",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c32_err_e305_index_oob.thc",
+      "entry_dest": "c32_err_e305_index_oob.thc",
+      "files": [
+        {
+          "path": "normative-core/c32_err_e305_index_oob.thc",
+          "dest": "c32_err_e305_index_oob.thc",
+          "sha256": "9355e6cbbdd124cbe8e765287dae208b45dde54a49c7e90bf1cef2bf39202b21"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "runtime",
+      "expected_code": "E305"
+    },
+    {
+      "id": "C33_err_e306_missing_key",
+      "tier": "normative-core",
+      "mode": "run",
+      "entry": "normative-core/c33_err_e306_missing_key.thc",
+      "entry_dest": "c33_err_e306_missing_key.thc",
+      "files": [
+        {
+          "path": "normative-core/c33_err_e306_missing_key.thc",
+          "dest": "c33_err_e306_missing_key.thc",
+          "sha256": "25437463cf26c4cbffeb5b559f7f5b93d040ab421094b6814f5c1dc159142562"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "runtime",
+      "expected_code": "E306"
+    },
+    {
+      "id": "M01_modules_diamond_and_isolation",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m01_diamond/หลัก.thc",
+      "entry_dest": "หลัก.thc",
+      "files": [
+        {
+          "path": "normative-module/m01_diamond/กลาง.thc",
+          "dest": "กลาง.thc",
+          "sha256": "2410af903f51b432d62f4b7f98992bbf5d14483f96cd695dec6dc12c0c019fbd"
+        },
+        {
+          "path": "normative-module/m01_diamond/ซ้าย.thc",
+          "dest": "ซ้าย.thc",
+          "sha256": "a65f8d2c1c06915d49c963e265ea6106b07aa4e7691f7a92075973d071747b99"
+        },
+        {
+          "path": "normative-module/m01_diamond/ขวา.thc",
+          "dest": "ขวา.thc",
+          "sha256": "404bdc2a254e23c6f647b8c36f0ebfe9284f5ece67cfe2c09fda689f7fb08e19"
+        },
+        {
+          "path": "normative-module/m01_diamond/หลัก.thc",
+          "dest": "หลัก.thc",
+          "sha256": "d5aeb32288229e45d1ff7c83bd725f0e497f0913ff15726c30c29f975015e2d6"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "โหลดกลาง\n11 12\n"
+    },
+    {
+      "id": "M02_stdlib_file_utf8",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m02_stdlib_file_utf8.thc",
+      "entry_dest": "m02_stdlib_file_utf8.thc",
+      "files": [
+        {
+          "path": "normative-module/m02_stdlib_file_utf8.thc",
+          "dest": "m02_stdlib_file_utf8.thc",
+          "sha256": "e42b71dad99cc05c27146e53ed1d5a906f4cc0d28c675d9090cc151f6b92743b"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "จริง\nบรรทัดแรก\nบรรทัดสอง\n"
+    },
+    {
+      "id": "M03_stdlib_json_rfc8259",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m03_stdlib_json_rfc8259.thc",
+      "entry_dest": "m03_stdlib_json_rfc8259.thc",
+      "files": [
+        {
+          "path": "normative-module/m03_stdlib_json_rfc8259.thc",
+          "dest": "m03_stdlib_json_rfc8259.thc",
+          "sha256": "4fcb4ebc396ff12a699a9984af3d18ec1436d7caf1ce957341f8138d36c5d267"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "{\"จำนวน\": 2, \"ร้าน\": \"กาแฟไทย\"}\nข้อความ 19.95\n"
+    },
+    {
+      "id": "M04_stdlib_date_proleptic_be",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m04_stdlib_date_proleptic_be.thc",
+      "entry_dest": "m04_stdlib_date_proleptic_be.thc",
+      "files": [
+        {
+          "path": "normative-module/m04_stdlib_date_proleptic_be.thc",
+          "dest": "m04_stdlib_date_proleptic_be.thc",
+          "sha256": "46572ad6cca7da18158a42642a7d12ab8c50e6de7e0e41858d95b1c36f49357e"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "จริง เท็จ จริง\n๒๙ กุมภาพันธ์ ๒๔๘๓\n"
+    },
+    {
+      "id": "M05_stdlib_baht_decimal",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m05_stdlib_baht_decimal.thc",
+      "entry_dest": "m05_stdlib_baht_decimal.thc",
+      "files": [
+        {
+          "path": "normative-module/m05_stdlib_baht_decimal.thc",
+          "dest": "m05_stdlib_baht_decimal.thc",
+          "sha256": "147edcf6e06ef2be9b1d4edb967bdf60f7452d61ecd06a0c4cc80074d5c7b153"
+        }
+      ],
+      "expected_exit_code": 0,
+      "expected_stdout": "0.30 10.03 10.02\n100.00 7.00 107.00\n[\"33.34\", \"33.33\", \"33.33\"]\n"
+    },
+    {
+      "id": "M06_err_e401_missing_mod",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m06_err_e401_missing_mod.thc",
+      "entry_dest": "m06_err_e401_missing_mod.thc",
+      "files": [
+        {
+          "path": "normative-module/m06_err_e401_missing_mod.thc",
+          "dest": "m06_err_e401_missing_mod.thc",
+          "sha256": "397db5efa245908438884d0bb6ca8aedc240919b421063e35a9431517f710cf9"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "import",
+      "expected_code": "E401"
+    },
+    {
+      "id": "M07_err_e402_escape_root",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m07_err_e402_escape_root.thc",
+      "entry_dest": "m07_err_e402_escape_root.thc",
+      "files": [
+        {
+          "path": "normative-module/m07_err_e402_escape_root.thc",
+          "dest": "m07_err_e402_escape_root.thc",
+          "sha256": "18d9009574425e822b337c8a9b1c905f4714bbb86aa2c0910898abb37d3f2a62"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "import",
+      "expected_code": "E402"
+    },
+    {
+      "id": "M08_err_e402_win32_nul",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m08_err_e402_win32_nul.thc",
+      "entry_dest": "m08_err_e402_win32_nul.thc",
+      "files": [
+        {
+          "path": "normative-module/m08_err_e402_win32_nul.thc",
+          "dest": "m08_err_e402_win32_nul.thc",
+          "sha256": "2dde93649ba47862d4618fb8f1914f17607bbb01a8758040bf9b5389d1dad265"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "import",
+      "expected_code": "E402"
+    },
+    {
+      "id": "M09_err_e403_circular_import",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m09_circular/a.thc",
+      "entry_dest": "a.thc",
+      "files": [
+        {
+          "path": "normative-module/m09_circular/a.thc",
+          "dest": "a.thc",
+          "sha256": "a3aa9307da6f9452707841b8ed00eff0c84fe5d965e83f67fec97991ea8da538"
+        },
+        {
+          "path": "normative-module/m09_circular/b.thc",
+          "dest": "b.thc",
+          "sha256": "b48f4246153b081996f68b4e8737f7cb3e47280b0cd56d35dcb0365cb395f56d"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "import",
+      "expected_code": "E403"
+    },
+    {
+      "id": "M10_err_e404_invalid_utf8_mod",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m10_bad_utf8/main.thc",
+      "entry_dest": "main.thc",
+      "files": [
+        {
+          "path": "normative-module/m10_bad_utf8/bad.thc",
+          "dest": "bad.thc",
+          "sha256": "fbc170bd36ef40e3842a4120d2f48f1f12c23af9b76b71b53c6657b782fbe471"
+        },
+        {
+          "path": "normative-module/m10_bad_utf8/main.thc",
+          "dest": "main.thc",
+          "sha256": "c674210cf6b86949cb3d1dcf8c93f1e9e30f3db1062ea5767cd31a2df90f919c"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "import",
+      "expected_code": "E404"
+    },
+    {
+      "id": "M11_err_e406_non_thc_ext",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m11_non_thc/main.thc",
+      "entry_dest": "main.thc",
+      "files": [
+        {
+          "path": "normative-module/m11_non_thc/note.txt",
+          "dest": "note.txt",
+          "sha256": "f50f93cca1eb7101321dcd89ce956bc06806a30b1fd77ba6505c9e458841fae1"
+        },
+        {
+          "path": "normative-module/m11_non_thc/main.thc",
+          "dest": "main.thc",
+          "sha256": "a48727106429880c9487eb0b972c6bda547da02ac919858bb91826e7fc15b79f"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "import",
+      "expected_code": "E406"
+    },
+    {
+      "id": "M12_err_e407_private_member",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m12_private/main.thc",
+      "entry_dest": "main.thc",
+      "files": [
+        {
+          "path": "normative-module/m12_private/mod.thc",
+          "dest": "mod.thc",
+          "sha256": "c58e1ab88f3bf3db05152708cb940341aa6dbb586803a647baa6a233bd9d0426"
+        },
+        {
+          "path": "normative-module/m12_private/main.thc",
+          "dest": "main.thc",
+          "sha256": "268714c72cf55f74295ee633a04098e8b478596be3273165de294f5f0d021ece"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "import",
+      "expected_code": "E407"
+    },
+    {
+      "id": "M13_err_e501_win32_con",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m13_err_e501_win32_con.thc",
+      "entry_dest": "m13_err_e501_win32_con.thc",
+      "files": [
+        {
+          "path": "normative-module/m13_err_e501_win32_con.thc",
+          "dest": "m13_err_e501_win32_con.thc",
+          "sha256": "e49e8024650b2752209bbbf6756ee5396f85bc8a80a219585db884b961353291"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "stdlib",
+      "expected_code": "E501"
+    },
+    {
+      "id": "M14_err_e502_missing_file",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m14_err_e502_missing_file.thc",
+      "entry_dest": "m14_err_e502_missing_file.thc",
+      "files": [
+        {
+          "path": "normative-module/m14_err_e502_missing_file.thc",
+          "dest": "m14_err_e502_missing_file.thc",
+          "sha256": "4b98d7caa683d76236d84010a3b2015e86882866c886fb0f0218bb74579fc566"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "stdlib",
+      "expected_code": "E502"
+    },
+    {
+      "id": "M15_err_e503_bad_utf8_file",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m15_bad_utf8_file/main.thc",
+      "entry_dest": "main.thc",
+      "files": [
+        {
+          "path": "normative-module/m15_bad_utf8_file/cp874.txt",
+          "dest": "cp874.txt",
+          "sha256": "227a27d38d0299272057e270fecf113863cbce7572cccd15ff04ef7a964a5a69"
+        },
+        {
+          "path": "normative-module/m15_bad_utf8_file/main.thc",
+          "dest": "main.thc",
+          "sha256": "04da73830fcc3c646ef94ad828f365ad7c1ff16bb5399a2b524aa2fe612f23a6"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "stdlib",
+      "expected_code": "E503"
+    },
+    {
+      "id": "M16_err_e504_json_dup_key",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m16_err_e504_json_dup_key.thc",
+      "entry_dest": "m16_err_e504_json_dup_key.thc",
+      "files": [
+        {
+          "path": "normative-module/m16_err_e504_json_dup_key.thc",
+          "dest": "m16_err_e504_json_dup_key.thc",
+          "sha256": "374be965af429ddf9b09955ad00519a8cdd971ff7a71eef94477b223975c0759"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "stdlib",
+      "expected_code": "E504"
+    },
+    {
+      "id": "M17_err_e505_naive_iso",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m17_err_e505_naive_iso.thc",
+      "entry_dest": "m17_err_e505_naive_iso.thc",
+      "files": [
+        {
+          "path": "normative-module/m17_err_e505_naive_iso.thc",
+          "dest": "m17_err_e505_naive_iso.thc",
+          "sha256": "678fc932847f50267490d557fd668bd15d120ee0e1d71068b9fac93f6d94acf0"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "stdlib",
+      "expected_code": "E505"
+    },
+    {
+      "id": "M18_err_e506_baht_float",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m18_err_e506_baht_float.thc",
+      "entry_dest": "m18_err_e506_baht_float.thc",
+      "files": [
+        {
+          "path": "normative-module/m18_err_e506_baht_float.thc",
+          "dest": "m18_err_e506_baht_float.thc",
+          "sha256": "196d9245fd46034f74e5fe0bb6ff284bb080720eb065bb6311877726e8abddeb"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "stdlib",
+      "expected_code": "E506"
+    },
+    {
+      "id": "M19_err_e507_bad_opt_key",
+      "tier": "normative-module",
+      "mode": "run",
+      "entry": "normative-module/m19_err_e507_bad_opt_key.thc",
+      "entry_dest": "m19_err_e507_bad_opt_key.thc",
+      "files": [
+        {
+          "path": "normative-module/m19_err_e507_bad_opt_key.thc",
+          "dest": "m19_err_e507_bad_opt_key.thc",
+          "sha256": "6a82d8478ecfff190ad42c32392884ad240c3388de7c4b7a47ace3a885be017d"
+        }
+      ],
+      "expected_exit_code": 65,
+      "expected_stage": "stdlib",
+      "expected_code": "E507"
+    }
+  ]
+}

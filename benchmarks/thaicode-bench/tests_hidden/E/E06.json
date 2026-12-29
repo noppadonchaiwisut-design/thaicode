@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "task_id": "E06",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E505",
+    "line": 2,
+    "display_col": 1
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "นำเข้า \"มาตรฐาน/วันที่\" เป็น ว\nว.สร้างวันที่_พศ(2568, 2, 29)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E505",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_2",
+      "snippet": "นำเข้า \"มาตรฐาน/วันที่\" เป็น ว\nว.ตรวจปีอธิกสุรทิน_พศ(10543)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E505",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "นำเข้า \"มาตรฐาน/วันที่\" เป็น ว\nว.ตรวจปีอธิกสุรทิน_พศ(จริง)\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E505",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "นำเข้า \"มาตรฐาน/วันที่\" เป็น ว\nให้ ก = ว.สร้างวันที่_พศ(2567, 2, 29)\nว.จัดรูปแบบวันที่ไทย(ก, {\"รูปแบบ\": \"ไม่รู้จัก\"})\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E505",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_5",
+      "snippet": "นำเข้า \"มาตรฐาน/วันที่\" เป็น ว\nให้ ก = ว.สร้างวันที่_พศ(2567, 2, 29)\nแสดง(ก[\"iso\"])\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "2024-02-29\n"
+    }
+  ],
+  "expected_exit_code": 65
+}

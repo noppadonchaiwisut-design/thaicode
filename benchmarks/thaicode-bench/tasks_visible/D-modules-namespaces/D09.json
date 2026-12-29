@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "D09",
+  "track": "D",
+  "difficulty": "L3",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "ตรวจจับการชนชื่อแฝงและเข้าถึงสมาชิกโมดูลต้องห้าม (E407, E254, E205)",
+  "prompt_th": "จงตรวจสอบโค้ด ThaiCode ใน `candidate_snippet` แล้วจำแนกว่าเป็น `\"valid\"` หรือ `\"invalid\"` พร้อมระบุ `error_code`, `line`, และ `display_col` ใน `diagnosis_answer` (การตั้งชื่อแฝงโมดูลซ้ำในขอบเขตเดียวกันหรือดึงสมาชิกที่ไม่มี/สมาชิกส่วนตัว `_` ด้วย `จาก ... นำเข้า` จะได้ `E407` Exit Code `65`)",
+  "required_modules": [
+    "มาตรฐาน/ไฟล์",
+    "มาตรฐาน/JSON"
+  ],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ม\nนำเข้า \"มาตรฐาน/JSON\" เป็น ม\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nนำเข้า \"มาตรฐาน/JSON\" เป็น จ\nแสดง(ชนิด(ฟ), ชนิด(จ))\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "โมดูล โมดูล\n"
+    },
+    {
+      "id": "vis_2",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ม\nนำเข้า \"มาตรฐาน/JSON\" เป็น ม\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E407",
+      "expected_line": 2,
+      "expected_display_col": 26,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "Negative Error-Code",
+    "E407",
+    "Alias Collision",
+    "invalid"
+  ]
+}

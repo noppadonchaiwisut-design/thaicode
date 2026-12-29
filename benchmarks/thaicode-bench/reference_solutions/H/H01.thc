@@ -1,0 +1,10 @@
+// Canary: THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e
+นำเข้า "มาตรฐาน/ฐานข้อมูล" เป็น ฐ
+นิยาม ทดสอบแทรก(ชื่อ)
+    ให้ ด = ฐ.เปิด(":memory:")
+    ฐ.คำสั่ง(ด, "CREATE TABLE items (name TEXT)")
+    ฐ.คำสั่ง(ด, "INSERT INTO items (name) VALUES (?)", [ชื่อ])
+    ให้ แถว = ฐ.สอบถามแถวเดียว(ด, "SELECT COUNT(*) AS c FROM items")
+    ฐ.ปิด(ด)
+    คืนค่า แถว["c"]
+จบ

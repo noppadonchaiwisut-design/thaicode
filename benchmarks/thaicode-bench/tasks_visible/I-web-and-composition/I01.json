@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "I01",
+  "track": "I",
+  "difficulty": "L1",
+  "task_type": "generation",
+  "project_mode": "single_file",
+  "title_th": "ประกอบ JSON + ไฟล์: บันทึกและโหลดคอนฟิกไทย",
+  "prompt_th": "นำเข้า \"มาตรฐาน/JSON\" เป็น จ และ \"มาตรฐาน/ไฟล์\" เป็น ฟ แล้วเขียนฟังก์ชัน บันทึกคอนฟิก(ชื่อ, ค่า) เขียน JSON ลง cfg.json แล้วอ่านกลับคืนค่า[\"ชื่อ\"]",
+  "required_modules": [
+    "มาตรฐาน/JSON",
+    "มาตรฐาน/ไฟล์"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "def",
+    "return",
+    "print"
+  ],
+  "starter_files": {
+    "main.thc": ""
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(บันทึกคอนฟิก(\"ร้าน\", 10))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ร้าน:10\n"
+    }
+  ],
+  "tags": [
+    "มาตรฐาน/JSON",
+    "มาตรฐาน/ไฟล์"
+  ]
+}

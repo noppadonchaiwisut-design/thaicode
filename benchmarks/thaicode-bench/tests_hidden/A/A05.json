@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "A05",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(ตรวจรอบคิว(1, \"ฉุกเฉิน\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ด่วน:ฉุกเฉิน#1\n"
+    },
+    {
+      "id": "hid_2",
+      "append_code": "แสดง(ตรวจรอบคิว(10, \"ทันตกรรม\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ด่วน:ทันตกรรม#10\n"
+    },
+    {
+      "id": "hid_3",
+      "append_code": "แสดง(ตรวจรอบคิว(0, \"ห้อง3\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ทั่วไป:ห้อง3#0\n"
+    },
+    {
+      "id": "hid_4",
+      "append_code": "แสดง(ตรวจรอบคิว(11, \"ห้อง4\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "ทั่วไป:ห้อง4#11\n"
+    },
+    {
+      "id": "hid_5",
+      "append_code": "แสดง(ตรวจรอบคิว(7, ว่าง))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "รอข้อมูล|จริง\n"
+    },
+    {
+      "id": "hid_6",
+      "append_code": "แสดง(ตรวจรอบคิว(\"5\", \"ห้อง1\"))",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E302",
+      "expected_stdout": null
+    }
+  ]
+}

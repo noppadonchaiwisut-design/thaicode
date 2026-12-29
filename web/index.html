@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThaiCode Playground (ไทยโค้ด v2.1.1 — Rust WASM / Pyodide v1.2 LTS) — ทดลองเขียนและรันบนเบราว์เซอร์</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title-row">
+        <span class="brand-badge">ไทยโค้ด</span>
+        <h1>ThaiCode Web Playground</h1>
+        <span class="version-pill">v2.1.1</span>
+      </div>
+      <p class="brand-subtitle">
+        รันเอนจินไทยโค้ด v2.1.1 (Rust WebAssembly + OPFS / รองรับ Pyodide v1.2 LTS ผ่าน ?engine=pyodide) บน Web Worker
+      </p>
+    </div>
+
+    <div class="status-group" aria-live="polite">
+      <span id="runtime-status" class="status-pill status-loading">กำลังโหลดเอนจิน ThaiCode WASM...</span>
+      <span id="isolation-status" class="status-pill status-neutral">กำลังตรวจ Isolation...</span>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="แถบควบคุมตัวแก้ไขและตัวอย่างโค้ด">
+    <div class="toolbar-left">
+      <label for="example-select" class="toolbar-label">ตัวอย่างโค้ด:</label>
+      <select id="example-select" class="example-select" aria-label="เลือกโปรแกรมตัวอย่าง"></select>
+    </div>
+
+    <div class="toolbar-actions">
+      <button id="run-btn" type="button" class="btn btn-primary" disabled>
+        ▶ รันโค้ด <span class="kbd-hint">Ctrl+Enter</span>
+      </button>
+      <button id="stop-btn" type="button" class="btn btn-danger" disabled>
+        ■ หยุด
+      </button>
+      <button id="clear-output-btn" type="button" class="btn btn-secondary">
+        ล้างผลลัพธ์
+      </button>
+      <button id="share-code-btn" type="button" class="btn btn-secondary">
+        แชร์ลิงก์โค้ด
+      </button>
+    </div>
+  </section>
+
+  <main class="workspace-grid">
+    <section class="pane editor-pane" aria-label="ตัวแก้ไขโค้ดภาษาไทยโค้ด">
+      <div class="pane-header">
+        <div class="pane-title">
+          <h2>ตัวแก้ไขโค้ด <code>&lt;playground&gt;.thc</code></h2>
+          <span id="example-desc" class="pane-meta"></span>
+        </div>
+        <span id="cursor-pos" class="pane-meta">บรรทัด 1, คอลัมน์ 1</span>
+      </div>
+
+      <div class="editor-shell">
+        <pre id="line-numbers" class="line-numbers" aria-hidden="true">1</pre>
+        <textarea
+          id="code-editor"
+          class="code-editor"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          wrap="off"
+          aria-label="พื้นที่เขียนโค้ดภาษาไทยโค้ด"
+          placeholder="พิมพ์โค้ดภาษาไทยโค้ด (.thc) ที่นี่..."
+        ></textarea>
+      </div>
+
+      <div class="pane-footer">
+        <span>กด <kbd>Tab</kbd> แทรก 4 ช่องว่าง &bull; กด <kbd>Ctrl+Enter</kbd> เพื่อรัน &bull; Watchdog หยุดอัตโนมัติใน 5 วินาที</span>
+      </div>
+    </section>
+
+    <section class="right-column">
+      <section class="pane output-pane" aria-label="ผลลัพธ์และข้อผิดพลาด">
+        <div class="pane-header">
+          <div class="pane-title">
+            <h2>ผลลัพธ์การทำงาน (Console &amp; Diagnostics)</h2>
+          </div>
+          <div class="run-metrics">
+            <span id="exit-code-badge" class="metric-pill">Exit: —</span>
+            <span id="duration-badge" class="metric-pill">เวลา: —</span>
+          </div>
+        </div>
+
+        <div class="output-body">
+          <div id="watchdog-banner" class="notice-banner hidden" role="alert"></div>
+
+          <div class="output-block">
+            <h3 class="sub-heading">เอาต์พุตปกติ (stdout)</h3>
+            <pre id="stdout-output" class="console-pre console-empty">ยังไม่มีผลลัพธ์ — กดปุ่ม "รันโค้ด" เพื่อเริ่มต้น</pre>
+          </div>
+
+          <div id="diagnostics-section" class="output-block hidden">
+            <h3 class="sub-heading">รายการข้อผิดพลาด (คลิกที่โค้ดเพื่อข้ามไปบรรทัดที่ผิด)</h3>
+            <div id="diagnostics-list" class="diagnostics-list"></div>
+          </div>
+
+          <details id="raw-stderr-details" class="raw-stderr hidden">
+            <summary>ข้อความข้อผิดพลาดแบบ Plain Text (stderr)</summary>
+            <pre id="stderr-output" class="console-pre console-stderr"></pre>
+          </details>
+        </div>
+      </section>
+
+      <section class="pane workspace-pane" aria-label="พื้นที่ไฟล์เสมือน /workspace">
+        <div class="pane-header">
+          <div class="pane-title">
+            <h2>พื้นที่ไฟล์เสมือน <code>/workspace</code></h2>
+            <span id="workspace-count" class="metric-pill">0 ไฟล์</span>
+          </div>
+          <div class="workspace-actions">
+            <button id="refresh-ws-btn" type="button" class="btn btn-small btn-secondary" disabled>
+              รีเฟรช
+            </button>
+            <button id="clear-ws-btn" type="button" class="btn btn-small btn-secondary" disabled>
+              ล้าง /workspace
+            </button>
+          </div>
+        </div>
+
+        <div class="workspace-body">
+          <ul id="workspace-file-list" class="workspace-file-list">
+            <li class="workspace-empty">ยังไม่มีไฟล์ใน /workspace (ลองรันตัวอย่างที่ 5 เพื่อเขียนไฟล์ JSON/TXT)</li>
+          </ul>
+          <div id="workspace-preview-box" class="workspace-preview hidden">
+            <div class="preview-header">
+              <strong id="preview-filename"></strong>
+              <button id="close-preview-btn" type="button" class="btn btn-small btn-secondary">ปิด</button>
+            </div>
+            <pre id="preview-content" class="console-pre preview-pre"></pre>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>ThaiCode Static Web Playground v2.1.1 &bull; Zero-Build Static HTML/CSS/JS &bull; รันทั้งหมดในเบราว์เซอร์ของคุณ (ไม่มีการส่งโค้ดออกไปยังเซิร์ฟเวอร์)</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

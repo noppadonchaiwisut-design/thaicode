@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "task_id": "J01",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(บวกสตางค์(\"999999999.99\", \"0.01\"))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "1000000000.00\n"
+    },
+    {
+      "id": "hid_2",
+      "snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nง.เงินบาท(0.1)\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E506",
+      "expected_stdout": null
+    }
+  ]
+}

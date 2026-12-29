@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "task_id": "L07",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E255",
+    "line": 2,
+    "display_col": 5
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nแสดง(ง.เงินบาท(\"1\"))\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "1.00\n"
+    }
+  ]
+}

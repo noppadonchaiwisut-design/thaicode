@@ -1,0 +1,1319 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "release_round": "v2.1.0-expanded-120-tasks",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "total_tasks": 120,
+  "tracks_summary": {
+    "A": {
+      "title_th": "ไวยากรณ์ คำสงวน 21 คำ & จำแนกความถูกกฎ",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 4,
+        "L2": 4,
+        "L3": 2
+      }
+    },
+    "B": {
+      "title_th": "ยูนิโค้ดไทย NFC / WTT 2.0 และอักขระต้องห้าม",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 3,
+        "L2": 4,
+        "L3": 3
+      }
+    },
+    "C": {
+      "title_th": "ตรรกะ โครงสร้างข้อมูล ความลึกซ้อน และ Closure",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 3,
+        "L2": 4,
+        "L3": 3
+      }
+    },
+    "D": {
+      "title_th": "ระบบโมดูลข้ามไฟล์และการแยกเนมสเปซ",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 3,
+        "L2": 4,
+        "L3": 3
+      }
+    },
+    "E": {
+      "title_th": "ไลบรารีมาตรฐานงานไทย 4 โมดูล และงานประยุกต์ธุรกิจไทย",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 3,
+        "L2": 4,
+        "L3": 3
+      }
+    },
+    "F": {
+      "title_th": "วินิจฉัยและซ่อมโค้ดจาก Verdict",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 4,
+        "L2": 4,
+        "L3": 2
+      }
+    },
+    "G": {
+      "title_th": "โมดูลมาตรฐาน/ไบต์ และ มาตรฐาน/ทรัพยากร (Bytes & Resource Lifecycle)",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 3,
+        "L2": 4,
+        "L3": 3
+      }
+    },
+    "H": {
+      "title_th": "โมดูลมาตรฐาน/ฐานข้อมูล SQLite WAL, Transaction และ Thai Collation",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 3,
+        "L2": 4,
+        "L3": 3
+      }
+    },
+    "I": {
+      "title_th": "มาตรฐาน/เว็บ SSRF Guard และการประสานหลายโมดูล",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 3,
+        "L2": 4,
+        "L3": 3
+      }
+    },
+    "J": {
+      "title_th": "การเงินไทย Decimal GDA, ภาษี VAT และปฏิทิน พ.ศ. ขั้นสูง",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 3,
+        "L2": 4,
+        "L3": 3
+      }
+    },
+    "K": {
+      "title_th": "อัลกอริทึม โครงสร้างข้อมูล ThaiDict และ Closure ขั้นสูง",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 3,
+        "L2": 4,
+        "L3": 3
+      }
+    },
+    "L": {
+      "title_th": "วินิจฉัยและซ่อมรหัสข้อผิดพลาด v1.1–v2.1",
+      "count": 10,
+      "difficulty_breakdown": {
+        "L1": 4,
+        "L2": 4,
+        "L3": 2
+      }
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "A01",
+      "track": "A",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/A-syntax-grammaticality/A01.json",
+      "hidden_path": "tests_hidden/A/A01.json",
+      "reference_path": "reference_solutions/A/A01.thc"
+    },
+    {
+      "task_id": "A02",
+      "track": "A",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/A-syntax-grammaticality/A02.json",
+      "hidden_path": "tests_hidden/A/A02.json",
+      "reference_path": "reference_solutions/A/A02.thc"
+    },
+    {
+      "task_id": "A03",
+      "track": "A",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/A-syntax-grammaticality/A03.json",
+      "hidden_path": "tests_hidden/A/A03.json",
+      "reference_path": "reference_solutions/A/A03.thc"
+    },
+    {
+      "task_id": "A04",
+      "track": "A",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/A-syntax-grammaticality/A04.json",
+      "hidden_path": "tests_hidden/A/A04.json",
+      "reference_path": "reference_solutions/A/A04.thc"
+    },
+    {
+      "task_id": "A05",
+      "track": "A",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/A-syntax-grammaticality/A05.json",
+      "hidden_path": "tests_hidden/A/A05.json",
+      "reference_path": "reference_solutions/A/A05.thc"
+    },
+    {
+      "task_id": "A06",
+      "track": "A",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/A-syntax-grammaticality/A06.json",
+      "hidden_path": "tests_hidden/A/A06.json",
+      "reference_path": "reference_solutions/A/A06.thc"
+    },
+    {
+      "task_id": "A07",
+      "track": "A",
+      "difficulty": "L1",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/A-syntax-grammaticality/A07.json",
+      "hidden_path": "tests_hidden/A/A07.json",
+      "reference_path": "reference_solutions/A/A07.json"
+    },
+    {
+      "task_id": "A08",
+      "track": "A",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/A-syntax-grammaticality/A08.json",
+      "hidden_path": "tests_hidden/A/A08.json",
+      "reference_path": "reference_solutions/A/A08.json"
+    },
+    {
+      "task_id": "A09",
+      "track": "A",
+      "difficulty": "L3",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/A-syntax-grammaticality/A09.json",
+      "hidden_path": "tests_hidden/A/A09.json",
+      "reference_path": "reference_solutions/A/A09.json"
+    },
+    {
+      "task_id": "A10",
+      "track": "A",
+      "difficulty": "L3",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/A-syntax-grammaticality/A10.json",
+      "hidden_path": "tests_hidden/A/A10.json",
+      "reference_path": "reference_solutions/A/A10.json"
+    },
+    {
+      "task_id": "B01",
+      "track": "B",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/B-thai-unicode-lexing/B01.json",
+      "hidden_path": "tests_hidden/B/B01.json",
+      "reference_path": "reference_solutions/B/B01.thc"
+    },
+    {
+      "task_id": "B02",
+      "track": "B",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/B-thai-unicode-lexing/B02.json",
+      "hidden_path": "tests_hidden/B/B02.json",
+      "reference_path": "reference_solutions/B/B02.thc"
+    },
+    {
+      "task_id": "B03",
+      "track": "B",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/B-thai-unicode-lexing/B03.json",
+      "hidden_path": "tests_hidden/B/B03.json",
+      "reference_path": "reference_solutions/B/B03.thc"
+    },
+    {
+      "task_id": "B04",
+      "track": "B",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/B-thai-unicode-lexing/B04.json",
+      "hidden_path": "tests_hidden/B/B04.json",
+      "reference_path": "reference_solutions/B/B04.thc"
+    },
+    {
+      "task_id": "B05",
+      "track": "B",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/B-thai-unicode-lexing/B05.json",
+      "hidden_path": "tests_hidden/B/B05.json",
+      "reference_path": "reference_solutions/B/B05.thc"
+    },
+    {
+      "task_id": "B06",
+      "track": "B",
+      "difficulty": "L1",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/B-thai-unicode-lexing/B06.json",
+      "hidden_path": "tests_hidden/B/B06.json",
+      "reference_path": "reference_solutions/B/B06.json"
+    },
+    {
+      "task_id": "B07",
+      "track": "B",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/B-thai-unicode-lexing/B07.json",
+      "hidden_path": "tests_hidden/B/B07.json",
+      "reference_path": "reference_solutions/B/B07.json"
+    },
+    {
+      "task_id": "B08",
+      "track": "B",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/B-thai-unicode-lexing/B08.json",
+      "hidden_path": "tests_hidden/B/B08.json",
+      "reference_path": "reference_solutions/B/B08.json"
+    },
+    {
+      "task_id": "B09",
+      "track": "B",
+      "difficulty": "L3",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/B-thai-unicode-lexing/B09.json",
+      "hidden_path": "tests_hidden/B/B09.json",
+      "reference_path": "reference_solutions/B/B09.json"
+    },
+    {
+      "task_id": "B10",
+      "track": "B",
+      "difficulty": "L3",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/B-thai-unicode-lexing/B10.json",
+      "hidden_path": "tests_hidden/B/B10.json",
+      "reference_path": "reference_solutions/B/B10.json"
+    },
+    {
+      "task_id": "C01",
+      "track": "C",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/C-logic-collections-closures/C01.json",
+      "hidden_path": "tests_hidden/C/C01.json",
+      "reference_path": "reference_solutions/C/C01.thc"
+    },
+    {
+      "task_id": "C02",
+      "track": "C",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/C-logic-collections-closures/C02.json",
+      "hidden_path": "tests_hidden/C/C02.json",
+      "reference_path": "reference_solutions/C/C02.thc"
+    },
+    {
+      "task_id": "C03",
+      "track": "C",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/C-logic-collections-closures/C03.json",
+      "hidden_path": "tests_hidden/C/C03.json",
+      "reference_path": "reference_solutions/C/C03.json"
+    },
+    {
+      "task_id": "C04",
+      "track": "C",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/C-logic-collections-closures/C04.json",
+      "hidden_path": "tests_hidden/C/C04.json",
+      "reference_path": "reference_solutions/C/C04.thc"
+    },
+    {
+      "task_id": "C05",
+      "track": "C",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/C-logic-collections-closures/C05.json",
+      "hidden_path": "tests_hidden/C/C05.json",
+      "reference_path": "reference_solutions/C/C05.thc"
+    },
+    {
+      "task_id": "C06",
+      "track": "C",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/C-logic-collections-closures/C06.json",
+      "hidden_path": "tests_hidden/C/C06.json",
+      "reference_path": "reference_solutions/C/C06.thc"
+    },
+    {
+      "task_id": "C07",
+      "track": "C",
+      "difficulty": "L3",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/C-logic-collections-closures/C07.json",
+      "hidden_path": "tests_hidden/C/C07.json",
+      "reference_path": "reference_solutions/C/C07.json"
+    },
+    {
+      "task_id": "C08",
+      "track": "C",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/C-logic-collections-closures/C08.json",
+      "hidden_path": "tests_hidden/C/C08.json",
+      "reference_path": "reference_solutions/C/C08.thc"
+    },
+    {
+      "task_id": "C09",
+      "track": "C",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/C-logic-collections-closures/C09.json",
+      "hidden_path": "tests_hidden/C/C09.json",
+      "reference_path": "reference_solutions/C/C09.thc"
+    },
+    {
+      "task_id": "C10",
+      "track": "C",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/C-logic-collections-closures/C10.json",
+      "hidden_path": "tests_hidden/C/C10.json",
+      "reference_path": "reference_solutions/C/C10.thc"
+    },
+    {
+      "task_id": "D01",
+      "track": "D",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "multi_file",
+      "visible_path": "tasks_visible/D-modules-namespaces/D01.json",
+      "hidden_path": "tests_hidden/D/D01.json",
+      "reference_path": "reference_solutions/D/D01"
+    },
+    {
+      "task_id": "D02",
+      "track": "D",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "multi_file",
+      "visible_path": "tasks_visible/D-modules-namespaces/D02.json",
+      "hidden_path": "tests_hidden/D/D02.json",
+      "reference_path": "reference_solutions/D/D02"
+    },
+    {
+      "task_id": "D03",
+      "track": "D",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "multi_file",
+      "visible_path": "tasks_visible/D-modules-namespaces/D03.json",
+      "hidden_path": "tests_hidden/D/D03.json",
+      "reference_path": "reference_solutions/D/D03"
+    },
+    {
+      "task_id": "D04",
+      "track": "D",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "multi_file",
+      "visible_path": "tasks_visible/D-modules-namespaces/D04.json",
+      "hidden_path": "tests_hidden/D/D04.json",
+      "reference_path": "reference_solutions/D/D04"
+    },
+    {
+      "task_id": "D05",
+      "track": "D",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "multi_file",
+      "visible_path": "tasks_visible/D-modules-namespaces/D05.json",
+      "hidden_path": "tests_hidden/D/D05.json",
+      "reference_path": "reference_solutions/D/D05"
+    },
+    {
+      "task_id": "D06",
+      "track": "D",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "multi_file",
+      "visible_path": "tasks_visible/D-modules-namespaces/D06.json",
+      "hidden_path": "tests_hidden/D/D06.json",
+      "reference_path": "reference_solutions/D/D06"
+    },
+    {
+      "task_id": "D07",
+      "track": "D",
+      "difficulty": "L1",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/D-modules-namespaces/D07.json",
+      "hidden_path": "tests_hidden/D/D07.json",
+      "reference_path": "reference_solutions/D/D07.json"
+    },
+    {
+      "task_id": "D08",
+      "track": "D",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/D-modules-namespaces/D08.json",
+      "hidden_path": "tests_hidden/D/D08.json",
+      "reference_path": "reference_solutions/D/D08.json"
+    },
+    {
+      "task_id": "D09",
+      "track": "D",
+      "difficulty": "L3",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/D-modules-namespaces/D09.json",
+      "hidden_path": "tests_hidden/D/D09.json",
+      "reference_path": "reference_solutions/D/D09.json"
+    },
+    {
+      "task_id": "D10",
+      "track": "D",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "multi_file",
+      "visible_path": "tasks_visible/D-modules-namespaces/D10.json",
+      "hidden_path": "tests_hidden/D/D10.json",
+      "reference_path": "reference_solutions/D/D10"
+    },
+    {
+      "task_id": "E01",
+      "track": "E",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/E-thai-stdlib-apps/E01.json",
+      "hidden_path": "tests_hidden/E/E01.json",
+      "reference_path": "reference_solutions/E/E01.thc"
+    },
+    {
+      "task_id": "E02",
+      "track": "E",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/E-thai-stdlib-apps/E02.json",
+      "hidden_path": "tests_hidden/E/E02.json",
+      "reference_path": "reference_solutions/E/E02.json"
+    },
+    {
+      "task_id": "E03",
+      "track": "E",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/E-thai-stdlib-apps/E03.json",
+      "hidden_path": "tests_hidden/E/E03.json",
+      "reference_path": "reference_solutions/E/E03.thc"
+    },
+    {
+      "task_id": "E04",
+      "track": "E",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/E-thai-stdlib-apps/E04.json",
+      "hidden_path": "tests_hidden/E/E04.json",
+      "reference_path": "reference_solutions/E/E04.json"
+    },
+    {
+      "task_id": "E05",
+      "track": "E",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/E-thai-stdlib-apps/E05.json",
+      "hidden_path": "tests_hidden/E/E05.json",
+      "reference_path": "reference_solutions/E/E05.thc"
+    },
+    {
+      "task_id": "E06",
+      "track": "E",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/E-thai-stdlib-apps/E06.json",
+      "hidden_path": "tests_hidden/E/E06.json",
+      "reference_path": "reference_solutions/E/E06.json"
+    },
+    {
+      "task_id": "E07",
+      "track": "E",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/E-thai-stdlib-apps/E07.json",
+      "hidden_path": "tests_hidden/E/E07.json",
+      "reference_path": "reference_solutions/E/E07.thc"
+    },
+    {
+      "task_id": "E08",
+      "track": "E",
+      "difficulty": "L3",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/E-thai-stdlib-apps/E08.json",
+      "hidden_path": "tests_hidden/E/E08.json",
+      "reference_path": "reference_solutions/E/E08.json"
+    },
+    {
+      "task_id": "E09",
+      "track": "E",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/E-thai-stdlib-apps/E09.json",
+      "hidden_path": "tests_hidden/E/E09.json",
+      "reference_path": "reference_solutions/E/E09.thc"
+    },
+    {
+      "task_id": "E10",
+      "track": "E",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "multi_file",
+      "visible_path": "tasks_visible/E-thai-stdlib-apps/E10.json",
+      "hidden_path": "tests_hidden/E/E10.json",
+      "reference_path": "reference_solutions/E/E10"
+    },
+    {
+      "task_id": "F01",
+      "track": "F",
+      "difficulty": "L1",
+      "task_type": "repair",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/F-diagnosis-repair/F01.json",
+      "hidden_path": "tests_hidden/F/F01.json",
+      "reference_path": "reference_solutions/F/F01.thc"
+    },
+    {
+      "task_id": "F02",
+      "track": "F",
+      "difficulty": "L1",
+      "task_type": "repair",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/F-diagnosis-repair/F02.json",
+      "hidden_path": "tests_hidden/F/F02.json",
+      "reference_path": "reference_solutions/F/F02.thc"
+    },
+    {
+      "task_id": "F03",
+      "track": "F",
+      "difficulty": "L1",
+      "task_type": "repair",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/F-diagnosis-repair/F03.json",
+      "hidden_path": "tests_hidden/F/F03.json",
+      "reference_path": "reference_solutions/F/F03.thc"
+    },
+    {
+      "task_id": "F04",
+      "track": "F",
+      "difficulty": "L2",
+      "task_type": "repair",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/F-diagnosis-repair/F04.json",
+      "hidden_path": "tests_hidden/F/F04.json",
+      "reference_path": "reference_solutions/F/F04.thc"
+    },
+    {
+      "task_id": "F05",
+      "track": "F",
+      "difficulty": "L2",
+      "task_type": "repair",
+      "project_mode": "multi_file",
+      "visible_path": "tasks_visible/F-diagnosis-repair/F05.json",
+      "hidden_path": "tests_hidden/F/F05.json",
+      "reference_path": "reference_solutions/F/F05"
+    },
+    {
+      "task_id": "F06",
+      "track": "F",
+      "difficulty": "L2",
+      "task_type": "repair",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/F-diagnosis-repair/F06.json",
+      "hidden_path": "tests_hidden/F/F06.json",
+      "reference_path": "reference_solutions/F/F06.thc"
+    },
+    {
+      "task_id": "F07",
+      "track": "F",
+      "difficulty": "L1",
+      "task_type": "repair",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/F-diagnosis-repair/F07.json",
+      "hidden_path": "tests_hidden/F/F07.json",
+      "reference_path": "reference_solutions/F/F07.thc"
+    },
+    {
+      "task_id": "F08",
+      "track": "F",
+      "difficulty": "L2",
+      "task_type": "repair",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/F-diagnosis-repair/F08.json",
+      "hidden_path": "tests_hidden/F/F08.json",
+      "reference_path": "reference_solutions/F/F08.thc"
+    },
+    {
+      "task_id": "F09",
+      "track": "F",
+      "difficulty": "L3",
+      "task_type": "repair",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/F-diagnosis-repair/F09.json",
+      "hidden_path": "tests_hidden/F/F09.json",
+      "reference_path": "reference_solutions/F/F09.thc"
+    },
+    {
+      "task_id": "F10",
+      "track": "F",
+      "difficulty": "L3",
+      "task_type": "repair",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/F-diagnosis-repair/F10.json",
+      "hidden_path": "tests_hidden/F/F10.json",
+      "reference_path": "reference_solutions/F/F10.thc"
+    },
+    {
+      "task_id": "G01",
+      "track": "G",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/G-bytes-and-resource/G01.json",
+      "hidden_path": "tests_hidden/G/G01.json",
+      "reference_path": "reference_solutions/G/G01.thc"
+    },
+    {
+      "task_id": "G02",
+      "track": "G",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/G-bytes-and-resource/G02.json",
+      "hidden_path": "tests_hidden/G/G02.json",
+      "reference_path": "reference_solutions/G/G02.thc"
+    },
+    {
+      "task_id": "G03",
+      "track": "G",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/G-bytes-and-resource/G03.json",
+      "hidden_path": "tests_hidden/G/G03.json",
+      "reference_path": "reference_solutions/G/G03.thc"
+    },
+    {
+      "task_id": "G04",
+      "track": "G",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/G-bytes-and-resource/G04.json",
+      "hidden_path": "tests_hidden/G/G04.json",
+      "reference_path": "reference_solutions/G/G04.thc"
+    },
+    {
+      "task_id": "G05",
+      "track": "G",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/G-bytes-and-resource/G05.json",
+      "hidden_path": "tests_hidden/G/G05.json",
+      "reference_path": "reference_solutions/G/G05.thc"
+    },
+    {
+      "task_id": "G06",
+      "track": "G",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/G-bytes-and-resource/G06.json",
+      "hidden_path": "tests_hidden/G/G06.json",
+      "reference_path": "reference_solutions/G/G06.thc"
+    },
+    {
+      "task_id": "G07",
+      "track": "G",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/G-bytes-and-resource/G07.json",
+      "hidden_path": "tests_hidden/G/G07.json",
+      "reference_path": "reference_solutions/G/G07.thc"
+    },
+    {
+      "task_id": "G08",
+      "track": "G",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/G-bytes-and-resource/G08.json",
+      "hidden_path": "tests_hidden/G/G08.json",
+      "reference_path": "reference_solutions/G/G08.thc"
+    },
+    {
+      "task_id": "G09",
+      "track": "G",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/G-bytes-and-resource/G09.json",
+      "hidden_path": "tests_hidden/G/G09.json",
+      "reference_path": "reference_solutions/G/G09.thc"
+    },
+    {
+      "task_id": "G10",
+      "track": "G",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/G-bytes-and-resource/G10.json",
+      "hidden_path": "tests_hidden/G/G10.json",
+      "reference_path": "reference_solutions/G/G10.thc"
+    },
+    {
+      "task_id": "H01",
+      "track": "H",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/H-sqlite-database/H01.json",
+      "hidden_path": "tests_hidden/H/H01.json",
+      "reference_path": "reference_solutions/H/H01.thc"
+    },
+    {
+      "task_id": "H02",
+      "track": "H",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/H-sqlite-database/H02.json",
+      "hidden_path": "tests_hidden/H/H02.json",
+      "reference_path": "reference_solutions/H/H02.thc"
+    },
+    {
+      "task_id": "H03",
+      "track": "H",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/H-sqlite-database/H03.json",
+      "hidden_path": "tests_hidden/H/H03.json",
+      "reference_path": "reference_solutions/H/H03.thc"
+    },
+    {
+      "task_id": "H04",
+      "track": "H",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/H-sqlite-database/H04.json",
+      "hidden_path": "tests_hidden/H/H04.json",
+      "reference_path": "reference_solutions/H/H04.thc"
+    },
+    {
+      "task_id": "H05",
+      "track": "H",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/H-sqlite-database/H05.json",
+      "hidden_path": "tests_hidden/H/H05.json",
+      "reference_path": "reference_solutions/H/H05.thc"
+    },
+    {
+      "task_id": "H06",
+      "track": "H",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/H-sqlite-database/H06.json",
+      "hidden_path": "tests_hidden/H/H06.json",
+      "reference_path": "reference_solutions/H/H06.thc"
+    },
+    {
+      "task_id": "H07",
+      "track": "H",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/H-sqlite-database/H07.json",
+      "hidden_path": "tests_hidden/H/H07.json",
+      "reference_path": "reference_solutions/H/H07.thc"
+    },
+    {
+      "task_id": "H08",
+      "track": "H",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/H-sqlite-database/H08.json",
+      "hidden_path": "tests_hidden/H/H08.json",
+      "reference_path": "reference_solutions/H/H08.thc"
+    },
+    {
+      "task_id": "H09",
+      "track": "H",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/H-sqlite-database/H09.json",
+      "hidden_path": "tests_hidden/H/H09.json",
+      "reference_path": "reference_solutions/H/H09.thc"
+    },
+    {
+      "task_id": "H10",
+      "track": "H",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/H-sqlite-database/H10.json",
+      "hidden_path": "tests_hidden/H/H10.json",
+      "reference_path": "reference_solutions/H/H10.thc"
+    },
+    {
+      "task_id": "I01",
+      "track": "I",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/I-web-and-composition/I01.json",
+      "hidden_path": "tests_hidden/I/I01.json",
+      "reference_path": "reference_solutions/I/I01.thc"
+    },
+    {
+      "task_id": "I02",
+      "track": "I",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/I-web-and-composition/I02.json",
+      "hidden_path": "tests_hidden/I/I02.json",
+      "reference_path": "reference_solutions/I/I02.thc"
+    },
+    {
+      "task_id": "I03",
+      "track": "I",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/I-web-and-composition/I03.json",
+      "hidden_path": "tests_hidden/I/I03.json",
+      "reference_path": "reference_solutions/I/I03.thc"
+    },
+    {
+      "task_id": "I04",
+      "track": "I",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/I-web-and-composition/I04.json",
+      "hidden_path": "tests_hidden/I/I04.json",
+      "reference_path": "reference_solutions/I/I04.thc"
+    },
+    {
+      "task_id": "I05",
+      "track": "I",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/I-web-and-composition/I05.json",
+      "hidden_path": "tests_hidden/I/I05.json",
+      "reference_path": "reference_solutions/I/I05.thc"
+    },
+    {
+      "task_id": "I06",
+      "track": "I",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/I-web-and-composition/I06.json",
+      "hidden_path": "tests_hidden/I/I06.json",
+      "reference_path": "reference_solutions/I/I06.thc"
+    },
+    {
+      "task_id": "I07",
+      "track": "I",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/I-web-and-composition/I07.json",
+      "hidden_path": "tests_hidden/I/I07.json",
+      "reference_path": "reference_solutions/I/I07.thc"
+    },
+    {
+      "task_id": "I08",
+      "track": "I",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/I-web-and-composition/I08.json",
+      "hidden_path": "tests_hidden/I/I08.json",
+      "reference_path": "reference_solutions/I/I08.thc"
+    },
+    {
+      "task_id": "I09",
+      "track": "I",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/I-web-and-composition/I09.json",
+      "hidden_path": "tests_hidden/I/I09.json",
+      "reference_path": "reference_solutions/I/I09.thc"
+    },
+    {
+      "task_id": "I10",
+      "track": "I",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/I-web-and-composition/I10.json",
+      "hidden_path": "tests_hidden/I/I10.json",
+      "reference_path": "reference_solutions/I/I10.thc"
+    },
+    {
+      "task_id": "J01",
+      "track": "J",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/J-thai-finance-decimal/J01.json",
+      "hidden_path": "tests_hidden/J/J01.json",
+      "reference_path": "reference_solutions/J/J01.thc"
+    },
+    {
+      "task_id": "J02",
+      "track": "J",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/J-thai-finance-decimal/J02.json",
+      "hidden_path": "tests_hidden/J/J02.json",
+      "reference_path": "reference_solutions/J/J02.thc"
+    },
+    {
+      "task_id": "J03",
+      "track": "J",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/J-thai-finance-decimal/J03.json",
+      "hidden_path": "tests_hidden/J/J03.json",
+      "reference_path": "reference_solutions/J/J03.thc"
+    },
+    {
+      "task_id": "J04",
+      "track": "J",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/J-thai-finance-decimal/J04.json",
+      "hidden_path": "tests_hidden/J/J04.json",
+      "reference_path": "reference_solutions/J/J04.thc"
+    },
+    {
+      "task_id": "J05",
+      "track": "J",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/J-thai-finance-decimal/J05.json",
+      "hidden_path": "tests_hidden/J/J05.json",
+      "reference_path": "reference_solutions/J/J05.thc"
+    },
+    {
+      "task_id": "J06",
+      "track": "J",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/J-thai-finance-decimal/J06.json",
+      "hidden_path": "tests_hidden/J/J06.json",
+      "reference_path": "reference_solutions/J/J06.thc"
+    },
+    {
+      "task_id": "J07",
+      "track": "J",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/J-thai-finance-decimal/J07.json",
+      "hidden_path": "tests_hidden/J/J07.json",
+      "reference_path": "reference_solutions/J/J07.thc"
+    },
+    {
+      "task_id": "J08",
+      "track": "J",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/J-thai-finance-decimal/J08.json",
+      "hidden_path": "tests_hidden/J/J08.json",
+      "reference_path": "reference_solutions/J/J08.thc"
+    },
+    {
+      "task_id": "J09",
+      "track": "J",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/J-thai-finance-decimal/J09.json",
+      "hidden_path": "tests_hidden/J/J09.json",
+      "reference_path": "reference_solutions/J/J09.thc"
+    },
+    {
+      "task_id": "J10",
+      "track": "J",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/J-thai-finance-decimal/J10.json",
+      "hidden_path": "tests_hidden/J/J10.json",
+      "reference_path": "reference_solutions/J/J10.thc"
+    },
+    {
+      "task_id": "K01",
+      "track": "K",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/K-algorithms-and-collections/K01.json",
+      "hidden_path": "tests_hidden/K/K01.json",
+      "reference_path": "reference_solutions/K/K01.thc"
+    },
+    {
+      "task_id": "K02",
+      "track": "K",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/K-algorithms-and-collections/K02.json",
+      "hidden_path": "tests_hidden/K/K02.json",
+      "reference_path": "reference_solutions/K/K02.thc"
+    },
+    {
+      "task_id": "K03",
+      "track": "K",
+      "difficulty": "L1",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/K-algorithms-and-collections/K03.json",
+      "hidden_path": "tests_hidden/K/K03.json",
+      "reference_path": "reference_solutions/K/K03.thc"
+    },
+    {
+      "task_id": "K04",
+      "track": "K",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/K-algorithms-and-collections/K04.json",
+      "hidden_path": "tests_hidden/K/K04.json",
+      "reference_path": "reference_solutions/K/K04.thc"
+    },
+    {
+      "task_id": "K05",
+      "track": "K",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/K-algorithms-and-collections/K05.json",
+      "hidden_path": "tests_hidden/K/K05.json",
+      "reference_path": "reference_solutions/K/K05.thc"
+    },
+    {
+      "task_id": "K06",
+      "track": "K",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/K-algorithms-and-collections/K06.json",
+      "hidden_path": "tests_hidden/K/K06.json",
+      "reference_path": "reference_solutions/K/K06.thc"
+    },
+    {
+      "task_id": "K07",
+      "track": "K",
+      "difficulty": "L2",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/K-algorithms-and-collections/K07.json",
+      "hidden_path": "tests_hidden/K/K07.json",
+      "reference_path": "reference_solutions/K/K07.thc"
+    },
+    {
+      "task_id": "K08",
+      "track": "K",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/K-algorithms-and-collections/K08.json",
+      "hidden_path": "tests_hidden/K/K08.json",
+      "reference_path": "reference_solutions/K/K08.thc"
+    },
+    {
+      "task_id": "K09",
+      "track": "K",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/K-algorithms-and-collections/K09.json",
+      "hidden_path": "tests_hidden/K/K09.json",
+      "reference_path": "reference_solutions/K/K09.thc"
+    },
+    {
+      "task_id": "K10",
+      "track": "K",
+      "difficulty": "L3",
+      "task_type": "generation",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/K-algorithms-and-collections/K10.json",
+      "hidden_path": "tests_hidden/K/K10.json",
+      "reference_path": "reference_solutions/K/K10.thc"
+    },
+    {
+      "task_id": "L01",
+      "track": "L",
+      "difficulty": "L1",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/L-diagnostics-and-repair/L01.json",
+      "hidden_path": "tests_hidden/L/L01.json",
+      "reference_path": "reference_solutions/L/L01.json"
+    },
+    {
+      "task_id": "L02",
+      "track": "L",
+      "difficulty": "L1",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/L-diagnostics-and-repair/L02.json",
+      "hidden_path": "tests_hidden/L/L02.json",
+      "reference_path": "reference_solutions/L/L02.json"
+    },
+    {
+      "task_id": "L03",
+      "track": "L",
+      "difficulty": "L1",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/L-diagnostics-and-repair/L03.json",
+      "hidden_path": "tests_hidden/L/L03.json",
+      "reference_path": "reference_solutions/L/L03.json"
+    },
+    {
+      "task_id": "L04",
+      "track": "L",
+      "difficulty": "L1",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/L-diagnostics-and-repair/L04.json",
+      "hidden_path": "tests_hidden/L/L04.json",
+      "reference_path": "reference_solutions/L/L04.json"
+    },
+    {
+      "task_id": "L05",
+      "track": "L",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/L-diagnostics-and-repair/L05.json",
+      "hidden_path": "tests_hidden/L/L05.json",
+      "reference_path": "reference_solutions/L/L05.json"
+    },
+    {
+      "task_id": "L06",
+      "track": "L",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/L-diagnostics-and-repair/L06.json",
+      "hidden_path": "tests_hidden/L/L06.json",
+      "reference_path": "reference_solutions/L/L06.json"
+    },
+    {
+      "task_id": "L07",
+      "track": "L",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/L-diagnostics-and-repair/L07.json",
+      "hidden_path": "tests_hidden/L/L07.json",
+      "reference_path": "reference_solutions/L/L07.json"
+    },
+    {
+      "task_id": "L08",
+      "track": "L",
+      "difficulty": "L2",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/L-diagnostics-and-repair/L08.json",
+      "hidden_path": "tests_hidden/L/L08.json",
+      "reference_path": "reference_solutions/L/L08.json"
+    },
+    {
+      "task_id": "L09",
+      "track": "L",
+      "difficulty": "L3",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/L-diagnostics-and-repair/L09.json",
+      "hidden_path": "tests_hidden/L/L09.json",
+      "reference_path": "reference_solutions/L/L09.json"
+    },
+    {
+      "task_id": "L10",
+      "track": "L",
+      "difficulty": "L3",
+      "task_type": "grammaticality",
+      "project_mode": "single_file",
+      "visible_path": "tasks_visible/L-diagnostics-and-repair/L10.json",
+      "hidden_path": "tests_hidden/L/L10.json",
+      "reference_path": "reference_solutions/L/L10.json"
+    }
+  ]
+}

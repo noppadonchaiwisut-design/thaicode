@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v2.1.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "L09",
+  "track": "L",
+  "difficulty": "L3",
+  "task_type": "grammaticality",
+  "project_mode": "single_file",
+  "title_th": "จำแนกข้อผิดพลาด E102: ลำดับวรรณยุกต์ก่อนสระล่าง (WTT 2.0)",
+  "prompt_th": "จำแนกความถูกกฎของตัวระบุที่มีวรรณยุกต์นำหน้าสระล่างก่อน NFC",
+  "required_modules": [],
+  "forbidden_patterns": [],
+  "starter_files": {},
+  "candidate_snippet": "ให้ กุ่ = 1\n",
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "snippet": "ให้ กุ่ = 1\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E102",
+      "expected_line": 1,
+      "expected_display_col": 4,
+      "expected_stdout": null
+    }
+  ],
+  "tags": [
+    "grammaticality",
+    "E102"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "D10",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": null,
+  "expected_diagnosis": {
+    "error_code": null,
+    "line": null,
+    "display_col": null
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "append_code": "แสดง(สรุปค่าบริการ(45, 2), คลัง.ค่าบริการ)",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "115 25\n"
+    },
+    {
+      "id": "hid_2",
+      "snippet": "นำเข้า \"วงจรก.thc\" เป็น ก\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E403",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "นำเข้า \"บันทึก.txt\" เป็น บ\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E406",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "นำเข้า \"คลังนิยาม.thc\" เป็น คลัง\nแสดง(คลัง._คีย์ลับ)\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E407",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_5",
+      "snippet": "นำเข้า \"คลังนิยาม.thc\" เป็น คลัง\nคลัง.ค่าบริการ = 0\n",
+      "stdin": null,
+      "expected_exit_code": 65,
+      "expected_error_code": "E205",
+      "expected_stdout": null
+    }
+  ]
+}

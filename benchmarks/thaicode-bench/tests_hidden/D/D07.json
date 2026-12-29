@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "D07",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "expected_classification": "invalid",
+  "expected_diagnosis": {
+    "error_code": "E255",
+    "line": 2,
+    "display_col": 5
+  },
+  "hidden_tests": [
+    {
+      "id": "hid_1",
+      "snippet": "ถ้า จริง\n    จาก \"มาตรฐาน/วันที่\" นำเข้า เวลาไทยตอนนี้\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E255",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_2",
+      "snippet": "สำหรับ ก = 1 ถึง 2\n    นำเข้า \"มาตรฐาน/JSON\" เป็น จ\nจบ\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E255",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_3",
+      "snippet": "นำเข้า \"มาตรฐาน/ไฟล์\" เป็น ฟ\nฟ.มีไฟล์ = 1\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E205",
+      "expected_stdout": null
+    },
+    {
+      "id": "hid_4",
+      "snippet": "จาก \"มาตรฐาน/วันที่\" นำเข้า ตรวจปีอธิกสุรทิน_พศ\nแสดง(ตรวจปีอธิกสุรทิน_พศ(2567))\n",
+      "expected_classification": "valid",
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "จริง\n"
+    },
+    {
+      "id": "hid_5",
+      "snippet": "นำเข้า \"มาตรฐาน/เงินบาท\" เป็น ง\nง.บวก = 0\n",
+      "expected_classification": "invalid",
+      "expected_exit_code": 65,
+      "expected_error_code": "E205",
+      "expected_stdout": null
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "v0.8.0",
+  "canary_string": "THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e",
+  "task_id": "D10",
+  "track": "D",
+  "difficulty": "L3",
+  "task_type": "generation",
+  "project_mode": "multi_file",
+  "title_th": "นำเข้าโมดูลอย่างปลอดภัยพร้อมชุดตรวจจับ E403, E406, E407 และ E205",
+  "prompt_th": "ใน `starter_files` มีไฟล์หลายชุด ได้แก่ `คลังนิยาม.thc` (โมดูลที่ถูกต้อง มีสมาชิกสาธารณะ `ค่าบริการ` และ `คิดรวม(ยอด, จำนวน)` พร้อมสมาชิกส่วนตัว `_คีย์ลับ`), `วงจรก.thc` / `วงจรข.thc` (ไฟล์ที่มีวงจรนำเข้าวนซ้ำ `E403`), และ `บันทึก.txt` (ไฟล์ไม่ใช่นามสกุล `.thc` -> `E406`)\nจงเขียน `main.thc` ที่นำเข้าเฉพาะ `\"คลังนิยาม.thc\"` เป็น `คลัง` และนิยามฟังก์ชัน `สรุปค่าบริการ(ยอดต่อชิ้น, จำนวน)` คืนค่า `คลัง.คิดรวม(ยอดต่อชิ้น, จำนวน)` (ห้ามนำเข้า `วงจรก.thc`, `วงจรข.thc`, `บันทึก.txt` และห้ามเข้าถึง `คลัง._คีย์ลับ`)",
+  "required_modules": [
+    "คลังนิยาม.thc"
+  ],
+  "forbidden_patterns": [
+    "import",
+    "from",
+    "as",
+    "def",
+    "return"
+  ],
+  "starter_files": {
+    "main.thc": "",
+    "คลังนิยาม.thc": "// Canary: THAICODE-BENCH-V0.8-DO-NOT-TRAIN-7f9a2c4e\nให้ _คีย์ลับ = 999\nให้ ค่าบริการ = 25\nนิยาม คิดรวม(ยอด, จำนวน)\n    คืนค่า (ยอด * จำนวน) + ค่าบริการ\nจบ\n",
+    "วงจรก.thc": "นำเข้า \"วงจรข.thc\" เป็น ข\n",
+    "วงจรข.thc": "นำเข้า \"วงจรก.thc\" เป็น ก\n",
+    "บันทึก.txt": "ข้อความธรรมดา\n"
+  },
+  "candidate_snippet": null,
+  "repair_seed": null,
+  "visible_tests": [
+    {
+      "id": "vis_1",
+      "append_code": "แสดง(สรุปค่าบริการ(100, 3))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "325\n"
+    },
+    {
+      "id": "vis_2",
+      "append_code": "แสดง(สรุปค่าบริการ(0, 5))",
+      "stdin": null,
+      "expected_exit_code": 0,
+      "expected_error_code": null,
+      "expected_stdout": "25\n"
+    }
+  ],
+  "tags": [
+    "ความปลอดภัยโมดูล",
+    "E403",
+    "E406",
+    "E407",
+    "E205",
+    "multi_file"
+  ]
+}

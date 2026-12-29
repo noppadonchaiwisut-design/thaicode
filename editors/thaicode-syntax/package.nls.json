@@ -1,0 +1,9 @@
+{
+  "thaicode.displayName": "ThaiCode (ไทยโค้ด) Syntax & Diagnostics",
+  "thaicode.description": "Thai-aware TextMate syntax highlighting and CLI-backed Thai diagnostics (E101-E507) for ThaiCode (.thc).",
+  "thaicode.untrustedWorkspaces.desc": "Syntax highlighting works in Restricted Mode; custom thaicode.executablePath is disabled until the workspace is trusted.",
+  "thaicode.config.executablePath": "Optional path to the thc executable. Leave empty to auto-detect from PATH or the default Per-User install location.",
+  "thaicode.config.diagnosticsEnabled": "Enable inline Thai diagnostics via `thc check --json -` on document open, edit (unsaved buffer), and save.",
+  "thaicode.config.timeoutSeconds": "Wall-clock timeout in seconds passed to `thc check --json --timeout`.",
+  "thaicode.config.docsBaseUrl": "Base documentation URL used for clickable E101-E507 error code links."
+}

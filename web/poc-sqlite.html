@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThaiCode v1.0.2 PoC — Pyodide sqlite3 &amp; COEP: require-corp</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    body { padding: 1.5rem; max-width: 860px; margin: 0 auto; }
+    pre { background: #181a24; color: #e8ecf4; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    .poc-status { font-weight: 600; margin: 0.75rem 0; }
+  </style>
+</head>
+<body>
+  <h1>ThaiCode v1.0.2 PoC: Pyodide 314.0.8 + <code>sqlite3</code> ใต้ <code>COEP: require-corp</code></h1>
+  <p>หน้าทดสอบเฉพาะกิจสำหรับเตรียมฐาน <code>มาตรฐาน/ฐานข้อมูล</code> ใน <code>v1.1.0</code> (ไม่เปลี่ยนแปลงสเปก <code>lang_spec v1.0.0</code>)</p>
+  <div id="poc-status" class="poc-status">กำลังเริ่มต้นทดสอบ...</div>
+  <pre id="poc-output"></pre>
+
+  <script type="module">
+    import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
+
+    const statusEl = document.getElementById("poc-status");
+    const outputEl = document.getElementById("poc-output");
+
+    function setOutput(obj) {
+      outputEl.textContent = JSON.stringify(obj, null, 2);
+    }
+
+    async function runPoc() {
+      const report = {
+        crossOriginIsolated: Boolean(window.crossOriginIsolated),
+        sharedArrayBufferAvailable: typeof SharedArrayBuffer === "function",
+        pyodideLoadMs: null,
+        sqlitePackageLoadMs: null,
+        probe: null,
+        authorizerReadOnlyBlocked: false,
+        ok: false,
+        error: null,
+      };
+
+      try {
+        const t0 = performance.now();
+        const pyodide = await loadPyodide({
+          indexURL: "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/",
+        });
+        report.pyodideLoadMs = Math.round(performance.now() - t0);
+
+        statusEl.textContent = "กำลังโหลดแพ็กเกจ sqlite3 ใน Pyodide...";
+        const t1 = performance.now();
+        await pyodide.loadPackage("sqlite3");
+        report.sqlitePackageLoadMs = Math.round(performance.now() - t1);
+
+        statusEl.textContent = "กำลังติดตั้ง thaicode.zip และทดสอบ capability probe...";
+        const resp = await fetch("./dist/thaicode.zip", { cache: "no-cache" });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status} while fetching thaicode.zip`);
+        }
+        pyodide.FS.writeFile("/home/pyodide/thaicode.zip", new Uint8Array(await resp.arrayBuffer()));
+
+        const rawJson = await pyodide.runPythonAsync(`
+import sys, zipfile, sqlite3, json
+with zipfile.ZipFile("/home/pyodide/thaicode.zip", "r") as zf:
+    zf.extractall("/home/pyodide")
+if "/home/pyodide" not in sys.path:
+    sys.path.insert(0, "/home/pyodide")
+from thaicode.web_bridge import probe_host_capabilities
+
+probe = probe_host_capabilities()
+
+# Verify set_authorizer read-only enforcement in Pyodide Emscripten
+conn = sqlite3.connect(":memory:", autocommit=True, detect_types=0, check_same_thread=True)
+conn.execute("CREATE TABLE ro_test (x TEXT)")
+conn.execute("INSERT INTO ro_test (x) VALUES (?)", ("ไทยโค้ด",))
+allowed = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION}
+conn.set_authorizer(lambda code, *_a: sqlite3.SQLITE_OK if code in allowed else sqlite3.SQLITE_DENY)
+read_ok = conn.execute("SELECT x FROM ro_test").fetchone() == ("ไทยโค้ด",)
+blocked = False
+try:
+    conn.execute("DELETE FROM ro_test")
+except sqlite3.DatabaseError:
+    blocked = True
+conn.close()
+
+json.dumps({"probe": probe, "read_ok": read_ok, "ro_blocked": blocked}, ensure_ascii=False)
+`);
+
+        const parsed = JSON.parse(String(rawJson));
+        report.probe = parsed.probe;
+        report.authorizerReadOnlyBlocked = Boolean(parsed.read_ok && parsed.ro_blocked);
+        report.ok = Boolean(
+          report.crossOriginIsolated &&
+          report.probe &&
+          report.probe.is_emscripten === true &&
+          report.probe.sqlite3_available === true &&
+          report.probe.sqlite_memory_ok === true &&
+          report.probe.http_supported === false &&
+          report.authorizerReadOnlyBlocked === true
+        );
+        statusEl.textContent = report.ok
+          ? "PASS — Pyodide sqlite3 + COEP: require-corp + Fail-Closed HTTP พร้อมสำหรับ v1.1.0"
+          : "FAIL — พบข้อจำกัดบางรายการ โปรดดูรายละเอียดด้านล่าง";
+      } catch (err) {
+        report.error = err instanceof Error ? err.message : String(err);
+        statusEl.textContent = `ERROR: ${report.error}`;
+      }
+
+      setOutput(report);
+      window.__THAICODE_SQLITE_POC_REPORT__ = report;
+    }
+
+    runPoc();
+  </script>
+</body>
+</html>
