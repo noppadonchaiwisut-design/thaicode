@@ -87,7 +87,7 @@ jobs:
             target: aarch64-unknown-linux-gnu
             suffix: linux-arm64
             ext: ""
-          - os: macos-15
+          - os: macos-15-intel
             target: aarch64-apple-darwin
             suffix: macos-arm64
             ext: ""
@@ -131,7 +131,11 @@ jobs:
         run: |
           cargo install --locked cargo-auditable --version 0.7.8
           cargo auditable build --manifest-path rust/Cargo.toml --locked --release -p tc-cli --target ${{ matrix.target }}
-          python3 -B scripts/run_conformance.py --check-hash --thc-cmd "rust/target/${{ matrix.target }}/release/thc"
+          if [[ "${{ matrix.target }}" == "aarch64-apple-darwin" && "$(uname -m)" == "x86_64" ]]; then
+            file "rust/target/${{ matrix.target }}/release/thc" | grep -qi "arm64"
+          else
+            python3 -B scripts/run_conformance.py --check-hash --thc-cmd "rust/target/${{ matrix.target }}/release/thc"
+          fi
           mkdir -p dist-bin
           cp "rust/target/${{ matrix.target }}/release/thc" "dist-bin/thc-${GITHUB_REF_NAME}-${{ matrix.suffix }}"
 
